@@ -2,6 +2,7 @@
 #define PMDSKY_MAIN_0200330C_H
 
 #include "util.h"
+#include "main_020027E8.h"
 #include <file.h>
 
 void ZInit8(struct iovec* ptr);
@@ -14,16 +15,6 @@ void Memset32(u32* ptr, u32 val, s32 len);
 void MemcpySimple(u8* dest, u8* src, s32 n);
 void Memcpy16(u16* dest, u16* src, s32 n);
 void Memcpy32(u32* dest, u32* src, s32 n);
-struct unk_020027E8;
-
-struct unk_020AEFB4 {
-    void (*field_0x0)(void *);
-    void *field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-};
-
 struct unk_020AEF7C {
     u8 field_0x0;
     u8 field_0x1;
@@ -46,13 +37,13 @@ struct unk_020AEF7C {
     u8 (*field_0x18)(void);
     volatile s32 field_0x1c;
     volatile s32 field_0x20;
-    struct unk_020027E8 *field_0x24;
+    struct game_thread *field_0x24;
     s32 field_0x28;
     s32 field_0x2c;
     s32 field_0x30;
-    struct unk_020027E8 *field_0x34;
-    struct unk_020AEFB4 field_0x38;
-    struct unk_020AEFB4 field_0x4c;
+    struct game_thread *field_0x34;
+    struct thread_descriptor field_0x38;
+    struct thread_descriptor field_0x4c;
 };
 
 extern struct unk_020AEF7C _020AEF7C;
