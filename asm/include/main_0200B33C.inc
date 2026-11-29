@@ -35,5 +35,5 @@
 .public sub_02005E10
 .public sub_0200A2CC
 .public sub_0200A2F4
-.public sub_02019304
+.public GetAudioMemArena
 .public UnloadFile

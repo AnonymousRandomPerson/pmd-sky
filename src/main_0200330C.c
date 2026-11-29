@@ -75,8 +75,8 @@ void sub_02006098(void);
 void sub_02006D4C(void);
 void sub_02006DEC(void);
 void sub_020082E0(void);
-void sub_02017D20(void);
-void sub_0201849C(void);
+void InitMusicCommandState(void);
+void UnloadDynamicSeVeneer(void);
 
 void ZInit8(struct iovec* ptr)
 {
@@ -162,7 +162,7 @@ void TaskProcBoot(void)
     sub_02002950(&_020AF050);
     sub_02002C40(&_020AEFDC);
     sub_02006D4C();
-    sub_02017D20();
+    InitMusicCommandState();
 
     _020AEF7C.field_0x38.stack_bottom = _0229B248;
     sub_02002778(&_020AF078, &_020AEFB4, NULL);
@@ -301,7 +301,7 @@ void sub_02003620(void *arg)
         }
 
         sub_020029B8(&_020AF050);
-        sub_0201849C();
+        UnloadDynamicSeVeneer();
     }
 }
 

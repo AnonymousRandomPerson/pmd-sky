@@ -27,9 +27,9 @@
 .public sub_020029A0
 .public sub_02002A44
 .public sub_020081C8
-.public sub_02017DB4
-.public sub_02017FF0
-.public sub_02018024
-.public sub_02018118
-.public sub_02018278
-.public sub_02018428
+.public GetRequestedBgmId
+.public GetRequestedBgm2Id
+.public PlayBgm2ById
+.public StopBgm2Command
+.public StopMeCommand
+.public StopSeCommand

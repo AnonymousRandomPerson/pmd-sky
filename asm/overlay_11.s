@@ -7561,7 +7561,7 @@ _022E2B88:
 	streqh r0, [sb, #0xe]
 	b _022E3C5C
 _022E2BB0:
-	bl sub_02017FB0
+	bl PollBgmSignalVeneer
 	cmp r0, #0
 	movne r0, #2
 	moveq r5, #0

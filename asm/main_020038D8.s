@@ -295,7 +295,7 @@ sub_02003BFC: ; 0x02003BFC
 	bl PlayBgmById
 	ldr r0, _02003CBC ; =_0229B21C
 	ldrh r0, [r0]
-	bl sub_02018024
+	bl PlayBgm2ById
 	ldr r0, _02003CB4 ; =_020AEF7C
 	mov r1, #0
 	strb r1, [r0, #4]
@@ -308,17 +308,17 @@ _02003C5C:
 	beq _02003CAC
 	ldr r0, _02003CC0 ; =_020924F8
 	bl Debug_Print0
-	bl sub_02017DB4
+	bl GetRequestedBgmId
 	ldr r1, _02003CBC ; =_0229B21C
 	strh r0, [r1, #2]
-	bl sub_02017FF0
+	bl GetRequestedBgm2Id
 	ldr r1, _02003CBC ; =_0229B21C
 	strh r0, [r1]
 	bl StopBgmCommand
-	bl sub_02018118
-	bl sub_02018278
+	bl StopBgm2Command
+	bl StopMeCommand
 	mov r0, #0x3f00
-	bl sub_02018428
+	bl StopSeCommand
 	ldr r1, _02003CB4 ; =_020AEF7C
 	mov r0, #1
 	strb r0, [r1, #4]
@@ -350,7 +350,7 @@ SoundResume: ; 0x02003CC4
 	bl PlayBgmById
 	ldr r0, _02003D28 ; =_0229B21C
 	ldrh r0, [r0]
-	bl sub_02018024
+	bl PlayBgm2ById
 	ldr r0, _02003D20 ; =_020AEF7C
 	mov r1, #0
 	strb r1, [r0, #4]

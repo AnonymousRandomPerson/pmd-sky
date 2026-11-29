@@ -249,7 +249,9 @@ _022A4BE8:
 _022A4BEC:
 	.space 0x14
 	.global _022A4C00
+	.global _022A4C00_fields
 _022A4C00:
+_022A4C00_fields:
 	.space 0x28
 	.global _022A4C28
 _022A4C28:

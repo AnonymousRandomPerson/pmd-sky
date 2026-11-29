@@ -328,7 +328,7 @@
 .public sub_02017CA8
 .public sub_02017CB4
 .public sub_02017CC0
-.public sub_02017FB0
+.public PollBgmSignalVeneer
 .public sub_02034CA4
 .public sub_02034D0C
 .public sub_02034DA8

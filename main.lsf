@@ -114,7 +114,8 @@ Static main
 	Object asm/main_020151E4.o
 	Object src/main_02017B58.o
 	Object src/main_02017C80.o
-	Object asm/main_02017D20.o
+	Object src/audio.o
+	Object asm/main_0201AAD8.o
 	Object src/main_0201BA9C.o
 	Object asm/main_0201BAC8.o
 	Object src/main_0201BCCC.o

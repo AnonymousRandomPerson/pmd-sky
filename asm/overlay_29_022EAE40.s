@@ -71,8 +71,8 @@ _022EAEEC: .word 0x000003E7
 
 	arm_func_start ov29_022EAEF0
 ov29_022EAEF0: ; 0x022EAEF0
-	ldr ip, _022EAEF8 ; =sub_02017D80
+	ldr ip, _022EAEF8 ; =GetPlayingBgmId
 	bx ip
 	.align 2, 0
-_022EAEF8: .word sub_02017D80
+_022EAEF8: .word GetPlayingBgmId
 	arm_func_end ov29_022EAEF0

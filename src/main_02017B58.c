@@ -4,29 +4,29 @@ extern void PlayMeById(s32 a);
 
 extern void PlaySeByIdVolume(s32 se_id, s32 volume);
 
-extern void sub_020182AC(s32 a);
+extern void IsSeActiveVeneer(s32 a);
 
-extern void sub_02018278(s32 a);
+extern void StopMeCommand(s32 a);
 
 extern void StopBgmCommand(void);
 
-extern s32 sub_020181E0(void);
+extern s32 GetRequestedMeId(void);
 
-extern void sub_02018194(void);
+extern void ChangeBgm2Volume(void);
 
-extern void sub_02018158(void);
+extern void FadeOutBgm2(void);
 
-extern void sub_02018118(void);
+extern void StopBgm2Command(void);
 
-extern void sub_020180A0(void);
+extern void PlayBgm2ByIdVolume(void);
 
-extern void sub_02018024(void);
+extern void PlayBgm2ById(void);
 
-extern s32 sub_02017FBC(void);
+extern s32 GetPlayingBgm2Id(void);
 
-extern void sub_02017F64(void);
+extern void ChangeBgmVolume(void);
 
-extern void sub_02017F28(void);
+extern void FadeOutBgm(void);
 
 void PlayBgmById(s32 bgm_id);
 void PlayBgmByIdVolume(s32 bgm_id, s32 volume);
@@ -48,17 +48,17 @@ void sub_02017B70(void)
 
 void sub_02017B7C(void)
 {
-    sub_02017F28();
+    FadeOutBgm();
 }
 
 void sub_02017B88(void)
 {
-    sub_02017F64();
+    ChangeBgmVolume();
 }
 
 bool8 sub_02017B94(s32 id)
 {
-    s32 cur = sub_02017FBC();
+    s32 cur = GetPlayingBgm2Id();
 
     if (id == 0x3E7) {
         return cur != 0x3E7;
@@ -69,32 +69,32 @@ bool8 sub_02017B94(s32 id)
 
 void sub_02017BD4(void)
 {
-    sub_02018024();
+    PlayBgm2ById();
 }
 
 void sub_02017BE0(void)
 {
-    sub_020180A0();
+    PlayBgm2ByIdVolume();
 }
 
 void sub_02017BEC(void)
 {
-    sub_02018118();
+    StopBgm2Command();
 }
 
 void sub_02017BF8(void)
 {
-    sub_02018158();
+    FadeOutBgm2();
 }
 
 void sub_02017C04(void)
 {
-    sub_02018194();
+    ChangeBgm2Volume();
 }
 
 bool8 IsMePlaying(s32 id)
 {
-    s32 cur = sub_020181E0();
+    s32 cur = GetRequestedMeId();
 
     if (id == 0x3E6) {
         return cur != 0x3E6;
@@ -110,12 +110,12 @@ void sub_02017C50(s32 a)
 
 void sub_02017C5C(s32 a)
 {
-    sub_02018278(a);
+    StopMeCommand(a);
 }
 
 void sub_02017C68(s32 a)
 {
-    sub_020182AC(a);
+    IsSeActiveVeneer(a);
 }
 
 void sub_02017C74(s32 se_id, s32 volume)

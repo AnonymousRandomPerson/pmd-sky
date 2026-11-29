@@ -3541,10 +3541,10 @@ _02017AAC: .word _022A4BE8
 sub_02017AB0: ; 0x02017AB0
 	stmdb sp!, {r3, lr}
 	bl StopBgmCommand
-	bl sub_02018118
-	bl sub_02018278
+	bl StopBgm2Command
+	bl StopMeCommand
 	mov r0, #0x3f00
-	bl sub_02018428
+	bl StopSeCommand
 	ldmia sp!, {r3, pc}
 	arm_func_end sub_02017AB0
 
@@ -3552,15 +3552,15 @@ sub_02017AB0: ; 0x02017AB0
 sub_02017ACC: ; 0x02017ACC
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl sub_02017F28
+	bl FadeOutBgm
 	mov r0, r4
-	bl sub_02018158
+	bl FadeOutBgm2
 	ldr r0, _02017AFC ; =0x000003E6
 	mov r1, r4
-	bl sub_02018460
+	bl FadeOutSe
 	mov r1, r4
 	mov r0, #0x3f00
-	bl sub_02018460
+	bl FadeOutSe
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02017AFC: .word 0x000003E6
@@ -3568,25 +3568,25 @@ _02017AFC: .word 0x000003E6
 
 	arm_func_start sub_02017B00
 sub_02017B00: ; 0x02017B00
-	ldr ip, _02017B08 ; =sub_02017D80
+	ldr ip, _02017B08 ; =GetPlayingBgmId
 	bx ip
 	.align 2, 0
-_02017B08: .word sub_02017D80
+_02017B08: .word GetPlayingBgmId
 	arm_func_end sub_02017B00
 
 	arm_func_start sub_02017B0C
 sub_02017B0C: ; 0x02017B0C
-	ldr ip, _02017B14 ; =sub_02017DE8
+	ldr ip, _02017B14 ; =IsSongOverVeneer
 	bx ip
 	.align 2, 0
-_02017B14: .word sub_02017DE8
+_02017B14: .word IsSongOverVeneer
 	arm_func_end sub_02017B0C
 
 	arm_func_start sub_02017B18
 sub_02017B18: ; 0x02017B18
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl sub_02017D80
+	bl GetPlayingBgmId
 	ldr r1, _02017B54 ; =0x000003E7
 	cmp r4, r1
 	bne _02017B40

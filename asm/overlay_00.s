@@ -2434,7 +2434,7 @@ _022BE320:
 	bl UnloadOverlay
 	mov r0, #5
 	bl LoadOverlay
-	bl sub_020184B4
+	bl SuspendSoundDriverVeneer
 	bl sub_020024B0
 	bl InitWfcSettingsOverlay
 	ldr r2, _022BE3C8 ; =0x04000208
@@ -2442,7 +2442,7 @@ _022BE320:
 	ldrh r1, [r2]
 	strh r0, [r2]
 	bl sub_020024C0
-	bl sub_020184C0
+	bl ResumeSoundDriverVeneer
 	mov r0, #3
 	bl sub_02002448
 	mov r0, #3
