@@ -3,7 +3,7 @@
 .public InventoryMenuNext10Pages
 .public InventoryMenuPrevious10Pages
 .public InventoryMenuPreviousPage
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public sub_02006BFC
 .public sub_02006C8C
 .public sub_02031908

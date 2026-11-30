@@ -7,6 +7,12 @@
 #include "main_0200330C.h"
 #include "main_02008254.h"
 
+
+struct audio_cooldowns {
+    s16 text_sound_cooldown; // 0x0: cooldown for SE 0x3F05 (text sound), in update calls
+    s16 field_0x2;   // 0x2: purpose not yet identified
+}; // Size: 0x4
+
 // Loaded resource descriptor, identical to struct iovec
 // Needed as separate struct to match some functions for some reason
 struct audio_resource {
@@ -185,7 +191,6 @@ extern struct mem_arena* MemArenaAlloc(s32, s32, s32, s32);
 extern void FileClose(struct file_stream* file);
 extern void *MemLocateSet(struct mem_arena *arena, u32 len, u32 flags);
 extern void MemLocateUnset(struct mem_arena *arena, void *data);
-// The Nitro declarations for these symbols are guarded by SDK_ARM7.
 extern void Snd_LockChannel(s32, s32);
 extern void Snd_UnlockChannel(s32, s32);
 extern void DseDriver_ConfigureHeap(void*, void*, s32);
@@ -231,6 +236,7 @@ extern void sub_0206C6BC(s32);
 extern void sub_0206C754(s32);
 extern void sub_0206F5C8(s32, s32, struct dse_sequence_params*);
 
+extern const u16 _0209915C[8]; // Table of 8 se ids for UI sounds
 extern const u8 _0209916C[]; // "se play  num %3d  volume %3d"
 extern const u8 _0209918C[]; // "se play full spec  num %3d  time %3d  volume %3d  pan %3d"
 extern const u8 _020991C8[]; // "se change volume  num %3d  volume %3d"
@@ -289,6 +295,7 @@ extern bool8 _020AFB24; // SOUND_DRIVER_SHUTDOWNf
 extern struct priority_mutex _020AFB28; // Priority audio mutex
 extern const u8 _020AFB4C[]; // "SOUND/BGM/bgm.swd"
 extern const u8* _020AFB6C[]; // SE_FILE_STEMS: table of SE filename strings inserted into SOUND/SE/%s.sed
+extern struct audio_cooldowns _022A4BE8;
 extern struct music_command_state _022A4BEC;
 extern struct allocated_message_queue _022A4C00; // AUDIO_COMMAND_DISPATCHER_QUEUE
 // Same BSS address, separate symbol for matching literal-pool entries.
@@ -309,6 +316,202 @@ extern struct audio_resource _022A4ECC; // ME sequence file descriptor
 extern struct audio_resource _022A4EF4; // Dynamic SED file descriptor
 extern struct audio_resource _022A4EFC[4]; // Dynamic SE bank file descriptor
 
+
+void InitAudioCooldowns(void)
+{
+    _022A4BE8.field_0x2 = 0;
+    _022A4BE8.text_sound_cooldown = 0;
+}
+
+void UpdateAudioCooldowns(void)
+{
+    if (_022A4BE8.field_0x2 > 0)
+    {
+        _022A4BE8.field_0x2--;
+    }
+
+    if (_022A4BE8.text_sound_cooldown > 0)
+    {
+        _022A4BE8.text_sound_cooldown--;
+    }
+}
+
+void StopAllAudio(void)
+{
+    StopBgmCommand();
+    StopBgm2Command();
+    StopMeCommand();
+    StopSeCommand(0x3F00);
+}
+
+void FadeOutAllAudio(u16 fade_out_frames)
+{
+    FadeOutBgm(fade_out_frames);
+    FadeOutBgm2(fade_out_frames);
+    FadeOutSe(998, fade_out_frames);
+    FadeOutSe(0x3F00, fade_out_frames);
+}
+
+u16 GetPlayingBgmIdVeneer(void)
+{
+    return GetPlayingBgmId();
+}
+
+bool8 IsBgmOverVeneer(void)
+{
+    return IsBgmOver();
+}
+
+bool8 IsBgmPlaying(u16 bgm_id)
+{
+    s32 playing_id = GetPlayingBgmId();
+
+    if (bgm_id == 999)
+    {
+        return playing_id != 999;
+    }
+
+    return playing_id == bgm_id;
+}
+
+void PlayBgmByIdVeneer(u16 bgm_id)
+{
+    PlayBgmById(bgm_id);
+}
+
+void PlayBgmByIdVolumeVeneer(u16 bgm_id, u16 fade_in_frames, u16 volume)
+{
+    PlayBgmByIdVolume(bgm_id, fade_in_frames, volume);
+}
+
+void StopBgmCommandVeneer(void)
+{
+    StopBgmCommand();
+}
+
+void FadeOutBgmVeneer(u16 fade_out_frames)
+{
+    FadeOutBgm(fade_out_frames);
+}
+
+void ChangeBgmVolumeVeneer(u16 fade_frames, u16 volume)
+{
+    ChangeBgmVolume(fade_frames, volume);
+}
+
+bool8 IsBgm2Playing(s32 bgm_id)
+{
+    s32 playing_id = GetPlayingBgm2Id();
+
+    if (bgm_id == 999)
+    {
+        return playing_id != 999;
+    }
+
+    return playing_id == bgm_id;
+}
+
+void PlayBgm2ByIdVeneer(u16 bgm_id)
+{
+    PlayBgm2ById(bgm_id);
+}
+
+void PlayBgm2ByIdVolumeVeneer(u16 bgm_id, u16 fade_in_frames, u16 volume)
+{
+    PlayBgm2ByIdVolume(bgm_id, fade_in_frames, volume);
+}
+
+void StopBgm2CommandVeneer(void)
+{
+    StopBgm2Command();
+}
+
+void FadeOutBgm2Veneer(u16 fade_out_frames)
+{
+    FadeOutBgm2(fade_out_frames);
+}
+
+void ChangeBgm2VolumeVeneer(u16 fade_frames, u16 volume)
+{
+    ChangeBgm2Volume(fade_frames, volume);
+}
+
+bool8 IsMePlaying(s32 me_id)
+{
+    s32 playing_id = GetRequestedMeId();
+
+    if (me_id == 998)
+    {
+        return playing_id != 998;
+    }
+    return playing_id == me_id;
+}
+
+void PlayMeByIdVeneer(u16 me_id)
+{
+    PlayMeById(me_id);
+}
+
+void StopMeCommandVeneer(void)
+{
+    StopMeCommand();
+}
+
+bool8 IsSeActiveWrapper(u16 se_id)
+{
+    return IsSeActiveVeneer(se_id);
+}
+
+void PlaySeByIdVolumeVeneer(u16 se_id, u16 volume)
+{
+    PlaySeByIdVolume(se_id, volume);
+}
+
+void PlaySeById(u16 se_id)
+{
+    PlaySeByIdVolume(se_id, 0x100);
+}
+
+void PlaySeByIdFullSpecVeneer(u16 se_id, u16 fade_frames, u16 volume, s16 pan)
+{
+    PlaySeByIdFullSpec(se_id, fade_frames, volume, pan);
+}
+
+void ChangeSeVolumeVeneer(u16 se_id, u16 fade_frames, u16 volume)
+{
+    ChangeSeVolume(se_id, fade_frames, volume);
+}
+
+void ChangeSePanVeneer(u16 se_id, u16 fade_frames, s16 pan)
+{
+    ChangeSePan(se_id, fade_frames, pan);
+}
+
+void StopSeCommandVeneer(u16 se_id)
+{
+    StopSeCommand(se_id);
+}
+
+void FadeOutSeVeneer(u16 se_id, u16 fade_out_frames)
+{
+    FadeOutSe(se_id, fade_out_frames);
+}
+
+void PlayUiSound(s32 sound_index)
+{
+    PlaySeByIdVolume(_0209915C[sound_index], 0x100);
+}
+
+void PlayTextRevealSound(void)
+{
+    if (_022A4BE8.text_sound_cooldown > 0)
+    {
+        return;
+    }
+
+    _022A4BE8.text_sound_cooldown = 3;
+    PlaySeByIdVolume(0x3F05, 0x100);
+}
 
 void InitMusicCommandState(void)
 {
@@ -352,7 +555,7 @@ u16 GetRequestedBgmId(void)
     return _022A4BEC.bgm_requested_id;
 }
 
-bool8 IsSongOverVeneer(void)
+bool8 IsBgmOver(void)
 {
     return IsSongOver();
 }
@@ -557,7 +760,7 @@ void StopBgm2Command(void)
     SendAudioCommand(command);
 }
 
-void FadeOutBgm2(s16 fade_out_frames)
+void FadeOutBgm2(u16 fade_out_frames)
 {
     struct audio_command *command;
     

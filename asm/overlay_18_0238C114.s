@@ -49,7 +49,7 @@ ov18_0238C164: ; 0x0238C164
 	tst r0, #8
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl sub_0203AAB0
 	ldr r1, _0238C218 ; =LINK_SHOP_PTR
 	ldr r1, [r1]
@@ -393,7 +393,7 @@ _0238C570: ; jump table
 _0238C5AC:
 	ldr r0, _0238C718 ; =0x00003F07
 	mov r1, #0x100
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 	mov r0, r5
 	mov r4, #1
 	bl sub_02041000
@@ -404,7 +404,7 @@ _0238C5C8:
 	cmp r0, #0x1f4
 	bge _0238C5EC
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #0x13
 	bl ov18_0238BE28
 	ldmia sp!, {r3, r4, r5, pc}
@@ -417,19 +417,19 @@ _0238C5EC:
 	cmp r0, #0
 	bne _0238C614
 	ldr r0, _0238C71C ; =0x00001308
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	b _0238C620
 _0238C614:
 	ldr r0, _0238C718 ; =0x00003F07
 	mov r1, #0x100
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 _0238C620:
 	mov r0, r5
 	bl sub_020412B0
 	b _0238C6E4
 _0238C62C:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _0238C6E4
 _0238C638:
 	mov r0, r5
@@ -439,17 +439,17 @@ _0238C638:
 	beq _0238C664
 	ldr r0, _0238C718 ; =0x00003F07
 	mov r1, #0x100
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 	mov r0, r5
 	bl sub_02041394
 	b _0238C6E4
 _0238C664:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _0238C6E4
 _0238C670:
 	mov r0, r4
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, r5
 	bl sub_020416BC
 	bl sub_020410A4
@@ -457,7 +457,7 @@ _0238C670:
 	b _0238C6E4
 _0238C68C:
 	mov r0, r4
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, r5
 	bl sub_020416DC
 	bl sub_020410A4
@@ -465,13 +465,13 @@ _0238C68C:
 	b _0238C6E4
 _0238C6A8:
 	ldr r0, _0238C718 ; =0x00003F07
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	mov r0, #0x21
 	bl ov18_0238BE28
 	b _0238C6E4
 _0238C6BC:
 	mov r0, r4
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #0x1d
 	bl ov18_0238BE28
 	b _0238C6E4
@@ -479,7 +479,7 @@ _0238C6D0:
 	cmp r0, #6
 	beq _0238C6E0
 	mov r0, #1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _0238C6E0:
 	mov r4, #1
 _0238C6E4:

@@ -1,4 +1,4 @@
 #pragma once
 .public DUNGEON_PTR
-.public sub_02017ACC
+.public FadeOutAllAudio
 .public GetPlayingBgmId

@@ -119,7 +119,7 @@
 .public ov29_023002F0
 .public ov29_02347100
 .public PlayBgmByIdVeneer
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public PreprocessString
 .public PreprocessStringFromId
 .public ReadStringFromDialogueBox

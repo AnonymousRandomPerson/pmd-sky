@@ -445,7 +445,7 @@ GreenKecleonShopUnkCollectionMenuCallback: ; 0x0238A67C
 	mov r1, r4
 	mov r0, #6
 	strb r1, [r2, r5]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r4, #1
 	b _0238A730
 _0238A6D0:
@@ -469,12 +469,12 @@ _0238A6F8:
 	mov r1, #1
 	mov r0, #6
 	strb r1, [r2, #0x390]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r4, #1
 	b _0238A730
 _0238A728:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _0238A730:
 	bl GreenKecleonShopCountSelectedItems
 	cmp r0, #0
@@ -950,7 +950,7 @@ PurpleKecleonShopUnkCollectionMenuCallback: ; 0x0238ACC8
 	mov r1, r4
 	mov r0, #6
 	strb r1, [r2, r5]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r4, #1
 	b _0238AD7C
 _0238AD1C:
@@ -974,12 +974,12 @@ _0238AD44:
 	mov r1, #1
 	mov r0, #6
 	strb r1, [r2, #0x230]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r4, #1
 	b _0238AD7C
 _0238AD74:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _0238AD7C:
 	bl PurpleKecleonShopCountSelectedItems
 	cmp r0, #0
@@ -4314,7 +4314,7 @@ _0238DD34:
 	beq _0238E734
 	ldr r0, _0238E79C ; =0x00003F02
 	mov r1, #0x100
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 	ldr r0, _0238E794 ; =KECLEON_SHOP_SHARED_STRUCT_PTR
 	ldr r1, [r0]
 	ldrb r0, [r1, #8]
@@ -4436,7 +4436,7 @@ _0238DF04:
 	tst r0, #8
 	beq _0238E734
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl sub_02042ADC
 	ldr r2, _0238E794 ; =KECLEON_SHOP_SHARED_STRUCT_PTR
 	mov r1, #6
@@ -4618,7 +4618,7 @@ _0238E1C0:
 	bl PurpleKecleonShopPurchaseSingleItem
 _0238E1C8:
 	ldr r0, _0238E7A0 ; =0x00001308
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	bl KecleonShopCloseSimpleMenu
 	mov r0, #0x12
 	bl KecleonShopSubcaseManager1
@@ -4657,7 +4657,7 @@ _0238E22C:
 	bl RemoveItemNoHoleCheck
 	bl ClearBagSelectedItemTable
 	ldr r0, _0238E7A0 ; =0x00001308
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	bl KecleonShopCloseSimpleMenu
 	mov r0, #0x1e
 	bl KecleonShopSubcaseManager1
@@ -4693,7 +4693,7 @@ _0238E2A4:
 	b _0238E734
 _0238E2D8:
 	ldr r0, _0238E7A0 ; =0x00001308
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	ldr r0, _0238E794 ; =KECLEON_SHOP_SHARED_STRUCT_PTR
 	ldr r0, [r0]
 	ldr r0, [r0, #0x28]
@@ -4767,7 +4767,7 @@ _0238E3DC:
 	bl PurpleKecleonShopPurchaseSelectedItems
 _0238E3E0:
 	ldr r0, _0238E7A0 ; =0x00001308
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	bl KecleonShopCloseSimpleMenu
 	mov r0, #0x1b
 	bl KecleonShopSubcaseManager1
@@ -4811,7 +4811,7 @@ _0238E43C:
 	b _0238E734
 _0238E480:
 	ldr r0, _0238E7A0 ; =0x00001308
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	ldr r0, _0238E794 ; =KECLEON_SHOP_SHARED_STRUCT_PTR
 	ldr r0, [r0]
 	ldr r0, [r0, #0x28]

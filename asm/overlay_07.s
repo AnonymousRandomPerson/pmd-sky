@@ -1291,7 +1291,7 @@ ov07_0233DAA8: ; 0x0233DAA8
 	tst r6, #0x400
 	beq _0233DB44
 	mov r0, #6
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	add r2, r4, r5, lsl #2
 	ldrb r0, [r2, #0xe]
 	cmp r0, #0

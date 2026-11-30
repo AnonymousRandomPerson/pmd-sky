@@ -2,7 +2,7 @@
 
 extern void ChangeMonsterAnimation(struct entity *entity, s32 animation_id, s32 direction);
 
-extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, s32 se_id);
+extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id);
 
 void ov29_022E41B0(struct entity *entity, s32 a)
 {

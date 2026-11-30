@@ -108,7 +108,7 @@
 .public ov01_02339888
 .public ov01_023398A4
 .public ov01_02339988
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public PreprocessStringFromId
 .public ShowKeyboard
 .public strcat

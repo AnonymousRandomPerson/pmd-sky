@@ -1,3 +1,4 @@
+#include "audio.h"
 #include "overlay_29_0234BBE8.h"
 #include "game_mode.h"
 #include "overlay_29_022DC61C.h"
@@ -40,13 +41,11 @@ void sub_02009194(s32, s32);
 void StartFadeDungeonWrapper(s32, s32, s32);
 void WaitUntilFadeIsFinished(s32);
 void SetAdventureLogDungeonFloor(void *);
-void StopBgmCommand();
 void ov30_023829CC(s32, s32, s32);
 void ov29_022DDE00(s32);
 void ov30_02382C30();
 void ov29_0234CACC();
 void ov29_022DC65C();
-void sub_02017B70();
 
 void ov29_0234BBE8(void)
 {
@@ -138,7 +137,7 @@ void ov29_0234BBE8(void)
     StartFadeDungeonWrapper(1,0x4000,0);
     WaitUntilFadeIsFinished(0);
     SetAdventureLogDungeonFloor(&(iVar7[12].v4));
-    sub_02017B70();
+    StopBgmCommandVeneer();
     if (iVar7[12].v0 != -2 && IsGameModeRescue())
     {
         uVar3 = 1;

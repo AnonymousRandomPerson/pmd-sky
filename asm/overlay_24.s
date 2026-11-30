@@ -347,7 +347,7 @@ _0238AA5C:
 	b _0238B37C
 _0238AAD8:
 	ldr r0, _0238B3B0 ; =0x0000220F
-	bl sub_02017CB4
+	bl StopSeCommandVeneer
 	bl ov24_0238C47C
 	ldr r0, _0238B384 ; =OVERLAY24_UNKNOWN_POINTER__NA_238C600
 	mov r3, #1
@@ -437,7 +437,7 @@ _0238ABF8:
 	cmp r0, #0
 	bne _0238AC2C
 	mov r0, #3
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 _0238AC2C:
 	ldr r1, _0238B384 ; =OVERLAY24_UNKNOWN_POINTER__NA_238C600
 	mov r2, #4
@@ -487,7 +487,7 @@ _0238AC80:
 	b _0238B37C
 _0238ACE0:
 	ldr r0, _0238B3B0 ; =0x0000220F
-	bl sub_02017CB4
+	bl StopSeCommandVeneer
 	ldr r0, _0238B384 ; =OVERLAY24_UNKNOWN_POINTER__NA_238C600
 	ldr r2, _0238B3C4 ; =0x00000715
 	ldr r1, [r0]
@@ -846,7 +846,7 @@ _0238B170:
 	str r1, [r0]
 	bl ov24_0238C4CC
 	mov r0, #5
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	ldr r0, _0238B384 ; =OVERLAY24_UNKNOWN_POINTER__NA_238C600
 	mov r1, #0x1c
 	ldr r3, [r0]
@@ -914,7 +914,7 @@ _0238B338:
 	ldrsb r0, [r0, #0x8d]
 	bl HidePortraitBox
 	mov r0, #4
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	ldr r0, _0238B384 ; =OVERLAY24_UNKNOWN_POINTER__NA_238C600
 #ifdef JAPAN
 	ldr r2, _0238C958 ; =0x00002448
@@ -1302,7 +1302,7 @@ _0238B838:
 	b _0238C158
 _0238B8B4:
 	ldr r0, _0238C18C ; =0x0000220F
-	bl sub_02017CB4
+	bl StopSeCommandVeneer
 	bl ov24_0238C47C
 	ldr r0, _0238C164 ; =OVERLAY24_UNKNOWN_POINTER__NA_238C600
 	mov r3, #1
@@ -1392,7 +1392,7 @@ _0238B9D4:
 	cmp r0, #0
 	bne _0238BA08
 	mov r0, #3
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 _0238BA08:
 	ldr r1, _0238C164 ; =OVERLAY24_UNKNOWN_POINTER__NA_238C600
 	mov r2, #4
@@ -1442,7 +1442,7 @@ _0238BA5C:
 	b _0238C158
 _0238BABC:
 	ldr r0, _0238C18C ; =0x0000220F
-	bl sub_02017CB4
+	bl StopSeCommandVeneer
 	ldr r0, _0238C164 ; =OVERLAY24_UNKNOWN_POINTER__NA_238C600
 	ldr r2, _0238C1A0 ; =0x00000715
 	ldr r1, [r0]
@@ -1801,7 +1801,7 @@ _0238BF4C:
 	str r1, [r0]
 	bl ov24_0238C4CC
 	mov r0, #5
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	ldr r0, _0238C164 ; =OVERLAY24_UNKNOWN_POINTER__NA_238C600
 	mov r1, #0x1c
 	ldr r3, [r0]
@@ -1869,7 +1869,7 @@ _0238C114:
 	ldrsb r0, [r0, #0x8d]
 	bl HidePortraitBox
 	mov r0, #4
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	ldr r0, _0238C164 ; =OVERLAY24_UNKNOWN_POINTER__NA_238C600
 #ifdef JAPAN
 	ldr r2, _0238D738 ; =0x00002448

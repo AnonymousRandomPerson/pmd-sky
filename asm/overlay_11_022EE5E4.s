@@ -14992,7 +14992,7 @@ _022FA8D8:
 _022FA8F0:
 	bl KeyWaitInit
 	mov r0, #4
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl sub_020676AC
 	bl ov11_02300D5C
 	add r0, r4, #0x12c

@@ -121,14 +121,14 @@ _0238A3A0:
 	rsb r0, r0, #0
 	bl AddMoneyCarried
 	ldr r0, _0238A4E0 ; =0x00001308
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	mov r0, #9
 	bl DuskullBankSubcaseManager2
 	b _0238A4D4
 _0238A3E4:
 #ifdef EUROPE
 	mov r0, #1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 #endif
 	ldr r0, _0238A4DC ; =DUSKULL_BANK_STRUCT_PTR
 	ldr r0, [r0]
@@ -171,14 +171,14 @@ _0238A444:
 	ldr r0, [r0, #0xc]
 	bl AddMoneyCarried
 	ldr r0, _0238A4E0 ; =0x00001308
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	mov r0, #0xc
 	bl DuskullBankSubcaseManager2
 	b _0238A4D4
 _0238A488:
 #ifdef EUROPE
 	mov r0, #1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 #else
 	ldr r0, _0238A4E4 ; =ov15_0238B0CC
 	bl Debug_Print0

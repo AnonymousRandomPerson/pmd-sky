@@ -1954,7 +1954,7 @@ _0238BB44:
 	beq _0238C7E4
 	ldr r0, _0238C8D4 ; =0x00003F02
 	mov r1, #0x100
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 	ldr r0, _0238C8D0 ; =SWAP_SHOP_MENU_DATA_PTR
 	ldr r0, [r0]
 	add r0, r0, #0xe
@@ -2108,7 +2108,7 @@ _0238BDA0:
 	mov r0, #0x11
 	bl SwapShopDialogueManager
 	ldr r0, _0238C8D8 ; =0x00001308
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	b _0238C7E4
 _0238BDB8:
 	bl CloseTextboxAndSimpleMenu
@@ -2255,7 +2255,7 @@ _0238BF80:
 	tst r0, #8
 	beq _0238C7E4
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl sub_0203AAB0
 	ldr r1, _0238C8D0 ; =SWAP_SHOP_MENU_DATA_PTR
 	ldr r1, [r1]
@@ -2464,7 +2464,7 @@ _0238C284:
 	beq _0238C7E4
 	ldr r0, _0238C8D4 ; =0x00003F02
 	mov r1, #0x100
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 	ldr r0, _0238C8D0 ; =SWAP_SHOP_MENU_DATA_PTR
 	ldr r0, [r0]
 	add r0, r0, #0xe
@@ -2594,7 +2594,7 @@ _0238C464:
 	cmp r0, r1
 	bge _0238C4A0
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _0238C8D0 ; =SWAP_SHOP_MENU_DATA_PTR
 	ldr r0, [r0]
 	add r0, r0, #0x18
@@ -2605,7 +2605,7 @@ _0238C464:
 _0238C4A0:
 	bne _0238C7E4
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _0238C8D0 ; =SWAP_SHOP_MENU_DATA_PTR
 	ldr r2, [r0]
 	add r3, r2, #0x42
@@ -2634,7 +2634,7 @@ _0238C4EC:
 	beq _0238C7E4
 	ldr r0, _0238C8D4 ; =0x00003F02
 	mov r1, #0x100
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 	ldr r0, _0238C8D0 ; =SWAP_SHOP_MENU_DATA_PTR
 	ldr r0, [r0]
 	add r0, r0, #0x18

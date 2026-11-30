@@ -46,7 +46,7 @@
 .public ov29_023535A4
 .public ov29_0237C6A4
 .public ov29_0237CFBB
-.public PlaySeByIdVolumeWrapper
+.public PlaySeById
 .public PreprocessString
 .public SetMessageLogPreprocessorArgsSpeakerId
 .public SetMessageLogPreprocessorArgsSpeakerId0x30000

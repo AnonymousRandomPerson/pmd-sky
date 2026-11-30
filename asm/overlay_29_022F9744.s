@@ -819,7 +819,7 @@ _022FA0E4:
 	cmp sb, #0
 	bne _022FA12C
 	mov r0, #4
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	mov r0, #0
 	and r1, r8, #0xff
 	bl SetPreprocessorArgsIdVal

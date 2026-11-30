@@ -1,3 +1,4 @@
+#include "audio.h"
 #include "overlay_29_022F0EDC.h"
 #include "overlay_29_022EBC50.h"
 #include "dg_uty.h"
@@ -66,7 +67,6 @@ extern s32 LogItemBlockedByEmbargo();
 extern s32 MonsterHasEmbargoStatus();
 extern s32 OpenMenu(bool8 a, u8 b, s32 c);
 extern s32 OpenMessageLog();
-extern s32 PlaySeVolumeWrapper();
 extern struct entity *PositionHasMonster();
 extern s32 ResetLeaderActionFields();
 extern s32 SetLeaderActionFields();
@@ -494,7 +494,7 @@ void SetLeaderAction(void)
             local_64 = 0;
             if (local_30 != 0 || fpflag != 0 || local_38 != 0) {
                 tile = GetTileSafe(pos_b2.x, pos_b2.y);
-                PlaySeVolumeWrapper(7);
+                PlayUiSound(7);
                 if (local_38 != 0) {
                     dx = (s16) abs(pos_b2.x - leader->pos.x);
                     dy = (s16) abs(pos_b2.y - leader->pos.y);
@@ -647,7 +647,7 @@ void SetLeaderAction(void)
             }
             if ((DUNGEON_BUTTON_INPUT[0] & 0x200) && (DUNGEON_BUTTON_INPUT[1] & 2)) {
                 IsTextLogOnTopScreen();
-                PlaySeVolumeWrapper(4);
+                PlayUiSound(4);
                 OpenMessageLog(0, 1);
                 if (IsTextLogOnTopScreen()) {
                     ov29_0234BB38();
@@ -928,7 +928,7 @@ void SetLeaderAction(void)
                         SetLeaderActionFields(2);
                         if (local_40 != 0) {
                             DUNGEON_PTR->field_0x1d8 = pos_b2;
-                            PlaySeVolumeWrapper(7);
+                            PlayUiSound(7);
                         }
                         if (((DUNGEON_BUTTON_INPUT[0] & 2) || local_3c != 0) &&
                             CeilFixedPoint(monster->belly) != 0) {
@@ -986,11 +986,11 @@ void SetLeaderAction(void)
         UnkMapRelatedFunc(1, 0);
         if (buf[3] != 0 &&
             !ShouldMonsterRunAwayAndShowEffect(GetLeader(), TRUE)) {
-            PlaySeVolumeWrapper(4);
+            PlayUiSound(4);
             OpenMenu(buf[1] == 0, buf[2], TRUE);
             sub_02006B70();
         } else {
-            PlaySeVolumeWrapper(4);
+            PlayUiSound(4);
             OpenMenu(buf[1] == 0, buf[2], FALSE);
             sub_02006B70();
         }

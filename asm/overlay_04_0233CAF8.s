@@ -1166,7 +1166,7 @@ _0233DA6C:
 	tst r0, #8
 	beq _0233EEB4
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, r5
 	bl sub_02043254
 	ldr r1, _0233E28C ; =ov01_0233C1DC

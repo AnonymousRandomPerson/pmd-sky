@@ -7,7 +7,7 @@
 ov09_0233CA80: ; 0x0233CA80
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	bl sub_02003BAC
-	bl sub_02017B70
+	bl StopBgmCommandVeneer
 	mov r0, #0x314
 	mov r1, #8
 	bl MemAlloc
@@ -953,7 +953,7 @@ _0233D770:
 	mov r0, #0x1e
 	bl ov00_022BE5C8
 	bl ov01_0232EDAC
-	bl sub_02017B70
+	bl StopBgmCommandVeneer
 	ldr r0, _0233D928 ; =ov09_0233F7E0
 	mov r1, #0xc
 	ldr r0, [r0]
@@ -1166,7 +1166,7 @@ ov09_0233D9F8: ; 0x0233D9F8
 ov09_0233DA4C: ; 0x0233DA4C
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl sub_02017B70
+	bl StopBgmCommandVeneer
 	mov r0, #0
 	strb r0, [r4, #0x14]
 	sub r0, r0, #1
@@ -1317,7 +1317,7 @@ ov09_0233DB90: ; 0x0233DB90
 	cmp r0, #0
 	beq _0233DC74
 	ldrh r0, [r1, #2]
-	bl sub_02017B18
+	bl IsBgmPlaying
 	cmp r0, #0
 	movne r0, #0
 	strne r0, [r8, #0x24]
@@ -1334,7 +1334,7 @@ _0233DC74:
 	bgt _0233DCF0
 	bne _0233DC90
 	mov r0, #0x12c
-	bl sub_02017B7C
+	bl FadeOutBgmVeneer
 	b _0233DCF0
 _0233DC90:
 	cmp r0, #0
@@ -1350,12 +1350,12 @@ _0233DC90:
 	b _0233DCF0
 _0233DCBC:
 	ldrh r0, [r1, #2]
-	bl sub_02017B18
+	bl IsBgmPlaying
 	cmp r0, #0
 	moveq r0, #0x3c
 	streq r0, [r8, #0x24]
 	beq _0233DCF0
-	bl sub_02017B0C
+	bl IsBgmOverVeneer
 	cmp r0, #0
 	beq _0233DCF0
 	ldrb r0, [r8, #0x16]

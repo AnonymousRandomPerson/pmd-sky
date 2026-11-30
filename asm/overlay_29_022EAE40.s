@@ -46,7 +46,7 @@ _022EAEA8: .word 0x000003E7
 	arm_func_start ov29_022EAEAC
 ov29_022EAEAC: ; 0x022EAEAC
 	stmdb sp!, {r3, lr}
-	bl sub_02017ACC
+	bl FadeOutAllAudio
 	ldr r0, _022EAEE4 ; =0x0002CB02
 	ldr r2, _022EAEE8 ; =DUNGEON_PTR
 	ldr ip, _022EAEEC ; =0x000003E7

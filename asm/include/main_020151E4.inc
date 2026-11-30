@@ -32,7 +32,6 @@
 .public _020AF760
 .public _020AF76C
 .public _020AFC70
-.public _022A4BE8
 .public _s32_div_f
 .public _u32_div_f
 .public AtoiTagVeneer
@@ -63,7 +62,6 @@
 .public Rand16Bit
 .public SetAnimationForAnimationControl
 .public SetSpriteIdForAnimationControl
-.public StopBgmCommand
 .public StrcmpTagVeneer
 .public strcpy
 .public StringFromId
@@ -78,14 +76,6 @@
 .public sub_0200B3C0
 .public sub_0200B3D4
 .public sub_0200B3FC
-.public GetPlayingBgmId
-.public IsSongOverVeneer
-.public FadeOutBgm
-.public StopBgm2Command
-.public FadeOutBgm2
-.public StopMeCommand
-.public StopSeCommand
-.public FadeOutSe
 .public sub_0201C108
 .public sub_0201D12C
 .public sub_0201D1B0

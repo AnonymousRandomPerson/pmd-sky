@@ -145,7 +145,7 @@ _022EB0FC:
 	ldmia sp!, {r4, pc}
 _022EB108:
 	mov r0, #0x1e
-	bl sub_02017B7C
+	bl FadeOutBgmVeneer
 	mov r0, #0x1e
 	str r0, [r4, #4]
 	mov r0, #3
@@ -165,7 +165,7 @@ _022EB124:
 	movne r0, #1
 	strne r0, [r4]
 	ldmneia sp!, {r4, pc}
-	bl sub_02017B70
+	bl StopBgmCommandVeneer
 	mov r0, #0
 	str r0, [r4]
 	ldmia sp!, {r4, pc}

@@ -1,6 +1,6 @@
+#include "audio.h"
 #include "main_020332AC.h"
 
-extern void PlaySeVolumeWrapper(s32 idx);
 
 extern void sub_020331D4(struct unk_020332AC *m);
 
@@ -100,7 +100,7 @@ s32 sub_020333D8(struct unk_020332AC *m, s32 idx)
         return 0;
     }
 
-    PlaySeVolumeWrapper(idx);
+    PlayUiSound(idx);
     return 1;
 }
 

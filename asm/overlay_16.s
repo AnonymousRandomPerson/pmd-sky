@@ -882,9 +882,9 @@ _0238AD8C:
 	bl RemoveItemInStorage
 _0238ADA0:
 	ldr r0, _0238B124 ; =0x00003F01
-	bl sub_02017CB4
+	bl StopSeCommandVeneer
 	mov r0, #8
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	ldr r0, _0238B0CC ; =OVERLAY16_UNKNOWN_POINTER__NA_238CE40
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x46]
@@ -2024,9 +2024,9 @@ _0238BD8C:
 	bl RemoveItemInStorage
 _0238BDA0:
 	ldr r0, _0238C124 ; =0x00003F01
-	bl sub_02017CB4
+	bl StopSeCommandVeneer
 	mov r0, #8
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	ldr r0, _0238C0CC ; =OVERLAY16_UNKNOWN_POINTER__NA_238CE40
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x46]
@@ -2475,7 +2475,7 @@ _0238C380:
 	bl ov16_0238CC64
 	ldr r0, _0238CAE0 ; =0x00003F02
 	mov r1, #0x100
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 	bl sub_0203A5F0
 	ldr r0, _0238CADC ; =OVERLAY16_UNKNOWN_POINTER__NA_238CE40
 	mov r3, #0xa

@@ -9,7 +9,7 @@
 .public GetNbItemsInBag
 .public IsTextboxState3
 .public MemAlloc
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public SetCollectionMenuVoidFn
 .public SortItemsInBag
 .public sub_0202C654

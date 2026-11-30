@@ -351,9 +351,9 @@
 .public sub_0200BB60
 .public sub_0200BB74
 .public sub_0200BD14
-.public sub_02017A68
-.public sub_02017A80
-.public sub_02017ACC
+.public InitAudioCooldowns
+.public UpdateAudioCooldowns
+.public FadeOutAllAudio
 .public SuspendSoundDriverVeneer
 .public ResumeSoundDriverVeneer
 .public sub_0201BE28

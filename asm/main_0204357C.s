@@ -3446,7 +3446,7 @@ _02046234:
 	tst r0, #8
 	beq _020462F4
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r1, _020465D8 ; =UNK_STORAGE_STRUCT_0X410_PTR
 	mov r0, r4
 	ldr r1, [r1]
@@ -5542,7 +5542,7 @@ _02047CB8:
 	beq _02047D0C
 _02047CF0:
 	mov r0, #1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #3
 	str r0, [r5, #0x11c]
 	mov r0, #1
@@ -5576,7 +5576,7 @@ _02047D34:
 	b _02047D74
 _02047D6C:
 	mov r0, #3
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _02047D74:
 	mov r6, #1
 	b _02047DC4
@@ -5598,7 +5598,7 @@ _02047D8C:
 	strgth r3, [r1, #0x74]
 	bgt _02047DC0
 	mov r0, #3
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _02047DC0:
 	mov r6, #1
 _02047DC4:
@@ -5668,7 +5668,7 @@ _02047EAC:
 	mov r1, #3
 	mov r0, #1
 	str r1, [r5, #0x11c]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _02047EE4
 _02047EC0:
 	mov r0, #4

@@ -5,7 +5,7 @@
 
 extern struct dungeon *DUNGEON_PTR[];
 
-extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, s32 se_id);
+extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id);
 
 extern s32 GetEffectAnimationWanOffset(s32 id);
 

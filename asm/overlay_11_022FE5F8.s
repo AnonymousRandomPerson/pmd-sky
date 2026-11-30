@@ -9214,7 +9214,7 @@ _02305D08:
 	ldr r1, [r1]
 	str r0, [r1, #0x44]
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02306148 ; =ov11_02324D84
 	ldr r0, [r0]
 	ldrsb r0, [r0, #0x49]
@@ -9247,7 +9247,7 @@ _02305D9C:
 	cmp r0, #0
 	bne _02305DE4
 	mov r0, #5
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _02305DE4:
 	bl SortItemsInBag
 	bl GetNbItemsInBag
@@ -9828,7 +9828,7 @@ _02306524:
 	cmp r0, #0
 	beq _02306538
 	mov r0, #3
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 _02306538:
 	ldr r0, _02306768 ; =ov11_02324D88
 	mov r3, #0xa
@@ -10212,7 +10212,7 @@ _023069F4:
 	cmp r0, #0
 	beq _02306A08
 	mov r0, #3
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 _02306A08:
 	ldr r0, _02306C38 ; =ov11_02324D88
 	mov r3, #0xa
@@ -10509,7 +10509,7 @@ _02306D84:
 	cmp r0, #0
 	beq _02306DA0
 	mov r0, #3
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 _02306DA0:
 	bl ov11_023071C4
 	ldr r0, _023071C0 ; =ov11_02324D88
@@ -10552,7 +10552,7 @@ _02306DE8:
 	ldr r1, [r1]
 	str r0, [r1, #4]
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl sub_0203A5F0
 	bl sub_0203A51C
 	ldr r0, _023071C0 ; =ov11_02324D88

@@ -20,7 +20,7 @@
 .public strcmp
 .public StringFromId
 .public sub_0200D208
-.public sub_02017B70
-.public sub_02017B7C
+.public StopBgmCommandVeneer
+.public FadeOutBgmVeneer
 .public SubstitutePlaceholderStringTags
 .public UpdateEntityPixelPos

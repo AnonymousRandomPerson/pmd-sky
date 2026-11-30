@@ -20,7 +20,7 @@ ov29_022EAD68: ; 0x022EAD68
 	b _022EADA4
 _022EAD88:
 	mov r0, r5
-	bl sub_02017C68
+	bl IsSeActiveWrapper
 	cmp r0, #0
 	beq _022EADAC
 	mov r0, r4
@@ -45,7 +45,7 @@ _022EADAC:
 	mov r0, r0, asr #0x10
 	bl MusicTableIdxToMusicId
 	mov r4, r0
-	bl sub_02017B18
+	bl IsBgmPlaying
 	cmp r0, #0
 	mov r0, r4
 	bne _022EAE00

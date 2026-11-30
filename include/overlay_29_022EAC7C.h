@@ -8,8 +8,8 @@ void PlayDungeonTipSound__022EB63C(void);
 void ov29_022EAC9C(void);
 void ov29_022EACAC(void);
 void PlayDungeonTipSound__022EB66C(void);
-void PlaySeByIdIfNotSilence(s32 id);
-void PlayMeByIdIfNot998(s32 id);
+void PlaySeByIdIfNotSilence(u16 id);
+void PlayMeByIdIfNot998(u16 id);
 enum music_id MusicTableIdxToMusicId(s32 music_table_idx);
 
 #endif

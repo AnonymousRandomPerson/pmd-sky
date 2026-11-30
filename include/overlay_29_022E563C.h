@@ -9,9 +9,9 @@
 void ov29_022E563C(struct pixel_position *pixel_pos);
 
 void ov29_022E5650(struct entity *a, struct entity *b);
-void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, s32 se_id);
-void ov29_022E56D4(struct position *pos, s32 se_id);
-void ov29_022E56F4(struct entity *entity, s32 id);
+void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id);
+void ov29_022E56D4(struct position *pos, u16 se_id);
+void ov29_022E56F4(struct entity *entity, u16 id);
 void PlayItemThrowSfx(struct entity *entity, enum item_category category);
 void PlayMissSfx__022E611C(struct entity *attacker, struct entity *defender);
 void PlayMissSfx__022E6150(struct entity *entity);

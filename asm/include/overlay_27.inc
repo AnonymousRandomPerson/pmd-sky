@@ -51,7 +51,7 @@
 .public ov11_022DC504
 .public ov11_0230CE58
 .public ov11_02324DB8
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public PreprocessString
 .public PreprocessStringFromId
 .public RemoveEmptyItemsInBag

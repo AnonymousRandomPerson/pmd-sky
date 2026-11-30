@@ -13740,7 +13740,7 @@ _023346EC:
 	tst r0, #0xc0
 	beq _02334764
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl ov01_02334E20
 	ldr r0, _02334B90 ; =ov01_0233C1A0
 	ldr r0, [r0, #4]
@@ -13793,7 +13793,7 @@ _023347B0:
 	cmpeq r0, r1
 	bne _02334804
 	mov r0, #1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _023349B4
 _02334804:
 	bl ov01_02334B94
@@ -13915,7 +13915,7 @@ _023348F8:
 	b _023349B4
 _0233491C:
 	mov r0, #1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl ov01_02334D04
 	cmp r0, #0
 	blt _023349B4
@@ -13939,7 +13939,7 @@ _02334954:
 	cmpne r0, #0
 	bne _023349A8
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl ov01_02334E20
 	ldr r0, _02334B90 ; =ov01_0233C1A0
 	ldr r0, [r0, #4]
@@ -13952,7 +13952,7 @@ _02334954:
 	b _023349B4
 _023349A8:
 	mov r0, #4
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl ov01_02335208
 _023349B4:
 	mov r0, #0
@@ -13977,7 +13977,7 @@ _023349BC:
 	tst r0, #0x10
 	beq _02334A18
 	mov r0, #3
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #1
 	bl ov01_02335154
 	b _02334AD8
@@ -13985,7 +13985,7 @@ _02334A18:
 	tst r0, #0x20
 	beq _02334AD8
 	mov r0, #3
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mvn r0, #0
 	bl ov01_02335154
 	b _02334AD8
@@ -13998,12 +13998,12 @@ _02334A34:
 	b _02334AD0
 _02334A4C:
 	mov r0, #1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl ov01_02334D04
 	b _02334AD8
 _02334A5C:
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02334B90 ; =ov01_0233C1A0
 	ldr r0, [r0, #4]
 	ldrsb r0, [r0]
@@ -14185,7 +14185,7 @@ ov01_02334C34: ; 0x02334C34
 	cmp r0, #0
 	bne _0233641C
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, [sl, #0xc]
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0233641C:
@@ -14272,7 +14272,7 @@ _02336528_JP:
 	str r1, [sl, #0xc]
 	ldr r1, [sl, #4]
 	str r8, [r1, r7, lsl #2]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #1
 	bl ov01_02335154
 	ldr r0, [sl, #0xc]
@@ -14285,7 +14285,7 @@ _02336528_JP:
 	cmp r0, #0
 	bne _02334C5C
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, [r7, #0xc]
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02334C5C:
@@ -14345,7 +14345,7 @@ _02334CD8:
 	str r1, [r7, #0xc]
 	ldr r1, [r7, #4]
 	str r5, [r1, r4, lsl #2]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #1
 	bl ov01_02335154
 	ldr r0, [r7, #0xc]
@@ -16044,7 +16044,7 @@ _02336150:
 	tst r0, #8
 	beq _02336178
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02336534 ; =ov01_0233C1A8
 	mov r1, #0xb
 	ldr r0, [r0]
@@ -16073,7 +16073,7 @@ _0233618C:
 	cmp r0, #0
 	bne _023361D4
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r2, #0
 	b _023362DC
 _023361D4:
@@ -16081,12 +16081,12 @@ _023361D4:
 	mov r0, #3
 	ldr r1, [r1]
 	strb r4, [r1, #0x15]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r2, #1
 	b _023362DC
 _023361F0:
 	mov r0, #3
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02336534 ; =ov01_0233C1A8
 	ldr r2, [r0]
 	ldrsb r1, [r2, #0x14]
@@ -16121,7 +16121,7 @@ _02336238:
 	cmp r0, #0
 	bne _02336284
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r2, #0
 	b _023362DC
 _02336284:
@@ -16129,12 +16129,12 @@ _02336284:
 	mov r0, #3
 	ldr r1, [r1]
 	strb r4, [r1, #0x15]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r2, #1
 	b _023362DC
 _023362A0:
 	mov r0, #3
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02336534 ; =ov01_0233C1A8
 	ldr r2, [r0]
 	ldrsb r1, [r2, #0x14]
@@ -16258,12 +16258,12 @@ _02336458:
 	cmp sl, r0
 	blt _02336400
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _02336528
 _02336474:
 	mov r0, #1
 	str r0, [r1, #0xdc]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _0233653C ; =ov01_0233CA70
 	mvn r1, #0
 	str r1, [r0]
@@ -16647,7 +16647,7 @@ _023369B8:
 	tst r0, #8
 	beq _023369E0
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02336B4C ; =ov01_0233C1A8
 	mov r2, #0xb
 	ldr r1, [r0]
@@ -16676,7 +16676,7 @@ _023369F4:
 	cmp r0, #0
 	bne _02336A3C
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #0
 	b _02336B44
 _02336A3C:
@@ -16684,12 +16684,12 @@ _02336A3C:
 	mov r0, #3
 	ldr r1, [r1]
 	strb r4, [r1, #0x15]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #1
 	b _02336B44
 _02336A58:
 	mov r0, #3
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02336B4C ; =ov01_0233C1A8
 	ldr r2, [r0]
 	ldrsb r1, [r2, #0x14]
@@ -16724,7 +16724,7 @@ _02336AA0:
 	cmp r0, #0
 	bne _02336AEC
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #0
 	b _02336B44
 _02336AEC:
@@ -16732,12 +16732,12 @@ _02336AEC:
 	mov r0, #3
 	ldr r1, [r1]
 	strb r4, [r1, #0x15]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #1
 	b _02336B44
 _02336B08:
 	mov r0, #3
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02336B4C ; =ov01_0233C1A8
 	ldr r2, [r0]
 	ldrsb r1, [r2, #0x14]
@@ -17009,11 +17009,11 @@ _02336E98:
 	mov r0, #7
 	ldr r1, [r1]
 	strb r7, [r1, #0x15]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _02336FFC
 _02336EC0:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _02336FFC
 _02336ECC:
 	sub r0, r4, #0xc
@@ -17126,7 +17126,7 @@ ov01_02337014: ; 0x02337014
 	cmp r0, #0xa
 	bge _02337090
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _023370A4 ; =ov01_0233C1A8
 	ldr r2, _023370A8 ; =ov01_0233BCA4
 	ldr ip, [r0]
@@ -17205,7 +17205,7 @@ _02337120:
 	streq r0, [r3, #4]
 	ldmeqia sp!, {r3, pc}
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02337170 ; =ov01_0233C1A8
 	mov r1, #0
 	ldr r0, [r0]
@@ -17213,7 +17213,7 @@ _02337120:
 	ldmia sp!, {r3, pc}
 _0233714C:
 	mov r0, #1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02337170 ; =ov01_0233C1A8
 	mov r1, #0xa
 	ldr r2, [r0]

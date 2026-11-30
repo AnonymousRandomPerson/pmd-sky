@@ -9,7 +9,7 @@ SubtractMoneyCarriedWithSfx: ; 0x022F07BC
 	rsb r0, r0, #0
 	bl AddMoneyCarried
 	ldr r0, _022F07D4 ; =0x00001308
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022F07D4: .word 0x00001308
@@ -473,7 +473,7 @@ _022F0D78:
 	tst r3, #6
 	beq _022F0D98
 	ldr r0, _022F0ED8 ; =0x00003F03
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	b _022F0E30
 _022F0D98:
 	ldrb r0, [r5]

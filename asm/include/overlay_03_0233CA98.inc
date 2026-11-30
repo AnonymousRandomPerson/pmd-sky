@@ -189,7 +189,7 @@
 .public ov03_02346BDC
 .public ov03_02346BE0
 .public ov03_02346BF0
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public PrintIqSkillsMenu
 .public RandInt
 .public RollRandomItemReward

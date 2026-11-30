@@ -241,7 +241,7 @@
 .public ov11_0238A068
 .public ov16_0238CC94
 .public ov16_0238CCA8
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public RandInt
 .public Render3dElement64
 .public ScriptStationLoadTalk

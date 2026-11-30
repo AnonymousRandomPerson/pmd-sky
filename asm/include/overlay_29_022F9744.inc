@@ -51,7 +51,7 @@
 .public SetPreprocessorArgsIdVal
 .public SetPreprocessorArgsStringToName
 .public ShouldDisplayEntityWrapper
-.public sub_02017C50
+.public PlayMeByIdVeneer
 .public sub_02050FF8
 .public sub_02052E2C
 .public sub_02056228

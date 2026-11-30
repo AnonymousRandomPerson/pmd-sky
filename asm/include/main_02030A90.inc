@@ -14,7 +14,7 @@
 .public MemAlloc
 .public MemFree
 .public NewWindowScreenCheck
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public PlayWindowInputSound
 .public sub_020063A0
 .public sub_020063F4

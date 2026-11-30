@@ -5,7 +5,7 @@ extern bool8 MonsterIsType(struct entity *entity, enum type_id type_id);
 
 extern s32 GetEffectAnimationWanOffset(s32 id);
 
-extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, s32 se_id);
+extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id);
 
 void PlayInvisifySeIfShouldDisplayEntity(struct entity *entity)
 {

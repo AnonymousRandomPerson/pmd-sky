@@ -46,7 +46,7 @@
 .public MemFree
 .public ov11_022DC504
 .public ov11_0238A134
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public PreprocessString
 .public RemoveEmptyItemsInBag
 .public RemoveItem

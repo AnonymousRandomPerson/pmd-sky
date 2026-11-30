@@ -64,7 +64,7 @@ void ov29_022E5650(struct entity *a, struct entity *b)
     PlayEffectAnimationEntity(b, 0x167, 1, GetEffectAnimationWanOffset(0x167), 2, 0, -1, 0);
 }
 
-void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, s32 se_id)
+void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id)
 {
     if (entity == NULL) {
         PlaySeByIdIfNotSilence(se_id);
@@ -75,14 +75,14 @@ void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, s32 se_id)
     PlaySeByIdIfNotSilence(se_id);
 }
 
-void ov29_022E56D4(struct position *pos, s32 se_id)
+void ov29_022E56D4(struct position *pos, u16 se_id)
 {
     if (!IsPositionVisibleAndOnScreen(pos))
         return;
     PlaySeByIdIfNotSilence(se_id);
 }
 
-void ov29_022E56F4(struct entity *entity, s32 id)
+void ov29_022E56F4(struct entity *entity, u16 id)
 {
     if (entity == NULL) {
         PlayMeByIdIfNot998(id);
@@ -286,7 +286,7 @@ s32 ov29_022E5BD8(struct entity *entity)
 
 void PlayStairsSfx(void)
 {
-    s32 se_id = 0x3F00;
+    u16 se_id = 0x3F00;
 
     switch (GetFloorType()) {
     case 1:
@@ -373,7 +373,7 @@ void ov29_022E5F20(void)
 void ov29_022E5FE8(enum weather_id weather, bool8 param_2)
 {
     struct entity *entity;
-    s32 se_id;
+    u16 se_id;
     s32 effect_id;
     s32 alt_effect_id;
 

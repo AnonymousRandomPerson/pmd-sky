@@ -41,10 +41,10 @@
 .public sub_02003BC8
 .public sub_02006BFC
 .public sub_02006C8C
-.public sub_02017B0C
-.public sub_02017B18
-.public sub_02017B70
-.public sub_02017B7C
+.public IsBgmOverVeneer
+.public IsBgmPlaying
+.public StopBgmCommandVeneer
+.public FadeOutBgmVeneer
 .public sub_020263C8
 .public sub_020265A8
 .public sub_02027B1C

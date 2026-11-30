@@ -161,9 +161,9 @@
 .public sub_02006C8C
 .public sub_02006E14
 .public sub_02008F84
-.public sub_02017A68
-.public sub_02017A80
-.public sub_02017ACC
+.public InitAudioCooldowns
+.public UpdateAudioCooldowns
+.public FadeOutAllAudio
 .public sub_0201BE28
 .public sub_0201BE84
 .public sub_0201BF4C

@@ -1,3 +1,4 @@
+#include "audio.h"
 #include "dg.h"
 #include "spawn_1.h"
 #include "options.h"
@@ -221,7 +222,6 @@ extern void ov29_0234CB54(void);
 extern s32 sub_02001808(void);
 extern void sub_02009194(s32, s32);
 extern void sub_020091B0(s32, s32);
-extern u16 sub_02017B00(void);
 extern bool8 sub_0204F1B4(s8 *result);
 extern void *sub_02051DFC(u32, u32);
 extern void *sub_02051ED4(u32);
@@ -333,7 +333,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
     ov29_022ED030();
     LoadWeather3DFiles();
     ov29_02338F10();
-    u16 music_id = sub_02017B00();
+    u16 music_id = GetPlayingBgmIdVeneer();
     ov29_022EAF48(music_id, init_field_0x4);
     AllocTopScreenStatus();
     ov29_022E6F94();

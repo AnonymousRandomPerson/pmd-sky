@@ -6,7 +6,7 @@ extern bool8 ShouldDisplayEntityAdvanced(struct entity *entity);
 extern void DisplayAnimatedNumbers(s32 amount, struct entity *entity, bool8 display_sign,
                                    s32 color);
 
-extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, s32 se_id);
+extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id);
 
 void ov29_022E46C0(struct entity *entity)
 {

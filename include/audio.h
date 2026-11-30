@@ -6,13 +6,81 @@
 struct audio_command;
 struct audio_resource;
 
+void InitAudioCooldowns(void);
+
+void UpdateAudioCooldowns(void);
+
+void StopAllAudio(void);
+
+void FadeOutAllAudio(u16 fade_out_frames);
+
+u16 GetPlayingBgmIdVeneer(void);
+
+bool8 IsBgmOverVeneer(void);
+
+// ID 999 tests whether any BGM is playing.
+bool8 IsBgmPlaying(u16 bgm_id);
+
+void PlayBgmByIdVeneer(u16 bgm_id);
+
+void PlayBgmByIdVolumeVeneer(u16 bgm_id, u16 fade_in_frames, u16 volume);
+
+void StopBgmCommandVeneer(void);
+
+void FadeOutBgmVeneer(u16 fade_out_frames);
+
+void ChangeBgmVolumeVeneer(u16 fade_frames, u16 volume);
+
+// ID 999 tests whether any BGM is playing.
+bool8 IsBgm2Playing(s32 bgm_id);
+
+void PlayBgm2ByIdVeneer(u16 bgm_id);
+
+void PlayBgm2ByIdVolumeVeneer(u16 bgm_id, u16 fade_in_frames, u16 volume);
+
+void StopBgm2CommandVeneer(void);
+
+void FadeOutBgm2Veneer(u16 fade_out_frames);
+
+void ChangeBgm2VolumeVeneer(u16 fade_frames, u16 volume);
+
+// ID 998 tests whether any ME is playing.
+bool8 IsMePlaying(s32 me_id);
+
+void PlayMeByIdVeneer(u16 me_id);
+
+void StopMeCommandVeneer(void);
+
+bool8 IsSeActiveWrapper(u16 se_id);
+
+void PlaySeByIdVolumeVeneer(u16 se_id, u16 volume);
+
+void PlaySeById(u16 se_id);
+
+void PlaySeByIdFullSpecVeneer(u16 se_id, u16 fade_frames, u16 volume, s16 pan);
+
+void ChangeSeVolumeVeneer(u16 se_id, u16 fade_frames, u16 volume);
+
+void ChangeSePanVeneer(u16 se_id, u16 fade_frames, s16 pan);
+
+void StopSeCommandVeneer(u16 se_id);
+
+void FadeOutSeVeneer(u16 se_id, u16 fade_out_frames);
+
+// Plays one of the eight UI sounds in _0209915C at full volume.
+// Mainly menu-based sounds like accepting option, cancelling menu, etc.
+void PlayUiSound(s32 sound_index);
+
+// Probably plays the 'text-reveal sound' in dialog with a cooldown as rate limit
+void PlayTextRevealSound(void);
+
 void InitMusicCommandState(void);
 
 u16 GetPlayingBgmId(void);
 
 u16 GetRequestedBgmId(void);
 
-bool8 IsSongOverVeneer(void);
+bool8 IsBgmOver(void);
 
 void PlayBgmById(u16 bgm_id);
 
@@ -36,7 +104,7 @@ void PlayBgm2ByIdVolume(u16 bgm_id, u16 fade_in_frames, u16 volume);
 
 void StopBgm2Command(void);
 
-void FadeOutBgm2(s16 fade_out_frames);
+void FadeOutBgm2(u16 fade_out_frames);
 
 void ChangeBgm2Volume(u16 fade_frames, u16 volume);
 

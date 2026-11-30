@@ -1,3 +1,4 @@
+#include "audio.h"
 #include "overlay_29_022EAC7C.h"
 
 
@@ -5,50 +6,48 @@
 extern u16 MUSIC_ID_TABLE[170];
 extern enum music_id RANDOM_MUSIC_ID_TABLE[30][4];
 
-extern void sub_02017C50(s32 id);
-extern void sub_02017C74(s32, s32);
 
 void PlayLevelUpSound(void)
 {
-    sub_02017C50(1);
+    PlayMeByIdVeneer(1);
 }
 
 void PlayDungeonTipSound__022EB63C(void)
 {
-    sub_02017C50(7);
+    PlayMeByIdVeneer(7);
 }
 
 void ov29_022EAC9C(void)
 {
-    sub_02017C50(0);
+    PlayMeByIdVeneer(0);
 }
 
 void ov29_022EACAC(void)
 {
-    sub_02017C50(5);
+    PlayMeByIdVeneer(5);
 }
 
 void PlayDungeonTipSound__022EB66C(void)
 {
-    sub_02017C50(7);
+    PlayMeByIdVeneer(7);
 }
 
-void PlaySeByIdIfNotSilence(s32 id)
+void PlaySeByIdIfNotSilence(u16 id)
 {
     if (id == 0x3F00) {
         return;
     }
 
-    sub_02017C74(id, 0x100);
+    PlaySeByIdVolumeVeneer(id, 0x100);
 }
 
-void PlayMeByIdIfNot998(s32 id)
+void PlayMeByIdIfNot998(u16 id)
 {
     if (id == 998) {
         return;
     }
 
-    sub_02017C50(id);
+    PlayMeByIdVeneer(id);
 }
 
 enum music_id MusicTableIdxToMusicId(s32 music_table_idx)

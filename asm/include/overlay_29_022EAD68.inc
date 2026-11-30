@@ -6,5 +6,5 @@
 .public IsCurrentFixedRoomBossFight
 .public MusicTableIdxToMusicId
 .public ov29_022EAE40
-.public sub_02017B18
-.public sub_02017C68
+.public IsBgmPlaying
+.public IsSeActiveWrapper
