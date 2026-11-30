@@ -18,7 +18,7 @@ u16 GetPlayingBgmIdVeneer(void);
 
 bool8 IsBgmOverVeneer(void);
 
-// ID 999 tests whether any BGM is playing.
+// MUSIC_NONE_0x3E7 tests whether any BGM is playing.
 bool8 IsBgmPlaying(u16 bgm_id);
 
 void PlayBgmByIdVeneer(u16 bgm_id);
@@ -31,7 +31,7 @@ void FadeOutBgmVeneer(u16 fade_out_frames);
 
 void ChangeBgmVolumeVeneer(u16 fade_frames, u16 volume);
 
-// ID 999 tests whether any BGM is playing.
+// MUSIC_NONE_0x3E7 tests whether any BGM is playing.
 bool8 IsBgm2Playing(s32 bgm_id);
 
 void PlayBgm2ByIdVeneer(u16 bgm_id);
@@ -44,7 +44,7 @@ void FadeOutBgm2Veneer(u16 fade_out_frames);
 
 void ChangeBgm2VolumeVeneer(u16 fade_frames, u16 volume);
 
-// ID 998 tests whether any ME is playing.
+// ME_NONE tests whether any ME is playing.
 bool8 IsMePlaying(s32 me_id);
 
 void PlayMeByIdVeneer(u16 me_id);

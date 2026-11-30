@@ -2716,6 +2716,60 @@ enum music_id {
     MUSIC_NONE_0x3E7 = 999,
 };
 
+// Sound effect IDs pack the category in the high byte and the sequence index in the low byte.
+// This enum is incomplete with only known ids named.
+enum sound_effect_id {
+    SE_NONE = 0x3F00, // No selected SE in playback state
+    SE_TEXT_REVEAL = 0x3F05, // Rate-limited dialogue text sound
+};
+
+// Music effect IDs select SOUND/ME/me%04d.smd.
+enum music_effect_id {
+    ME_UNKNOWN_0 = 0,
+    ME_LEVEL_UP = 1,
+    ME_UNKNOWN_2 = 2,
+    ME_UNKNOWN_3 = 3,
+    ME_UNKNOWN_4 = 4,
+    ME_UNKNOWN_5 = 5,
+    ME_UNKNOWN_6 = 6,
+    ME_DUNGEON_TIP = 7,
+    ME_UNKNOWN_8 = 8,
+    ME_UNKNOWN_9 = 9,
+    ME_UNKNOWN_10 = 10,
+    ME_UNKNOWN_11 = 11,
+    ME_UNKNOWN_12 = 12,
+    ME_UNKNOWN_13 = 13,
+    ME_NONE = 998, // No selected ME
+};
+
+enum dse_sequence_param_flags {
+    DSE_PARAM_TEMPO  = 1,
+    DSE_PARAM_BEND   = 2,
+    DSE_PARAM_VOLUME = 4,
+    DSE_PARAM_PAN    = 8,
+};
+
+enum audio_command_type {
+    AUDIO_COMMAND_FREE                  = 0,
+    AUDIO_COMMAND_UNKNOWN_1             = 1,
+    AUDIO_COMMAND_RESET_SOUND_DRIVER    = 2,
+    AUDIO_COMMAND_PLAY_BGM              = 3,
+    AUDIO_COMMAND_PLAY_BGM_WHEN_IDLE    = 4,
+    AUDIO_COMMAND_STOP_BGM              = 5,
+    AUDIO_COMMAND_CHANGE_BGM_VOLUME     = 6,
+    AUDIO_COMMAND_PLAY_BGM2             = 7,
+    AUDIO_COMMAND_PLAY_BGM2_WHEN_IDLE   = 8,
+    AUDIO_COMMAND_STOP_BGM2             = 9,
+    AUDIO_COMMAND_CHANGE_BGM2_VOLUME    = 10,
+    AUDIO_COMMAND_PLAY_ME               = 11,
+    AUDIO_COMMAND_STOP_ME               = 12,
+    AUDIO_COMMAND_PLAY_SE               = 13,
+    AUDIO_COMMAND_PLAY_SE_FULL_SPEC     = 14,
+    AUDIO_COMMAND_STOP_SE               = 15,
+    AUDIO_COMMAND_CHANGE_SE_VOLUME      = 16,
+    AUDIO_COMMAND_CHANGE_SE_PAN         = 17,
+};
+
 // Status IDs
 // While there seems to be a global status order, this enum isn't used exactly that way in
 // practice. See the comments for struct status.
