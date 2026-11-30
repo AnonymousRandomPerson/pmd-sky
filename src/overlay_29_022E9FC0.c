@@ -6,6 +6,7 @@
 #include "main_0201BCCC.h"
 #include "options.h"
 #include "overlay_29_0234B104.h"
+#include "overlay_29_0237C694.h"
 
 struct unk_02353560 {
     u8 field_0x0;
@@ -51,9 +52,9 @@ struct unk_0237C850 {
 };
 
 extern struct dungeon *DUNGEON_PTR[2];
+extern struct dungeon_button_input DUNGEON_BUTTON_INPUT;
 extern struct unk_02353560 ov29_02353560;
 extern struct unk_0237C850 DUNGEON_FRAMES_PASSED;
-extern u16 DUNGEON_BUTTON_INPUT[8];
 extern u8 *ov29_02353540;
 extern struct unk_0201BCCC *OBJ_GRAPHICS_CONTROLS_PTR;
 
@@ -233,7 +234,7 @@ void ov29_022EA3B4(s32 param_1)
         else {
             ov29_022EA324(param_1);
         }
-    } while (DUNGEON_BUTTON_INPUT[0] & 0xF0);
+    } while (DUNGEON_BUTTON_INPUT.cur_held_buttons & 0xF0);
 }
 
 void ov29_022EA3F8(s32 unused0, s32 unused1)

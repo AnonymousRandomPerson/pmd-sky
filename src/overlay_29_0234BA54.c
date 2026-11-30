@@ -1,9 +1,10 @@
 #include "overlay_29_0234BA54.h"
 #include "overlay_29_0234B024.h"
 #include "overlay_29_022E9FC0.h"
+#include "overlay_29_0237C694.h"
 
 extern struct message_log_info MESSAGE_LOG_INFO;
-extern u16 DUNGEON_BUTTON_INPUT[8];
+extern struct dungeon_button_input DUNGEON_BUTTON_INPUT;
 
 extern void ov29_022E0B60(s32 a);
 extern void ov29_0233A248(s32 a);
@@ -31,11 +32,11 @@ void WaitUntilAlertBoxPauseIsOver(u32 param_1)
             return;
         }
 
-        if ((DUNGEON_BUTTON_INPUT[0] & 3) == 3) {
+        if ((DUNGEON_BUTTON_INPUT.cur_held_buttons & 3) == 3) {
             return;
         }
 
-        if (DUNGEON_BUTTON_INPUT[1] & 240) {
+        if (DUNGEON_BUTTON_INPUT.cur_pressed_buttons & 240) {
             return;
         }
 

@@ -21,6 +21,8 @@
 #include "overlay_29_022EC7E8.h"
 #include "overlay_29_022E9FC0.h"
 #include "overlay_29_0234B104.h"
+#include "overlay_29_022E0A18.h"
+#include "overlay_29_0237C694.h"
 
 #ifdef JAPAN
 #define SET_LEADER_ACTION_DATA_OFFSET -0x2C1
@@ -45,8 +47,8 @@ struct unk_0237C9A4 {
 };
 
 extern struct dungeon *DUNGEON_PTR;
+extern struct dungeon_button_input DUNGEON_BUTTON_INPUT;
 extern struct unk_0237C9A4 ov29_0237C9A4;
-extern u16 DUNGEON_BUTTON_INPUT[8];
 extern u16 ov29_0237C6A4;
 
 extern bool8 CanSeeTarget(struct entity *user, struct entity *target);
@@ -77,7 +79,6 @@ extern s32 TryPointCameraToMonster();
 extern s32 WaitUntilAlertBoxPauseIsOver();
 extern s32 YesNoMenu();
 extern s32 abs();
-extern s32 ov29_022E0B44();
 extern void ov29_022E0C2C(u32);
 extern s32 ov29_022E0C3C();
 extern void ov29_022E81F8(void);
@@ -314,7 +315,7 @@ void SetLeaderAction(void)
                 }
             }
             if (r8a != 0 ||
-                ((DUNGEON_BUTTON_INPUT[0] & 1) && (DUNGEON_BUTTON_INPUT[0] & 2))) {
+                ((DUNGEON_BUTTON_INPUT.cur_held_buttons & 1) && (DUNGEON_BUTTON_INPUT.cur_held_buttons & 2))) {
                 if (CeilFixedPoint(monster->belly) != 0) {
                     SetLeaderActionFields(1);
                     DUNGEON_PTR->pass_turn = TRUE;
@@ -440,7 +441,7 @@ void SetLeaderAction(void)
             } else if (ov29_0237C9A4.field_0x2 != 0) {
                 pressed = 0;
             } else {
-                b1 = DUNGEON_BUTTON_INPUT[0];
+                b1 = DUNGEON_BUTTON_INPUT.cur_held_buttons;
                 b2 = b1;
                 h1 = b1 & 0xF0;
                 h2 = b2 & 0xF0;
@@ -472,7 +473,7 @@ void SetLeaderAction(void)
             }
             if (ov29_0237C9A4.field_0x2 == 0 && pressed) {
                 if (local_64 == 0) {
-                    if (DUNGEON_BUTTON_INPUT[0] & 2) {
+                    if (DUNGEON_BUTTON_INPUT.cur_held_buttons & 2) {
                         if (GetMonsterInFront(leader) == NULL ||
                             ov29_022F37D0(leader, monster) != 0) {
                             local_48 = 0;
@@ -488,7 +489,7 @@ void SetLeaderAction(void)
                 }
             } else if (ov29_0237C9A4.field_0x2 == 0 && local_5c != 0) {
                 local_48 = 1;
-            } else if (DUNGEON_BUTTON_INPUT[1] & 1) {
+            } else if (DUNGEON_BUTTON_INPUT.cur_pressed_buttons & 1) {
                 local_48 = 1;
             }
             local_64 = 0;
@@ -517,7 +518,7 @@ void SetLeaderAction(void)
                 }
             }
             if (local_48 != 0 || local_34 != 0 || local_30 != 0 || fpflag != 0) {
-                if (local_2c == 0 && (DUNGEON_BUTTON_INPUT[0] & 2)) {
+                if (local_2c == 0 && (DUNGEON_BUTTON_INPUT.cur_held_buttons & 2)) {
                     if (CeilFixedPoint(monster->belly) != 0) {
                         SetLeaderActionFields(1);
                         DUNGEON_PTR->pass_turn = TRUE;
@@ -530,7 +531,7 @@ void SetLeaderAction(void)
                         DUNGEON_PTR->pass_turn = TRUE;
                         break;
                     }
-                    if ((DUNGEON_BUTTON_INPUT[0] & 0x200) || fpflag != 0) {
+                    if ((DUNGEON_BUTTON_INPUT.cur_held_buttons & 0x200) || fpflag != 0) {
                         for (i = 0; i < 4; i++) {
                             exists = (monster->moves.moves[i].flags0 & 1) != 0;
                             if (exists && (((volatile struct move *) monster->moves.moves)[i].flags0 & 8)) {
@@ -605,7 +606,7 @@ void SetLeaderAction(void)
                     break;
                 }
             }
-            if (DUNGEON_BUTTON_INPUT[1] & 0x400) {
+            if (DUNGEON_BUTTON_INPUT.cur_pressed_buttons & 0x400) {
                 buf[0] = 1;
                 buf[1] = 0;
                 buf[2] = 0;
@@ -625,7 +626,7 @@ void SetLeaderAction(void)
                     break;
                 }
             }
-            if (DUNGEON_BUTTON_INPUT[3] & 2) {
+            if (DUNGEON_BUTTON_INPUT.cur_released_buttons & 2) {
                 buf[0] = 1;
                 buf[1] = 0;
                 buf[2] = 0;
@@ -639,13 +640,13 @@ void SetLeaderAction(void)
                 buf[3] = 0;
                 break;
             }
-            if (!(DUNGEON_BUTTON_INPUT[0] & 0x800) &&
-                !(DUNGEON_BUTTON_INPUT[0] & 8) && flag_40 == 0 &&
+            if (!(DUNGEON_BUTTON_INPUT.cur_held_buttons & 0x800) &&
+                !(DUNGEON_BUTTON_INPUT.cur_held_buttons & 8) && flag_40 == 0 &&
                 display->team_menu_or_grid) {
                 HideTileGrid();
                 ov29_0237C9A4.field_0x2 = 0;
             }
-            if ((DUNGEON_BUTTON_INPUT[0] & 0x200) && (DUNGEON_BUTTON_INPUT[1] & 2)) {
+            if ((DUNGEON_BUTTON_INPUT.cur_held_buttons & 0x200) && (DUNGEON_BUTTON_INPUT.cur_pressed_buttons & 2)) {
                 IsTextLogOnTopScreen();
                 PlaySeVolumeWrapper(4);
                 OpenMessageLog(0, 1);
@@ -657,7 +658,7 @@ void SetLeaderAction(void)
                 sub_02006B70();
             }
             local_44 = 0;
-            if (DUNGEON_BUTTON_INPUT[0] & 0x100) {
+            if (DUNGEON_BUTTON_INPUT.cur_held_buttons & 0x100) {
                 if (ov29_0237C9A4.field_0x1 == 0) {
                     ov29_0237C9A4.field_0x4 = 0;
                 }
@@ -666,7 +667,7 @@ void SetLeaderAction(void)
                 ov29_0237C9A4.field_0x1 = 0;
             }
             r8flag = 0;
-            if ((DUNGEON_BUTTON_INPUT[1] & 0x800) || (DUNGEON_BUTTON_INPUT[1] & 8)) {
+            if ((DUNGEON_BUTTON_INPUT.cur_pressed_buttons & 0x800) || (DUNGEON_BUTTON_INPUT.cur_pressed_buttons & 8)) {
                 r8flag = 1;
             }
             if (flag_40 != 0 && ov29_0237C9A4.field_0x2 == 0) {
@@ -714,8 +715,8 @@ void SetLeaderAction(void)
                 ov29_022E0B44();
             }
             if (local_38 != 0 ||
-                ((DUNGEON_BUTTON_INPUT[0] & 0x200) &&
-                 (DUNGEON_BUTTON_INPUT[1] & 0x100))) {
+                ((DUNGEON_BUTTON_INPUT.cur_held_buttons & 0x200) &&
+                 (DUNGEON_BUTTON_INPUT.cur_pressed_buttons & 0x100))) {
                 local_44 = 1;
             }
             if (local_44 != 0 && MonsterHasEmbargoStatus(leader)) {
@@ -741,7 +742,7 @@ void SetLeaderAction(void)
                     }
                 }
             }
-            if (!DUNGEON_PTR->display_data.blinded && (DUNGEON_BUTTON_INPUT[1] & 4)) {
+            if (!DUNGEON_PTR->display_data.blinded && (DUNGEON_BUTTON_INPUT.cur_pressed_buttons & 4)) {
                 ov29_022F0C98(0);
                 flag_40 = 0;
             }
@@ -781,12 +782,12 @@ void SetLeaderAction(void)
                 }
             } else {
                 if (DUNGEON_PTR->field_0x78c != 0 && ov29_0237C9A4.field_0x1 == 0) {
-                    b1 = DUNGEON_BUTTON_INPUT[1];
+                    b1 = DUNGEON_BUTTON_INPUT.cur_pressed_buttons;
                     b2 = b1;
                 } else {
-                    b1 = DUNGEON_BUTTON_INPUT[0];
+                    b1 = DUNGEON_BUTTON_INPUT.cur_held_buttons;
                     if (display->team_menu_or_grid) {
-                        b2 = DUNGEON_BUTTON_INPUT[1];
+                        b2 = DUNGEON_BUTTON_INPUT.cur_pressed_buttons;
                     } else {
                         b2 = b1;
                     }
@@ -873,7 +874,7 @@ void SetLeaderAction(void)
                             swap_ok = 0;
                         } else {
                             SetMonsterActionFields(&lmon->action, ACTION_WALK);
-                            if (DUNGEON_BUTTON_INPUT[0] & 2) {
+                            if (DUNGEON_BUTTON_INPUT.cur_held_buttons & 2) {
                                 lmon->action.action_parameters[0].action_use_idx = 0;
                             } else {
                                 lmon->action.action_parameters[0].action_use_idx = 1;
@@ -930,7 +931,7 @@ void SetLeaderAction(void)
                             DUNGEON_PTR->field_0x1d8 = pos_b2;
                             PlaySeVolumeWrapper(7);
                         }
-                        if (((DUNGEON_BUTTON_INPUT[0] & 2) || local_3c != 0) &&
+                        if (((DUNGEON_BUTTON_INPUT.cur_held_buttons & 2) || local_3c != 0) &&
                             CeilFixedPoint(monster->belly) != 0) {
                             if (((struct monster *) leader->info)->cringe_class_status.cringe != 2) {
                                 DUNGEON_PTR->leader_running = TRUE;
