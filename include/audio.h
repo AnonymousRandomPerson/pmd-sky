@@ -67,7 +67,7 @@ void StopSeCommandVeneer(u16 se_id);
 
 void FadeOutSeVeneer(u16 se_id, u16 fade_out_frames);
 
-// Plays one of the eight UI sounds in _0209915C at full volume.
+// Plays one of the eight UI sounds in UI_SOUND_IDS at full volume.
 // Mainly menu-based sounds like accepting option, cancelling menu, etc.
 void PlayUiSound(s32 sound_index);
 

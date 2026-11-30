@@ -43,66 +43,73 @@ enum dse_sequence_param_flags {
 };
 
 struct audio_state {
-    /* 0x00 */ u32 bgm_handle;
-    /* 0x04 */ u32 bgm_bank_handle;
-    /* 0x08 */ u32 bgm2_handle;
-    /* 0x0C */ u32 bgm2_bank_handle;
-    /* 0x10 */ u32 me_handle;
-    /* 0x14 */ u32 me_bank_handle;
+    /* 0x00 */ u32 bgm_handle;          // DSE sequence handle for the primary BGM player
+    /* 0x04 */ u32 bgm_bank_handle;     // DSE SWD bank handle for the primary BGM player
+    /* 0x08 */ u32 bgm2_handle;         // DSE sequence handle for the second BGM player
+    /* 0x0C */ u32 bgm2_bank_handle;    // DSE SWD bank handle for the second BGM player
+    /* 0x10 */ u32 me_handle;           // DSE sequence handle for the music effect
+    /* 0x14 */ u32 me_bank_handle;      // DSE SWD bank handle for the music effect
 
     // Coordinates ME playback and BGM suspension/resumption.
+    // 0 = normal BGM operation; 1 = ME handling, including restoring BGM afterward.
     /* 0x18 */ s32 me_mode;
 
     /* 0x1C */ s32 bgm_state;    // 0 = inactive, 1 = setup, 2 = active
     /* 0x20 */ u16 bgm_id;       // 999 = none
     /* 0x22 */ u16 bgm_volume;   // 0x100 = full volume
 
-    /* 0x24 */ struct iovec bgm_bank_file;
-    /* 0x2C */ struct iovec bgm_wave_file;
-    /* 0x34 */ struct iovec bgm_sequence_file;
+    /* 0x24 */ struct iovec bgm_bank_file;     // SOUND/BGM/bgm%04d.swd, selected by BGM ID
+    /* 0x2C */ struct iovec bgm_wave_buffer;   // Sample buffer populated by DseSwd_LoadWaves
+    /* 0x34 */ struct iovec bgm_sequence_file; // SOUND/BGM/bgm%04d.smd, selected by BGM ID
 
-    // Incremented by BgmSignalCallback, consumed by PollBgmSignal.
+    // Signal count incremented by BgmSignalCallback and consumed by PollBgmSignal.
     /* 0x3C */ s32 pending_bgm_signals;
 
-    // Previous loop count read using DseSequence_GetParameter(..., 0xA, ...).
-    /* 0x40 */ s32 previous_loop_count;
+    // Last observed primary BGM loop count, used to detect a newly completed loop.
+    /* 0x40 */ s32 bgm_previous_loop_count;
 
-    /* 0x44 */ s32 bgm2_state;
+    /* 0x44 */ s32 bgm2_state;   // 0 = inactive, 1 = setup, 2 = active
     /* 0x48 */ u16 bgm2_id;      // 999 = none
     /* 0x4A */ u16 bgm2_volume;  // 0x100 = full volume
 
-    /* 0x4C */ struct iovec bgm2_bank_file;
-    /* 0x54 */ struct iovec bgm2_wave_file;
-    /* 0x5C */ struct iovec bgm2_sequence_file;
+    // The second BGM player uses the same file naming scheme as the primary player.
+    /* 0x4C */ struct iovec bgm2_bank_file;     // SOUND/BGM/bgm%04d.swd
+    /* 0x54 */ struct iovec bgm2_wave_buffer;   // Sample buffer populated by DseSwd_LoadWaves
+    /* 0x5C */ struct iovec bgm2_sequence_file; // SOUND/BGM/bgm%04d.smd
 
-    /* 0x64 */ s32 me_state;
+    /* 0x64 */ s32 me_state;     // 0 = inactive, 1 = setup, 2 = active
     /* 0x68 */ u16 me_id;        // 998 = none
-    /* 0x6A */ u16 field_0x6A;
+    /* 0x6A */ u16 field_0x6A;   // Purpose unknown
 
-    /* 0x6C */ struct iovec me_bank_file;
-    /* 0x74 */ struct iovec me_sequence_file;
+    /* 0x6C */ struct iovec me_bank_file;     // SOUND/ME/me.swd, used for all ME IDs
+    /* 0x74 */ struct iovec me_sequence_file; // SOUND/ME/me%04d.smd, selected by ME ID
 
-    // Resident resources selected by the high byte of the SE ID.
-    /* 0x7C */ u32 system_se_handle; // SE group 0x3F
-    /* 0x80 */ u32 system_se_bank_handle;
-    /* 0x84 */ u32 system_se_last_id; // Combined DSE ID, not the game's u16 ID
+    // Resident system SE resources, selected by game SE category 0x3F.
+    /* 0x7C */ u32 system_se_handle;       // DSE handle for the loaded system SED container
+    /* 0x80 */ u32 system_se_bank_handle;  // DSE handle for its SWD bank
+    /* 0x84 */ u32 system_se_last_dse_id;  // Combined DSE ID of the last system SE submitted
 
-    /* 0x88 */ u32 motion_se_handle; // SE group 0x01
-    /* 0x8C */ u32 motion_se_bank_handle;
-    /* 0x90 */ u32 motion_se_last_id; // Combined DSE ID
+    // Resident motion SE resources, selected by game SE category 0x01.
+    /* 0x88 */ u32 motion_se_handle;       // DSE handle for the loaded motion SED container
+    /* 0x8C */ u32 motion_se_bank_handle;  // DSE handle for its SWD bank
+    /* 0x90 */ u32 motion_se_last_dse_id;  // Combined DSE ID of the last motion SE submitted
 
     // SE resources loaded dynamically for other SE categories.
-    /* 0x94 */ s32 dynamic_se_state;
+    /* 0x94 */ s32 dynamic_se_state;     // 0 = inactive, 1 = setup, 2 = active
     /* 0x98 */ u16 dynamic_se_id;        // 0x3F00 = none
     /* 0x9A */ u16 dynamic_se_loaded_id; // 0x3F00 = none
 
-    /* 0x9C */ struct iovec dynamic_se_file;
+    // Loaded SED container; filename stem is selected by the game SE category.
+    /* 0x9C */ struct iovec dynamic_se_file; // SOUND/SE/%s.sed
+
+    // SWD dependencies reported by DseSe_GetUsedBankIDs for the selected SE.
+    // Each file is SOUND/SWD/%03d.swd, numbered by the low byte of its bank ID.
     /* 0xA4 */ struct iovec dynamic_se_bank_files[4];
 
-    /* 0xC4 */ s32 dynamic_se_bank_count;
-    /* 0xC8 */ u32 dynamic_se_handle;
-    /* 0xCC */ u32 dynamic_se_bank_handles[4];
-    /* 0xDC */ u32 dynamic_se_dse_id; // Combined DSE ID
+    /* 0xC4 */ s32 dynamic_se_bank_count;      // Number of loaded entries in the bank arrays
+    /* 0xC8 */ u32 dynamic_se_handle;          // DSE handle for the loaded SED container
+    /* 0xCC */ u32 dynamic_se_bank_handles[4]; // DSE SWD handles corresponding to bank_files
+    /* 0xDC */ u32 dynamic_se_dse_id;          // Combined DSE ID of the selected dynamic SE
 }; // Size: 0xE0
 
 enum audio_command_type {
@@ -167,7 +174,7 @@ struct music_command_state {
     /* 0x0A */ u16 bgm2_requested_volume;
     /* 0x0C */ u16 me_requested_id;
     /* 0x0E */ u16 field_0xE;
-    /* 0x10 */ u16 field_0x10;            // Initialized to 0x3F00
+    /* 0x10 */ u16 field_0x10;            // Likely unused SE ID, initialized to 0x3F00 (none)
     /* 0x12 */ u16 field_0x12;
 }; // Size: 0x14
 
@@ -236,7 +243,7 @@ extern void sub_0206C6BC(s32);
 extern void sub_0206C754(s32);
 extern void sub_0206F5C8(s32, s32, struct dse_sequence_params*);
 
-extern const u16 _0209915C[8]; // Table of 8 se ids for UI sounds
+
 extern const u8 _0209916C[]; // "se play  num %3d  volume %3d"
 extern const u8 _0209918C[]; // "se play full spec  num %3d  time %3d  volume %3d  pan %3d"
 extern const u8 _020991C8[]; // "se change volume  num %3d  volume %3d"
@@ -244,28 +251,20 @@ extern const u8 _020991F0[]; // "se change pan  num %3d  pan %3d"
 extern const u8 _02099210[]; // "se stop  num %3d"
 extern const u8 _02099224[]; // "se stop  num %3d  time %3d"
 extern const u8 _02099240[]; // "audio command list"
-extern const u8 _0209939C[]; // "SOUND/SYSTEM/se_sys.swd"
 extern const u8 _020993B4[]; // "entry system se swd %04x\n"
-extern const u8 _020993D0[]; // "SOUND/SYSTEM/se_sys.sed"
 extern const u8 _020993E8[]; // "entry system se sed %04x\n"
-extern const u8 _02099404[]; // "SOUND/SE/motion.swd"
 extern const u8 _02099418[]; // "entry motion se swd %04x\n"
-extern const u8 _02099434[]; // "SOUND/SE/motion.sed"
 extern const u8 _02099448[]; // "entry motion se sed %04x\n"
 extern const u8 _02099464[]; // "bgm end %d"
 extern const u8 _02099470[]; // "bgm2 end %d"
 extern const u8 _0209947C[]; // "resume bgm %d"
 extern const u8 _0209948C[]; // "resume bgm2 %d"
 extern const u8 _0209949C[]; // "SoundDriver_Reset\n"
-extern const u8 _020994B0[]; // "SOUND/SE/%s.sed"
 extern const u8 _020994C0[]; // "se play load %04x [%s]"
 extern const u8 _020994D8[]; // "se bank list  num %04x[%04x]  sum %3d"
 extern const u8 _02099500[]; // "    [%3d] %3d[%04x]"
-extern const u8 _02099514[]; // "SOUND/SWD/%03d.swd"
 extern const u8 _02099528[]; // "    load %2d [%s]"
 extern const u8 _0209953C[]; // "bgm play %3d %3d %3d"
-extern const u8 _02099554[]; // "SOUND/BGM/bgm%04d.smd"
-extern const u8 _0209956C[]; // "SOUND/BGM/bgm%04d.swd"
 extern const u8 _02099584[]; // "bgm stop %3d"
 extern const u8 _02099594[]; // "BgmStop  mode %d %d  num %d  time %d\n"
 extern const u8 _020995BC[]; // "bgm change %3d %3d"
@@ -273,66 +272,87 @@ extern const u8 _020995D0[]; // "bgm2 play %3d %3d %3d"
 extern const u8 _020995E8[]; // "bgm2 stop %3d"
 extern const u8 _020995F8[]; // "bgm2 change %3d %3d"
 extern const u8 _0209960C[]; // "me play %3d %3d %3d"
-extern const u8 _02099620[]; // "SOUND/ME/me%04d.smd"
-extern const u8 _02099634[]; // "SOUND/ME/me.swd"
 extern const u8 _02099644[]; // "me stop %3d"
 extern const u8 _02099650[]; // "se play %3d %3d"
 extern const u8 _02099660[]; // "se play full spec %3d %3d %3d %3d"
 extern const u8 _02099684[]; // "se change volume %3d %3d %3d"
 extern const u8 _020996A4[]; // "se change pan %3d %3d %3d"
 extern const u8 _020996C0[]; // "se stop %3d %3d"
-extern bool8 _020AF77C; // MUSIC_COMMAND_STATE_INITIALIZED
-extern struct audio_thread_config _020AF780;
-extern struct priority_mutex _020AF7C0; // AUDIO_COMMAND_MUTEX
-extern struct thread_descriptor _020AF784; // AUDIO_COMMAND_DISPATCHER_THREAD_DESCRIPTOR
-extern struct thread_descriptor _020AF798; // AUDIO_COMMAND_WORKER_THREAD_DESCRIPTOR
-extern struct thread_descriptor _020AF7AC; // AUDIO_PLAYBACK_MONITOR_THREAD_DESCRIPTOR
-extern struct game_thread _020AF96C; // AUDIO_PLAYBACK_MONITOR_THREAD
-extern struct counting_semaphore _020AF7E4; // AUDIO_COMMAND_SEMAPHORE
-extern struct game_thread _020AF890; // AUDIO_COMMAND_WORKER_THREAD
-extern struct game_thread _020AFA48; // AUDIO_COMMAND_DISPATCHER_THREAD
-extern bool8 _020AFB24; // SOUND_DRIVER_SHUTDOWNf
-extern struct priority_mutex _020AFB28; // Priority audio mutex
-extern const u8 _020AFB4C[]; // "SOUND/BGM/bgm.swd"
-extern const u8* _020AFB6C[]; // SE_FILE_STEMS: table of SE filename strings inserted into SOUND/SE/%s.sed
-extern struct audio_cooldowns _022A4BE8;
-extern struct music_command_state _022A4BEC;
-extern struct allocated_message_queue _022A4C00; // AUDIO_COMMAND_DISPATCHER_QUEUE
-// Same BSS address, separate symbol for matching literal-pool entries.
-extern struct allocated_message_queue _022A4C00_fields;
-extern struct allocated_message_queue _022A4C28; // AUDIO_COMMAND_WORKER_QUEUE
-extern struct audio_memory _022A4E50[];
+
+extern const u16 UI_SOUND_IDS[8]; // Table of 8 se ids for UI sounds
+extern const u8 SYSTEM_SE_BANK_PATH[]; // "SOUND/SYSTEM/se_sys.swd"
+extern const u8 SYSTEM_SE_FILE_PATH[]; // "SOUND/SYSTEM/se_sys.sed"
+extern const u8 MOTION_SE_BANK_PATH[]; // "SOUND/SE/motion.swd"
+extern const u8 MOTION_SE_FILE_PATH[]; // "SOUND/SE/motion.sed"
+extern const u8 DYNAMIC_SE_PATH_FORMAT[]; // "SOUND/SE/%s.sed"
+extern const u8 DYNAMIC_SE_BANK_PATH_FORMAT[]; // "SOUND/SWD/%03d.swd"
+extern const u8 BGM_SEQUENCE_PATH_FORMAT[]; // "SOUND/BGM/bgm%04d.smd"
+extern const u8 BGM_BANK_PATH_FORMAT[]; // "SOUND/BGM/bgm%04d.swd"
+extern const u8 ME_SEQUENCE_PATH_FORMAT[]; // "SOUND/ME/me%04d.smd"
+extern const u8 ME_BANK_PATH[]; // "SOUND/ME/me.swd"
+extern const u8 BGM_MAIN_BANK_PATH[]; // "SOUND/BGM/bgm.swd"
+extern const u8* SE_CATEGORY_FILE_STEMS[]; // table of SE filename strings inserted into SOUND/SE/%s.sed
+extern bool8 MUSIC_COMMAND_STATE_INITIALIZED;
+extern struct audio_thread_config AUDIO_THREAD_CONFIG;
+extern struct priority_mutex AUDIO_COMMAND_MUTEX;
+extern struct thread_descriptor AUDIO_COMMAND_DISPATCHER_THREAD_DESCRIPTOR;
+extern struct thread_descriptor AUDIO_COMMAND_WORKER_THREAD_DESCRIPTOR;
+extern struct thread_descriptor AUDIO_PLAYBACK_MONITOR_THREAD_DESCRIPTOR;
+extern struct counting_semaphore AUDIO_COMMAND_SEMAPHORE;
+extern struct game_thread AUDIO_COMMAND_WORKER_THREAD;
+extern struct game_thread AUDIO_PLAYBACK_MONITOR_THREAD;
+extern struct game_thread AUDIO_COMMAND_DISPATCHER_THREAD;
+extern bool8 SOUND_DRIVER_SHUTDOWN;
+extern struct priority_mutex AUDIO_MUTEX;
+extern struct audio_cooldowns AUDIO_COOLDOWNS;
+extern struct music_command_state MUSIC_COMMAND_STATE;
+extern struct allocated_message_queue AUDIO_COMMAND_DISPATCHER_QUEUE;
+// Same BSS address, separate symbol for matching.
+extern struct allocated_message_queue AUDIO_COMMAND_DISPATCHER_QUEUE_FIELDS;
+extern struct allocated_message_queue AUDIO_COMMAND_WORKER_QUEUE;
+extern struct audio_memory AUDIO_MEMORY[];
 extern struct audio_command AUDIO_COMMANDS_BUFFER[16];
-extern struct audio_state _022A4E58; // AUDIO_STATE
-// The following are all interior labels within _022A4E58 (AUDIO_STATE)
-extern struct audio_resource _022A4E7C; // BMG bank file decriptor
-extern struct audio_resource _022A4E84; // BGM wave data file descriptor
-extern struct audio_resource _022A4E8C; // BGM sequence file descriptor
-extern struct audio_resource _022A4EA4; // BGM2 bank file descriptor
-extern struct audio_resource _022A4EAC; // BGM2 wave data file descriptor
-extern struct audio_resource _022A4EB4; // BGM2 sequence file descriptor
-extern struct audio_resource _022A4EC4; // ME bank descriptor
-extern struct audio_resource _022A4ECC; // ME sequence file descriptor
-extern struct audio_resource _022A4EF4; // Dynamic SED file descriptor
-extern struct audio_resource _022A4EFC[4]; // Dynamic SE bank file descriptor
+extern struct audio_state AUDIO_STATE;
+// Interior labels aliasing resource fields within AUDIO_STATE:
+// BGM instrument bank: loaded contents of SOUND/BGM/bgm%04d.swd (BGM ID)
+extern struct audio_resource BGM_BANK_FILE; 
+// BGM sample data: allocated buffer populated by DseSwd_LoadWaves for the loaded bank
+extern struct audio_resource BGM_WAVE_BUFFER;
+// BGM sequence: loaded contents of SOUND/BGM/bgm%04d.smd (BGM ID)
+extern struct audio_resource BGM_SEQUENCE_FILE;
+// Second BGM player's instrument bank: SOUND/BGM/bgm%04d.swd (BGM ID)
+extern struct audio_resource BGM2_BANK_FILE;
+// Second BGM player's sample data: allocated buffer populated by DseSwd_LoadWaves
+extern struct audio_resource BGM2_WAVE_BUFFER;
+// Second BGM player's sequence: SOUND/BGM/bgm%04d.smd (BGM ID)
+extern struct audio_resource BGM2_SEQUENCE_FILE;
+// ME instrument bank: loaded contents of SOUND/ME/me.swd, used for all ME IDs
+extern struct audio_resource ME_BANK_FILE;
+// ME sequence: loaded contents of SOUND/ME/me%04d.smd (ME ID)
+extern struct audio_resource ME_SEQUENCE_FILE;
+// Dynamic SE sequence container: SOUND/SE/%s.sed, with the filename stem selected by SE category
+extern struct audio_resource DYNAMIC_SE_FILE;
+// Up to four SWD banks required by the selected SE, as reported by DseSe_GetUsedBankIDs.
+// Each holds SOUND/SWD/%03d.swd, with the file number taken from the bank ID's low byte.
+extern struct audio_resource DYNAMIC_SE_BANK_FILES[4];
 
 
 void InitAudioCooldowns(void)
 {
-    _022A4BE8.field_0x2 = 0;
-    _022A4BE8.text_sound_cooldown = 0;
+    AUDIO_COOLDOWNS.field_0x2 = 0;
+    AUDIO_COOLDOWNS.text_sound_cooldown = 0;
 }
 
 void UpdateAudioCooldowns(void)
 {
-    if (_022A4BE8.field_0x2 > 0)
+    if (AUDIO_COOLDOWNS.field_0x2 > 0)
     {
-        _022A4BE8.field_0x2--;
+        AUDIO_COOLDOWNS.field_0x2--;
     }
 
-    if (_022A4BE8.text_sound_cooldown > 0)
+    if (AUDIO_COOLDOWNS.text_sound_cooldown > 0)
     {
-        _022A4BE8.text_sound_cooldown--;
+        AUDIO_COOLDOWNS.text_sound_cooldown--;
     }
 }
 
@@ -499,17 +519,17 @@ void FadeOutSeVeneer(u16 se_id, u16 fade_out_frames)
 
 void PlayUiSound(s32 sound_index)
 {
-    PlaySeByIdVolume(_0209915C[sound_index], 0x100);
+    PlaySeByIdVolume(UI_SOUND_IDS[sound_index], 0x100);
 }
 
 void PlayTextRevealSound(void)
 {
-    if (_022A4BE8.text_sound_cooldown > 0)
+    if (AUDIO_COOLDOWNS.text_sound_cooldown > 0)
     {
         return;
     }
 
-    _022A4BE8.text_sound_cooldown = 3;
+    AUDIO_COOLDOWNS.text_sound_cooldown = 3;
     PlaySeByIdVolume(0x3F05, 0x100);
 }
 
@@ -518,41 +538,41 @@ void InitMusicCommandState(void)
     InitAudioSystem();
     
     WaitAndLockAudioCommandMutex();
-    _022A4BEC.bgm_playing_id = 999;
-    _022A4BEC.bgm_requested_id = 999;
-    _022A4BEC.bgm_requested_volume = 0;
-    _022A4BEC.bgm2_playing_id = 999;
-    _022A4BEC.bgm2_requested_id = 999;
-    _022A4BEC.bgm2_requested_volume = 0;
-    _022A4BEC.me_requested_id = 998;
-    _022A4BEC.field_0x10 = 0x3F00;
+    MUSIC_COMMAND_STATE.bgm_playing_id = 999;
+    MUSIC_COMMAND_STATE.bgm_requested_id = 999;
+    MUSIC_COMMAND_STATE.bgm_requested_volume = 0;
+    MUSIC_COMMAND_STATE.bgm2_playing_id = 999;
+    MUSIC_COMMAND_STATE.bgm2_requested_id = 999;
+    MUSIC_COMMAND_STATE.bgm2_requested_volume = 0;
+    MUSIC_COMMAND_STATE.me_requested_id = 998;
+    MUSIC_COMMAND_STATE.field_0x10 = 0x3F00;
     UnlockAudioCommandMutexAndSignal();
     
-    _020AF77C = TRUE;
+    MUSIC_COMMAND_STATE_INITIALIZED = TRUE;
 }
 
 u16 GetPlayingBgmId(void)
 {
     if (GetBgmId() == 999)
     {
-        _022A4BEC.bgm_playing_id = 999;
-        _022A4BEC.bgm_requested_id = 999;
+        MUSIC_COMMAND_STATE.bgm_playing_id = 999;
+        MUSIC_COMMAND_STATE.bgm_requested_id = 999;
         return 999;
     }
     
-    return _022A4BEC.bgm_playing_id;
+    return MUSIC_COMMAND_STATE.bgm_playing_id;
 }
 
 u16 GetRequestedBgmId(void)
 {
     if (GetBgmId() == 999)
     {
-        _022A4BEC.bgm_playing_id = 999;
-        _022A4BEC.bgm_requested_id = 999;
+        MUSIC_COMMAND_STATE.bgm_playing_id = 999;
+        MUSIC_COMMAND_STATE.bgm_requested_id = 999;
         return 999;
     }
     
-    return _022A4BEC.bgm_requested_id;
+    return MUSIC_COMMAND_STATE.bgm_requested_id;
 }
 
 bool8 IsBgmOver(void)
@@ -564,12 +584,12 @@ void PlayBgmById(u16 bgm_id)
 {
     u16 adjusted_volume;
     
-    if ((bgm_id != 999) && (bgm_id != _022A4BEC.bgm_requested_id))
+    if ((bgm_id != 999) && (bgm_id != MUSIC_COMMAND_STATE.bgm_requested_id))
     {
         WaitAndLockAudioCommandMutex();
-        _022A4BEC.bgm_playing_id = bgm_id;
-        _022A4BEC.bgm_requested_id = bgm_id;
-        _022A4BEC.bgm_requested_volume = 0x100;
+        MUSIC_COMMAND_STATE.bgm_playing_id = bgm_id;
+        MUSIC_COMMAND_STATE.bgm_requested_id = bgm_id;
+        MUSIC_COMMAND_STATE.bgm_requested_volume = 0x100;
         
         struct audio_command* command = AllocAudioCommand(AUDIO_COMMAND_PLAY_BGM);
         command->music.id = bgm_id;
@@ -593,14 +613,14 @@ void PlayBgmByIdVolume(u16 bgm_id, u16 fade_in_frames, u16 volume)
 {
     u16 adjusted_volume = volume;
 
-    if ((bgm_id != 999) && (bgm_id != _022A4BEC.bgm_requested_id))
+    if ((bgm_id != 999) && (bgm_id != MUSIC_COMMAND_STATE.bgm_requested_id))
     {
         struct audio_command *command;
         
         WaitAndLockAudioCommandMutex();
-        _022A4BEC.bgm_playing_id = bgm_id;
-        _022A4BEC.bgm_requested_id = bgm_id;
-        _022A4BEC.bgm_requested_volume = volume;
+        MUSIC_COMMAND_STATE.bgm_playing_id = bgm_id;
+        MUSIC_COMMAND_STATE.bgm_requested_id = bgm_id;
+        MUSIC_COMMAND_STATE.bgm_requested_volume = volume;
         
         command = AllocAudioCommand(AUDIO_COMMAND_PLAY_BGM);
         command->music.id = bgm_id;
@@ -619,9 +639,9 @@ void PlayBgmByIdVolume(u16 bgm_id, u16 fade_in_frames, u16 volume)
 void StopBgmCommand(void)
 {
     WaitAndLockAudioCommandMutex();
-    _022A4BEC.bgm_playing_id = 999;
-    _022A4BEC.bgm_requested_id = 999;
-    _022A4BEC.bgm_requested_volume = 0;
+    MUSIC_COMMAND_STATE.bgm_playing_id = 999;
+    MUSIC_COMMAND_STATE.bgm_requested_id = 999;
+    MUSIC_COMMAND_STATE.bgm_requested_volume = 0;
     
     struct audio_command *audio_command = AllocAudioCommand(AUDIO_COMMAND_STOP_BGM);
     audio_command->music.fade_frames = 0;
@@ -633,8 +653,8 @@ void FadeOutBgm(u16 fade_out_frames)
     struct audio_command *command;
     
     WaitAndLockAudioCommandMutex();
-    _022A4BEC.bgm_requested_id = 999;
-    _022A4BEC.bgm_requested_volume = 0;
+    MUSIC_COMMAND_STATE.bgm_requested_id = 999;
+    MUSIC_COMMAND_STATE.bgm_requested_volume = 0;
     
     command = AllocAudioCommand(AUDIO_COMMAND_STOP_BGM);
     command->music.fade_frames = fade_out_frames;
@@ -645,13 +665,13 @@ void ChangeBgmVolume(u16 fade_frames, u16 volume)
 {
     struct audio_command* command;
 
-    if (_022A4BEC.bgm_requested_id == 999)
+    if (MUSIC_COMMAND_STATE.bgm_requested_id == 999)
     {
         return;
     }
     
     WaitAndLockAudioCommandMutex();
-    _022A4BEC.bgm_requested_volume = volume;
+    MUSIC_COMMAND_STATE.bgm_requested_volume = volume;
     
     command = AllocAudioCommand(AUDIO_COMMAND_CHANGE_BGM_VOLUME);
     command->music.volume = volume;
@@ -668,22 +688,22 @@ u16 GetPlayingBgm2Id(void)
 {
     if (GetCurrentBgm2Id() == 999)
     {
-        _022A4BEC.bgm2_playing_id = 999;
-        _022A4BEC.bgm2_requested_id = 999;
+        MUSIC_COMMAND_STATE.bgm2_playing_id = 999;
+        MUSIC_COMMAND_STATE.bgm2_requested_id = 999;
         return 999;
     }
-    return _022A4BEC.bgm2_playing_id;
+    return MUSIC_COMMAND_STATE.bgm2_playing_id;
 }
 
 u16 GetRequestedBgm2Id(void)
 {
     if (GetCurrentBgm2Id() == 999)
     {
-        _022A4BEC.bgm2_playing_id = 999;
-        _022A4BEC.bgm2_requested_id = 999;
+        MUSIC_COMMAND_STATE.bgm2_playing_id = 999;
+        MUSIC_COMMAND_STATE.bgm2_requested_id = 999;
         return 999;
     }
-    return _022A4BEC.bgm2_requested_id;
+    return MUSIC_COMMAND_STATE.bgm2_requested_id;
 }
 
 void PlayBgm2ById(u16 bgm_id)
@@ -691,13 +711,13 @@ void PlayBgm2ById(u16 bgm_id)
     s16 volume;
     struct audio_command* command;
 
-    if ((bgm_id != 999) && (bgm_id != _022A4BEC.bgm2_requested_id))
+    if ((bgm_id != 999) && (bgm_id != MUSIC_COMMAND_STATE.bgm2_requested_id))
     {
         WaitAndLockAudioCommandMutex();
         
-        _022A4BEC.bgm2_playing_id = bgm_id;
-        _022A4BEC.bgm2_requested_id = bgm_id;
-        _022A4BEC.bgm2_requested_volume = 0x100;
+        MUSIC_COMMAND_STATE.bgm2_playing_id = bgm_id;
+        MUSIC_COMMAND_STATE.bgm2_requested_id = bgm_id;
+        MUSIC_COMMAND_STATE.bgm2_requested_volume = 0x100;
         
         command = AllocAudioCommand(AUDIO_COMMAND_PLAY_BGM2);
         command->music.id = bgm_id;
@@ -724,13 +744,13 @@ void PlayBgm2ByIdVolume(u16 bgm_id, u16 fade_in_frames, u16 volume)
 
     adjusted_volume = volume;
     
-    if ((bgm_id != 999) && (bgm_id != _022A4BEC.bgm2_requested_id))
+    if ((bgm_id != 999) && (bgm_id != MUSIC_COMMAND_STATE.bgm2_requested_id))
     {
         WaitAndLockAudioCommandMutex();
         
-        _022A4BEC.bgm2_playing_id = bgm_id;
-        _022A4BEC.bgm2_requested_id = bgm_id;
-        _022A4BEC.bgm2_requested_volume = adjusted_volume;
+        MUSIC_COMMAND_STATE.bgm2_playing_id = bgm_id;
+        MUSIC_COMMAND_STATE.bgm2_requested_id = bgm_id;
+        MUSIC_COMMAND_STATE.bgm2_requested_volume = adjusted_volume;
         
         command = AllocAudioCommand(AUDIO_COMMAND_PLAY_BGM2);
         command->music.id = bgm_id;
@@ -750,9 +770,9 @@ void StopBgm2Command(void)
 {
     WaitAndLockAudioCommandMutex();
     
-    _022A4BEC.bgm2_playing_id = 999;
-    _022A4BEC.bgm2_requested_id = 999;
-    _022A4BEC.bgm2_requested_volume = 0;
+    MUSIC_COMMAND_STATE.bgm2_playing_id = 999;
+    MUSIC_COMMAND_STATE.bgm2_requested_id = 999;
+    MUSIC_COMMAND_STATE.bgm2_requested_volume = 0;
     
     struct audio_command *command = AllocAudioCommand(AUDIO_COMMAND_STOP_BGM2);
     command->music.fade_frames = 0;
@@ -765,8 +785,8 @@ void FadeOutBgm2(u16 fade_out_frames)
     struct audio_command *command;
     
     WaitAndLockAudioCommandMutex();
-    _022A4BEC.bgm2_requested_id = 999;
-    _022A4BEC.bgm2_requested_volume = 0;
+    MUSIC_COMMAND_STATE.bgm2_requested_id = 999;
+    MUSIC_COMMAND_STATE.bgm2_requested_volume = 0;
     
     command = AllocAudioCommand(AUDIO_COMMAND_STOP_BGM2);
     command->music.fade_frames = fade_out_frames;
@@ -777,13 +797,13 @@ void ChangeBgm2Volume(u16 fade_frames, u16 volume)
 {
     struct audio_command* command;
 
-    if (_022A4BEC.bgm2_requested_id == 999)
+    if (MUSIC_COMMAND_STATE.bgm2_requested_id == 999)
     {
         return;
     }
     
     WaitAndLockAudioCommandMutex();
-    _022A4BEC.bgm2_requested_volume = volume;
+    MUSIC_COMMAND_STATE.bgm2_requested_volume = volume;
     
     command = AllocAudioCommand(AUDIO_COMMAND_CHANGE_BGM2_VOLUME);
     command->music.volume = volume;
@@ -797,12 +817,12 @@ u16 GetRequestedMeId(void)
     
     if (GetCurrentMeId() == 998)
     {
-        _022A4BEC.me_requested_id = 998;
-        me_id = _022A4BEC.me_requested_id;
+        MUSIC_COMMAND_STATE.me_requested_id = 998;
+        me_id = MUSIC_COMMAND_STATE.me_requested_id;
     }
     else
     {
-        me_id = _022A4BEC.me_requested_id;
+        me_id = MUSIC_COMMAND_STATE.me_requested_id;
     }
     
     return me_id;
@@ -816,7 +836,7 @@ void PlayMeById(u16 me_id)
         return;
 
     WaitAndLockAudioCommandMutex();
-    _022A4BEC.me_requested_id = me_id;
+    MUSIC_COMMAND_STATE.me_requested_id = me_id;
     struct audio_command* audio_command = AllocAudioCommand(AUDIO_COMMAND_PLAY_ME);
     audio_command->music.id = me_id;
     
@@ -839,7 +859,7 @@ void StopMeCommand(void)
     struct audio_command *command;
     
     WaitAndLockAudioCommandMutex();
-    _022A4BEC.me_requested_id = 998; // None
+    MUSIC_COMMAND_STATE.me_requested_id = 998; // None
     
     command = AllocAudioCommand(AUDIO_COMMAND_STOP_ME);
     command->music.fade_frames = 0;
@@ -1000,10 +1020,10 @@ void InitAudioSystem(void)
     s32 idx;
 
     InitSoundSystem();
-    sub_02002C40(&_020AF7C0);
-    sub_02002F34(&_022A4C00, 17);
-    sub_02002F34(&_022A4C28, 17);
-    sub_02002A9C(&_020AF7E4, 16, 16);
+    sub_02002C40(&AUDIO_COMMAND_MUTEX);
+    sub_02002F34(&AUDIO_COMMAND_DISPATCHER_QUEUE, 17);
+    sub_02002F34(&AUDIO_COMMAND_WORKER_QUEUE, 17);
+    sub_02002A9C(&AUDIO_COMMAND_SEMAPHORE, 16, 16);
     
     idx = 0;
     command = AUDIO_COMMANDS_BUFFER;
@@ -1014,27 +1034,27 @@ void InitAudioSystem(void)
     }
 
     // Allocates three audio thread stacks for playback monitor, dispatcher, and worker threads
-    _020AF780.playback_monitor.stack_bottom = MemAlloc(_020AF780.playback_monitor.stack_size, 0x701);
-    _020AF780.dispatcher.stack_bottom = MemAlloc(_020AF780.dispatcher.stack_size, 0x701);
-    _020AF780.worker.stack_bottom = MemAlloc(_020AF780.worker.stack_size, 0x701);
+    AUDIO_THREAD_CONFIG.playback_monitor.stack_bottom = MemAlloc(AUDIO_THREAD_CONFIG.playback_monitor.stack_size, 0x701);
+    AUDIO_THREAD_CONFIG.dispatcher.stack_bottom = MemAlloc(AUDIO_THREAD_CONFIG.dispatcher.stack_size, 0x701);
+    AUDIO_THREAD_CONFIG.worker.stack_bottom = MemAlloc(AUDIO_THREAD_CONFIG.worker.stack_size, 0x701);
     
-    sub_02002778(&_020AF96C, &_020AF7AC, NULL);
-    sub_02002778(&_020AFA48, &_020AF784, NULL);
-    sub_02002778(&_020AF890, &_020AF798, NULL);
-    sub_02002E98(&_020AF7C0);
-    sub_020027E8(&_020AF96C);
-    sub_02002CB4(&_020AF7C0);
-    sub_02002CAC(&_020AF7C0, 8);
-    sub_02002E98(&_020AF7C0);
+    sub_02002778(&AUDIO_PLAYBACK_MONITOR_THREAD, &AUDIO_PLAYBACK_MONITOR_THREAD_DESCRIPTOR, NULL);
+    sub_02002778(&AUDIO_COMMAND_DISPATCHER_THREAD, &AUDIO_COMMAND_DISPATCHER_THREAD_DESCRIPTOR, NULL);
+    sub_02002778(&AUDIO_COMMAND_WORKER_THREAD, &AUDIO_COMMAND_WORKER_THREAD_DESCRIPTOR, NULL);
+    sub_02002E98(&AUDIO_COMMAND_MUTEX);
+    sub_020027E8(&AUDIO_PLAYBACK_MONITOR_THREAD);
+    sub_02002CB4(&AUDIO_COMMAND_MUTEX);
+    sub_02002CAC(&AUDIO_COMMAND_MUTEX, 8);
+    sub_02002E98(&AUDIO_COMMAND_MUTEX);
     
-    _020AF780.initialized = 1;
+    AUDIO_THREAD_CONFIG.initialized = 1;
 }
 
 void AudioPlaybackMonitorLoop(void)
 {
     ManipBgmPlayback();
-    sub_020027E8(&_020AFA48);
-    sub_020027E8(&_020AF890);
+    sub_020027E8(&AUDIO_COMMAND_DISPATCHER_THREAD);
+    sub_020027E8(&AUDIO_COMMAND_WORKER_THREAD);
 
     while (TRUE)
     {
@@ -1050,12 +1070,12 @@ void AudioCommandDispatcherLoop(void)
     while (TRUE)
     {
         // Receive command from audio command message queue
-        sub_02002F98(&_022A4C00, &command, 1);
+        sub_02002F98(&AUDIO_COMMAND_DISPATCHER_QUEUE, &command, 1);
         
         if (command->type == AUDIO_COMMAND_UNKNOWN_1)
         {
             // Weird read of the volatile boolean for matching, unused in this branch
-            (void)_020AF780.initialized;
+            (void)AUDIO_THREAD_CONFIG.initialized;
             continue;
         }
 
@@ -1077,7 +1097,7 @@ void AudioCommandDispatcherLoop(void)
                 case AUDIO_COMMAND_CHANGE_BGM2_VOLUME:
                 case AUDIO_COMMAND_PLAY_ME:
                 case AUDIO_COMMAND_STOP_ME:
-                    sub_02002F7C(&_022A4C28, command, 1);
+                    sub_02002F7C(&AUDIO_COMMAND_WORKER_QUEUE, command, 1);
                     continue;
                 
                 case AUDIO_COMMAND_PLAY_SE:
@@ -1086,7 +1106,7 @@ void AudioCommandDispatcherLoop(void)
                 case AUDIO_COMMAND_CHANGE_SE_PAN:
                     if (IsNonDynamicSeCategory(command->se.id) == 0)
                     {
-                        sub_02002F7C(&_022A4C28, command, 1);
+                        sub_02002F7C(&AUDIO_COMMAND_WORKER_QUEUE, command, 1);
                         continue;
                     }
                                         
@@ -1123,16 +1143,16 @@ void AudioCommandDispatcherLoop(void)
                     }
                     else
                     {
-                        sub_02002F7C(&_022A4C28, command, 1);
+                        sub_02002F7C(&AUDIO_COMMAND_WORKER_QUEUE, command, 1);
                         continue;
                     }
                     
                     break;
             }
         }
-        sub_02002CB4(&_020AF7C0);
+        sub_02002CB4(&AUDIO_COMMAND_MUTEX);
         command->type = AUDIO_COMMAND_FREE;
-        sub_02002ECC(&_020AF7C0, &_020AF7E4);
+        sub_02002ECC(&AUDIO_COMMAND_MUTEX, &AUDIO_COMMAND_SEMAPHORE);
     }
 }
 
@@ -1142,7 +1162,7 @@ void AudioCommandWorkerLoop(void)
 
     while (TRUE)
     {
-        sub_02002F98(&_022A4C28, &command, 1);
+        sub_02002F98(&AUDIO_COMMAND_WORKER_QUEUE, &command, 1);
         
         switch (command->type)
         {
@@ -1250,17 +1270,17 @@ void AudioCommandWorkerLoop(void)
                 break;
         }
         
-        sub_02002CB4(&_020AF7C0);
+        sub_02002CB4(&AUDIO_COMMAND_MUTEX);
         // Mark the pool entry as free
         command->type = AUDIO_COMMAND_FREE;
-        sub_02002ECC(&_020AF7C0, &_020AF7E4);        
+        sub_02002ECC(&AUDIO_COMMAND_MUTEX, &AUDIO_COMMAND_SEMAPHORE);        
     }
 }
 
 struct audio_command *AllocAudioCommandBlocking(u32 type)
 {
     // Aquire pool mutex
-    sub_02002D14(&_020AF7C0, &_020AF7E4);
+    sub_02002D14(&AUDIO_COMMAND_MUTEX, &AUDIO_COMMAND_SEMAPHORE);
     struct audio_command *command;
 
     s32 i = 0;
@@ -1271,32 +1291,32 @@ struct audio_command *AllocAudioCommandBlocking(u32 type)
         if (command->type == AUDIO_COMMAND_FREE)
         {
             command->type = type;
-            sub_02002E98(&_020AF7C0);
+            sub_02002E98(&AUDIO_COMMAND_MUTEX);
             return command;
         }
     }
 
     // Release mutex
-    sub_02002E98(&_020AF7C0);
+    sub_02002E98(&AUDIO_COMMAND_MUTEX);
     return NULL;
 }
 
 void SendAudioCommand2(struct audio_command *command)
 {
-    if (_022A4C00_fields.allocated_capacity == _022A4C00_fields.queue.msgCount)
+    if (AUDIO_COMMAND_DISPATCHER_QUEUE_FIELDS.allocated_capacity == AUDIO_COMMAND_DISPATCHER_QUEUE_FIELDS.queue.msgCount)
     {
         // _02099240 is "audio command list"
-        sub_02002FB4(&_022A4C00, _02099240);
+        sub_02002FB4(&AUDIO_COMMAND_DISPATCHER_QUEUE, _02099240);
     }
-    sub_02002CB4(&_020AF7C0);
-    _020AF780.commands_pending = TRUE;
-    sub_02002E98(&_020AF7C0);
-    sub_02002F7C(&_022A4C00, command, 1);
+    sub_02002CB4(&AUDIO_COMMAND_MUTEX);
+    AUDIO_THREAD_CONFIG.commands_pending = TRUE;
+    sub_02002E98(&AUDIO_COMMAND_MUTEX);
+    sub_02002F7C(&AUDIO_COMMAND_DISPATCHER_QUEUE, command, 1);
 }
 
 void WaitAndLockAudioCommandMutex(void)
 {
-    sub_02002D14(&_020AF7C0, &_020AF7E4);
+    sub_02002D14(&AUDIO_COMMAND_MUTEX, &AUDIO_COMMAND_SEMAPHORE);
 }
 
 struct audio_command *AllocAudioCommand(u32 type)
@@ -1320,19 +1340,19 @@ struct audio_command *AllocAudioCommand(u32 type)
 
 void SendAudioCommand(struct audio_command *command)
 {
-    if (_022A4C00_fields.allocated_capacity == _022A4C00_fields.queue.msgCount)
+    if (AUDIO_COMMAND_DISPATCHER_QUEUE_FIELDS.allocated_capacity == AUDIO_COMMAND_DISPATCHER_QUEUE_FIELDS.queue.msgCount)
     {
         // _02099240 is "audio command list"
-        sub_02002FB4(&_022A4C00, _02099240);
+        sub_02002FB4(&AUDIO_COMMAND_DISPATCHER_QUEUE, _02099240);
     }
-    _020AF780.commands_pending = TRUE;
-    sub_02002E98(&_020AF7C0);
-    sub_02002F7C(&_022A4C00, command, TRUE);
+    AUDIO_THREAD_CONFIG.commands_pending = TRUE;
+    sub_02002E98(&AUDIO_COMMAND_MUTEX);
+    sub_02002F7C(&AUDIO_COMMAND_DISPATCHER_QUEUE, command, TRUE);
 }
 
 void UnlockAudioCommandMutexAndSignal(void)
 {
-    sub_02002ECC(&_020AF7C0, &_020AF7E4);
+    sub_02002ECC(&AUDIO_COMMAND_MUTEX, &AUDIO_COMMAND_SEMAPHORE);
 }
 
 void InitSoundSystem(void)
@@ -1341,215 +1361,215 @@ void InitSoundSystem(void)
     struct audio_resource system_se_resource;
     struct audio_resource motion_se_resource;
 
-    sub_02002C40(&_020AFB28);
-    sub_02002CAC(&_020AFB28, 4);
+    sub_02002C40(&AUDIO_MUTEX);
+    sub_02002CAC(&AUDIO_MUTEX, 4);
     SND_Init();
     Snd_LockChannel(0xFFFF, 0);
     
     DseDriver_LoadDefaultSettings(&dse_driver_settings);
-    _022A4E50[0].driver_heap = MemAlloc(0x10000, 2);
-    _022A4E50[0].asset_arena = MemArenaAlloc(0, 0x3C000, 0x14, 2);
-    DseDriver_ConfigureHeap(&dse_driver_settings, _022A4E50[0].driver_heap, 0x10000);
+    AUDIO_MEMORY[0].driver_heap = MemAlloc(0x10000, 2);
+    AUDIO_MEMORY[0].asset_arena = MemArenaAlloc(0, 0x3C000, 0x14, 2);
+    DseDriver_ConfigureHeap(&dse_driver_settings, AUDIO_MEMORY[0].driver_heap, 0x10000);
     sub_0206C36C(&dse_driver_settings, 0, 4);
     sub_0206C39C(&dse_driver_settings, 0, 0xF);
     DseDriver_Init(&dse_driver_settings);
     
-    LoadAudioFile(&system_se_resource, _0209939C);
+    LoadAudioFile(&system_se_resource, SYSTEM_SE_BANK_PATH);
     s32 system_se_bank_handle = DseSwd_LoadBank(system_se_resource.data, 0, 0);
-    _022A4E58.system_se_bank_handle = system_se_bank_handle;
+    AUDIO_STATE.system_se_bank_handle = system_se_bank_handle;
     // Redundant assignments for matching
-    _022A4E58.system_se_bank_handle = system_se_bank_handle;
-    _022A4E58.system_se_bank_handle = system_se_bank_handle;
-    _022A4E58.system_se_bank_handle = system_se_bank_handle;
+    AUDIO_STATE.system_se_bank_handle = system_se_bank_handle;
+    AUDIO_STATE.system_se_bank_handle = system_se_bank_handle;
+    AUDIO_STATE.system_se_bank_handle = system_se_bank_handle;
     // _020993B4 is "entry system se swd %04x\n"
     Debug_Print0(_020993B4, system_se_bank_handle);
 
     
-    LoadAudioFile(&system_se_resource, _020993D0);
+    LoadAudioFile(&system_se_resource, SYSTEM_SE_FILE_PATH);
     s32 system_se_handle = DseSe_Load(system_se_resource.data);
-    _022A4E58.system_se_handle = system_se_handle;
+    AUDIO_STATE.system_se_handle = system_se_handle;
     // Redundant assignment for matching
-    _022A4E58.system_se_handle = system_se_handle;
+    AUDIO_STATE.system_se_handle = system_se_handle;
     // _020993E8 is "entry system se sed %04x\n"
     Debug_Print0(_020993E8, system_se_handle);
     
-    LoadAudioFile(&motion_se_resource, _02099404);
+    LoadAudioFile(&motion_se_resource, MOTION_SE_BANK_PATH);
     s32 motion_se_bank_handle = DseSwd_LoadBank(motion_se_resource.data, 0, 0);
-    _022A4E58.motion_se_bank_handle = motion_se_bank_handle;
+    AUDIO_STATE.motion_se_bank_handle = motion_se_bank_handle;
     // _02099418 is "entry motion se swd %04x\n"
     Debug_Print0(_02099418, motion_se_bank_handle);
     
-    LoadAudioFile(&motion_se_resource, _02099434);
+    LoadAudioFile(&motion_se_resource, MOTION_SE_FILE_PATH);
     s32 motion_se_handle = DseSe_Load(motion_se_resource.data);
-    _022A4E58.motion_se_handle = motion_se_handle;
+    AUDIO_STATE.motion_se_handle = motion_se_handle;
     // _02099448 is "entry motion se sed %04x\n"
     Debug_Print0(_02099448, motion_se_handle);
     
-    _022A4E58.dynamic_se_bank_count = 0;
-    _022A4E58.me_mode = 0;
-    _022A4E58.bgm_state = 0;
-    _022A4E58.bgm2_state = 0;
-    _022A4E58.me_state = 0;
-    _022A4E58.bgm_id = 999;
-    _022A4E58.bgm2_id = 999;
-    _022A4E58.me_id = 998;
-    _022A4E58.dynamic_se_state = 0;
-    _022A4E58.dynamic_se_id = 0x3F00;
-    _022A4E58.dynamic_se_loaded_id = 0x3F00;
+    AUDIO_STATE.dynamic_se_bank_count = 0;
+    AUDIO_STATE.me_mode = 0;
+    AUDIO_STATE.bgm_state = 0;
+    AUDIO_STATE.bgm2_state = 0;
+    AUDIO_STATE.me_state = 0;
+    AUDIO_STATE.bgm_id = 999;
+    AUDIO_STATE.bgm2_id = 999;
+    AUDIO_STATE.me_id = 998;
+    AUDIO_STATE.dynamic_se_state = 0;
+    AUDIO_STATE.dynamic_se_id = 0x3F00;
+    AUDIO_STATE.dynamic_se_loaded_id = 0x3F00;
     
-    ZInit8((struct iovec *)&_022A4E7C);
-    ZInit8((struct iovec *)&_022A4E84);
-    ZInit8((struct iovec *)&_022A4E8C);
-    ZInit8((struct iovec *)&_022A4EA4);
-    ZInit8((struct iovec *)&_022A4EAC);
-    ZInit8((struct iovec *)&_022A4EB4);
-    ZInit8((struct iovec *)&_022A4EC4);
-    ZInit8((struct iovec *)&_022A4ECC);
-    ZInit8((struct iovec *)&_022A4EF4);
+    ZInit8((struct iovec *)&BGM_BANK_FILE);
+    ZInit8((struct iovec *)&BGM_WAVE_BUFFER);
+    ZInit8((struct iovec *)&BGM_SEQUENCE_FILE);
+    ZInit8((struct iovec *)&BGM2_BANK_FILE);
+    ZInit8((struct iovec *)&BGM2_WAVE_BUFFER);
+    ZInit8((struct iovec *)&BGM2_SEQUENCE_FILE);
+    ZInit8((struct iovec *)&ME_BANK_FILE);
+    ZInit8((struct iovec *)&ME_SEQUENCE_FILE);
+    ZInit8((struct iovec *)&DYNAMIC_SE_FILE);
     
     for (s32 i = 0; i < 4; ++i)
     {
-        ZInit8((struct iovec *)&_022A4EFC[i]);
+        ZInit8((struct iovec *)&DYNAMIC_SE_BANK_FILES[i]);
     }
     
-    _022A4E58.bgm_bank_handle = DseSwd_LoadMainBank(_020AFB4C, 0, 0, 0);
-    sub_02002E98(&_020AFB28);
+    AUDIO_STATE.bgm_bank_handle = DseSwd_LoadMainBank(BGM_MAIN_BANK_PATH, 0, 0, 0);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void ManipBgmPlayback(void)
 {
     struct dse_sequence_params dse_params;
 
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
 
-    if (_022A4E58.me_mode == 0)
+    if (AUDIO_STATE.me_mode == 0)
     {
-        if ((_022A4E58.bgm_state == 2) && (DseBgm_IsPlaying(_022A4E58.bgm_handle) == 0))
+        if ((AUDIO_STATE.bgm_state == 2) && (DseBgm_IsPlaying(AUDIO_STATE.bgm_handle) == 0))
         {
             // _02099464 is "bgm end %d"
-            Debug_Print(7, _02099464, _022A4E58.bgm_id);
+            Debug_Print(7, _02099464, AUDIO_STATE.bgm_id);
             UnloadBgmResources();
-            _022A4E58.bgm_state = 0;
-            _022A4E58.bgm_id = 999;
+            AUDIO_STATE.bgm_state = 0;
+            AUDIO_STATE.bgm_id = 999;
         }
-        if ((_022A4E58.bgm2_state == 2) && (DseBgm_IsPlaying(_022A4E58.bgm2_handle) == 0))
+        if ((AUDIO_STATE.bgm2_state == 2) && (DseBgm_IsPlaying(AUDIO_STATE.bgm2_handle) == 0))
         {
             // _02099470 is "bgm2 end %d"
-            Debug_Print(7, _02099470, _022A4E58.bgm2_id);
+            Debug_Print(7, _02099470, AUDIO_STATE.bgm2_id);
             UnloadBgm2Resources();
-            _022A4E58.bgm2_state = 0;
-            _022A4E58.bgm2_id = 999;
+            AUDIO_STATE.bgm2_state = 0;
+            AUDIO_STATE.bgm2_id = 999;
         }
     }
-    else if (_022A4E58.me_mode == 1)
+    else if (AUDIO_STATE.me_mode == 1)
     {
-        if (_022A4E58.me_state == 2)
+        if (AUDIO_STATE.me_state == 2)
         {
-            if (DseBgm_IsPlaying(_022A4E58.me_handle) == 0)
+            if (DseBgm_IsPlaying(AUDIO_STATE.me_handle) == 0)
             {
                 UnloadMeResources();
-                _022A4E58.me_state = 0;
-                _022A4E58.me_id = 998;
-                if (_022A4E58.bgm_state == 2)
+                AUDIO_STATE.me_state = 0;
+                AUDIO_STATE.me_id = 998;
+                if (AUDIO_STATE.bgm_state == 2)
                 {
                     // _0209947C is "resume bgm %d"
-                    Debug_Print(7, _0209947C, _022A4E58.bgm_id);
+                    Debug_Print(7, _0209947C, AUDIO_STATE.bgm_id);
                     dse_params.control = DSE_PARAM_VOLUME;
                     dse_params.volume =
-                        ((s32)(_022A4E58.bgm_volume * 0x7F) >> 8) + 0x03E80000;
+                        ((s32)(AUDIO_STATE.bgm_volume * 0x7F) >> 8) + 0x03E80000;
                     // Worthless duplicate assignment that is somehow necessary for matching
                     dse_params.control = DSE_PARAM_VOLUME;
-                    ResumeBgm(_022A4E58.bgm_handle, &dse_params, 0);
+                    ResumeBgm(AUDIO_STATE.bgm_handle, &dse_params, 0);
                 }
-                if (_022A4E58.bgm2_state == 2)
+                if (AUDIO_STATE.bgm2_state == 2)
                 {
                     // _0209948C is "resume bgm2 %d"
-                    Debug_Print(7, _0209948C, _022A4E58.bgm2_id);
+                    Debug_Print(7, _0209948C, AUDIO_STATE.bgm2_id);
                     dse_params.control = DSE_PARAM_VOLUME;
                     dse_params.volume =
-                        ((s32)(_022A4E58.bgm2_volume * 0x7F) >> 8) + 0x03E80000;
+                        ((s32)(AUDIO_STATE.bgm2_volume * 0x7F) >> 8) + 0x03E80000;
                     // Same as above
                     dse_params.control = DSE_PARAM_VOLUME;
-                    ResumeBgm(_022A4E58.bgm2_handle, &dse_params, 0);
+                    ResumeBgm(AUDIO_STATE.bgm2_handle, &dse_params, 0);
                 }
-                _022A4E58.me_mode = 0;
+                AUDIO_STATE.me_mode = 0;
             }
         }
     }
         
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void UnloadDynamicSe(void)
 {
-    sub_02002CB4(&_020AFB28);
-    if ((_022A4E58.dynamic_se_state == 2) && (DseSe_HasPlayingInstances(_022A4E58.dynamic_se_dse_id, 0) == 0))
+    sub_02002CB4(&AUDIO_MUTEX);
+    if ((AUDIO_STATE.dynamic_se_state == 2) && (DseSe_HasPlayingInstances(AUDIO_STATE.dynamic_se_dse_id, 0) == 0))
     {
         UnloadDynamicSeBanks();
-        _022A4E58.dynamic_se_id = 0x3F00;
-        _022A4E58.dynamic_se_state = 0;
+        AUDIO_STATE.dynamic_se_id = 0x3F00;
+        AUDIO_STATE.dynamic_se_state = 0;
     }
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void SoundDriverReset(void)
 {
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _0209949C is "SoundDriver_Reset\n"
     Debug_Print(6, _0209949C);
     
-    if (_022A4E58.me_mode == 1)
+    if (AUDIO_STATE.me_mode == 1)
     {
-        while (_022A4E58.me_state == 1)
+        while (AUDIO_STATE.me_state == 1)
         {
-            sub_02002E98(&_020AFB28);
+            sub_02002E98(&AUDIO_MUTEX);
             sub_02003AB0();
-            sub_02002CB4(&_020AFB28);
+            sub_02002CB4(&AUDIO_MUTEX);
         }
-        if ((_022A4E58.me_state == 2) && (DseBgm_IsPlaying(_022A4E58.me_handle) > 0))
+        if ((AUDIO_STATE.me_state == 2) && (DseBgm_IsPlaying(AUDIO_STATE.me_handle) > 0))
         {
-            DseBgm_Stop(_022A4E58.me_handle, 0);
+            DseBgm_Stop(AUDIO_STATE.me_handle, 0);
             
-            while (DseBgm_IsPlaying(_022A4E58.me_handle))
+            while (DseBgm_IsPlaying(AUDIO_STATE.me_handle))
             {
-                sub_02002E98(&_020AFB28);
+                sub_02002E98(&AUDIO_MUTEX);
                 sub_02003AB0();
-                sub_02002CB4(&_020AFB28);
+                sub_02002CB4(&AUDIO_MUTEX);
             }
         }
         UnloadMeResources();
-        _022A4E58.me_id = 998;
+        AUDIO_STATE.me_id = 998;
     }
     
     while (TRUE)
     {
-        if (_022A4E58.bgm_state == 2)
+        if (AUDIO_STATE.bgm_state == 2)
         {
-            DseBgm_Stop(_022A4E58.bgm_handle, 0);
-            if (DseBgm_IsPlaying(_022A4E58.bgm_handle) == 0)
+            DseBgm_Stop(AUDIO_STATE.bgm_handle, 0);
+            if (DseBgm_IsPlaying(AUDIO_STATE.bgm_handle) == 0)
             {
                 UnloadBgmResources();
-                _022A4E58.bgm_state = 0;
-                _022A4E58.bgm_id = 999;
+                AUDIO_STATE.bgm_state = 0;
+                AUDIO_STATE.bgm_id = 999;
             }
         }
         
-        if (_022A4E58.bgm2_state == 2)
+        if (AUDIO_STATE.bgm2_state == 2)
         {
-            DseBgm_Stop(_022A4E58.bgm2_handle, 0);
-            if (DseBgm_IsPlaying(_022A4E58.bgm2_handle) == FALSE)
+            DseBgm_Stop(AUDIO_STATE.bgm2_handle, 0);
+            if (DseBgm_IsPlaying(AUDIO_STATE.bgm2_handle) == FALSE)
             {
                 UnloadBgm2Resources();
-                _022A4E58.bgm2_state = 0;
-                _022A4E58.bgm2_id = 999;
+                AUDIO_STATE.bgm2_state = 0;
+                AUDIO_STATE.bgm2_id = 999;
             }
         }
         
-        if ((_022A4E58.bgm_state != 0) && (_022A4E58.bgm2_state != 0))
+        if ((AUDIO_STATE.bgm_state != 0) && (AUDIO_STATE.bgm2_state != 0))
         {
-            sub_02002E98(&_020AFB28);
+            sub_02002E98(&AUDIO_MUTEX);
             sub_02003AB0();
-            sub_02002CB4(&_020AFB28);
+            sub_02002CB4(&AUDIO_MUTEX);
             continue;
         }
         
@@ -1557,40 +1577,40 @@ void SoundDriverReset(void)
     }
 
     StopSe(0x3F00, 0);
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void ShutdownSoundDriver(void)
 {
-    if (_020AFB24)
+    if (SOUND_DRIVER_SHUTDOWN)
     {
         return;
     }
     
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     sub_0206C620(1);
-    _020AFB24 = TRUE;
+    SOUND_DRIVER_SHUTDOWN = TRUE;
 }
 
 void SuspendSoundDriver(void)
 {
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     sub_0206C6BC(0);
     Snd_UnlockChannel(0xFFFF, 0);
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void ResumeSoundDriver(void)
 {
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     Snd_LockChannel(0xFFFF, 0);
     sub_0206C754(0);
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 struct mem_arena* GetAudioMemArena(void)
 {
-    return _022A4E50[0].asset_arena;
+    return AUDIO_MEMORY[0].asset_arena;
 }
 
 s32 LoadAudioFile(struct audio_resource* resource, const u8* filepath)
@@ -1602,7 +1622,7 @@ s32 LoadAudioFile(struct audio_resource* resource, const u8* filepath)
     FileRom_Veneer_FileInit(&dse_file);
     FileRom_HandleOpen(&dse_file, filepath);
     resource->size = FileGetSize(&dse_file);
-    resource->data = MemLocateSet(_022A4E50[0].asset_arena, resource->size, 0x2);
+    resource->data = MemLocateSet(AUDIO_MEMORY[0].asset_arena, resource->size, 0x2);
     dse_file_bytes_read = FileRom_HandleRead(&dse_file, resource->data, resource->size);
     FileClose(&dse_file);
     FileRom_StopDataTransfer();
@@ -1619,7 +1639,7 @@ s32 LoadAudioFileAsObject(struct audio_resource* resource, const u8* filepath)
     FileRom_Veneer_FileInit(&dse_file);
     FileRom_HandleOpen(&dse_file, filepath);
     resource->size = FileGetSize(&dse_file);
-    resource->data = MemLocateSet(_022A4E50[0].asset_arena, resource->size, 0x302);
+    resource->data = MemLocateSet(AUDIO_MEMORY[0].asset_arena, resource->size, 0x302);
     dse_file_bytes_read = FileRom_HandleRead(&dse_file, resource->data, resource->size);
     FileClose(&dse_file);
     FileRom_StopDataTransfer();
@@ -1629,43 +1649,43 @@ s32 LoadAudioFileAsObject(struct audio_resource* resource, const u8* filepath)
 
 void UnloadBgmResources(void)
 {
-    if (PointsToZero((struct iovec*) &_022A4E8C))
+    if (PointsToZero((struct iovec*) &BGM_SEQUENCE_FILE))
     {
         return;
     }
     
-    DseBgm_Unload(_022A4E58.bgm_handle);
-    DseSwd_Unload((u16) _022A4E58.bgm_bank_handle);
-    MemLocateUnset(_022A4E50[0].asset_arena, _022A4E58.bgm_sequence_file.iov_base);
-    MemLocateUnset(_022A4E50[0].asset_arena, _022A4E58.bgm_bank_file.iov_base);
-    MemLocateUnset(_022A4E50[0].asset_arena, _022A4E58.bgm_wave_file.iov_base);
+    DseBgm_Unload(AUDIO_STATE.bgm_handle);
+    DseSwd_Unload((u16) AUDIO_STATE.bgm_bank_handle);
+    MemLocateUnset(AUDIO_MEMORY[0].asset_arena, AUDIO_STATE.bgm_sequence_file.iov_base);
+    MemLocateUnset(AUDIO_MEMORY[0].asset_arena, AUDIO_STATE.bgm_bank_file.iov_base);
+    MemLocateUnset(AUDIO_MEMORY[0].asset_arena, AUDIO_STATE.bgm_wave_buffer.iov_base);
 }
 
 void UnloadBgm2Resources(void)
 {
-    if (PointsToZero((struct iovec*) &_022A4EB4))
+    if (PointsToZero((struct iovec*) &BGM2_SEQUENCE_FILE))
     {
         return;
     }
     
-    DseBgm_Unload(_022A4E58.bgm2_handle);
-    DseSwd_Unload((u16) _022A4E58.bgm2_bank_handle);
-    MemLocateUnset(_022A4E50[0].asset_arena, _022A4E58.bgm2_sequence_file.iov_base);
-    MemLocateUnset(_022A4E50[0].asset_arena, _022A4E58.bgm2_bank_file.iov_base);
-    MemLocateUnset(_022A4E50[0].asset_arena, _022A4E58.bgm2_wave_file.iov_base);
+    DseBgm_Unload(AUDIO_STATE.bgm2_handle);
+    DseSwd_Unload((u16) AUDIO_STATE.bgm2_bank_handle);
+    MemLocateUnset(AUDIO_MEMORY[0].asset_arena, AUDIO_STATE.bgm2_sequence_file.iov_base);
+    MemLocateUnset(AUDIO_MEMORY[0].asset_arena, AUDIO_STATE.bgm2_bank_file.iov_base);
+    MemLocateUnset(AUDIO_MEMORY[0].asset_arena, AUDIO_STATE.bgm2_wave_buffer.iov_base);
 }
 
 void UnloadMeResources(void)
 {
-    if (PointsToZero((struct iovec*) &_022A4ECC))
+    if (PointsToZero((struct iovec*) &ME_SEQUENCE_FILE))
     {
         return;
     }
     
-    DseBgm_Unload(_022A4E58.me_handle);
-    DseSwd_Unload((u16) _022A4E58.me_bank_handle);
-    MemLocateUnset(_022A4E50[0].asset_arena, _022A4E58.me_sequence_file.iov_base);
-    MemLocateUnset(_022A4E50[0].asset_arena, _022A4E58.me_bank_file.iov_base);
+    DseBgm_Unload(AUDIO_STATE.me_handle);
+    DseSwd_Unload((u16) AUDIO_STATE.me_bank_handle);
+    MemLocateUnset(AUDIO_MEMORY[0].asset_arena, AUDIO_STATE.me_sequence_file.iov_base);
+    MemLocateUnset(AUDIO_MEMORY[0].asset_arena, AUDIO_STATE.me_bank_file.iov_base);
 }
 
 bool8 PlaySeLoad(u16 se_id)
@@ -1694,32 +1714,32 @@ bool8 PlaySeLoad(u16 se_id)
         return FALSE;
     }
     
-    if (_022A4E58.dynamic_se_loaded_id == se_id)
+    if (AUDIO_STATE.dynamic_se_loaded_id == se_id)
     {
         return TRUE;
     }
     
-    if (_022A4E58.dynamic_se_loaded_id != 0x3F00)
+    if (AUDIO_STATE.dynamic_se_loaded_id != 0x3F00)
     {
         UnloadDynamicSeBanks();
     }
     
-    _022A4E58.dynamic_se_state = 1;
-    _022A4E58.dynamic_se_loaded_id = (u16) se_id;
-    _022A4E58.dynamic_se_bank_count = 0;
+    AUDIO_STATE.dynamic_se_state = 1;
+    AUDIO_STATE.dynamic_se_loaded_id = se_id;
+    AUDIO_STATE.dynamic_se_bank_count = 0;
 
-    sprintf(path, _020994B0, _020AFB6C[se_category]);
+    sprintf(path, DYNAMIC_SE_PATH_FORMAT, SE_CATEGORY_FILE_STEMS[se_category]);
     // _020994C0 is "se play load %04x [%s]"
     Debug_Print(8, _020994C0, se_id, path);
-    sub_02002E98(&_020AFB28);
-    LoadAudioFileAsObject(&_022A4EF4, path);
-    sub_02002CB4(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
+    LoadAudioFileAsObject(&DYNAMIC_SE_FILE, path);
+    sub_02002CB4(&AUDIO_MUTEX);
     
-    se_file_handle = DseSe_Load(_022A4E58.dynamic_se_file.iov_base);
-    _022A4E58.dynamic_se_handle = se_file_handle;
+    se_file_handle = DseSe_Load(AUDIO_STATE.dynamic_se_file.iov_base);
+    AUDIO_STATE.dynamic_se_handle = se_file_handle;
     
     se_dse_id = se_file_handle + (se_index << 16);
-    _022A4E58.dynamic_se_dse_id = se_dse_id;
+    AUDIO_STATE.dynamic_se_dse_id = se_dse_id;
 
     used_bank_count = DseSe_GetUsedBankIDs(se_dse_id, used_bank_ids, 4);
 
@@ -1736,71 +1756,71 @@ bool8 PlaySeLoad(u16 se_id)
             8, _02099500,
             bank_idx, bank_file_id, used_bank_ids[bank_idx]);
         
-        sprintf(path, _02099514, bank_file_id);
+        sprintf(path, DYNAMIC_SE_BANK_PATH_FORMAT, bank_file_id);
         // _02099528 is "    load %2d [%s]"
         Debug_Print(8, _02099528, loaded_bank_count, path);
         
-        sub_02002E98(&_020AFB28);
-        LoadAudioFileAsObject(&_022A4EFC[loaded_bank_count], path);
-        sub_02002CB4(&_020AFB28);
+        sub_02002E98(&AUDIO_MUTEX);
+        LoadAudioFileAsObject(&DYNAMIC_SE_BANK_FILES[loaded_bank_count], path);
+        sub_02002CB4(&AUDIO_MUTEX);
         
-        _022A4E58.dynamic_se_bank_handles[loaded_bank_count] =
+        AUDIO_STATE.dynamic_se_bank_handles[loaded_bank_count] =
             DseSwd_LoadBank(
-                _022A4E58.dynamic_se_bank_files[loaded_bank_count].iov_base,
+                AUDIO_STATE.dynamic_se_bank_files[loaded_bank_count].iov_base,
                 0, 0);
 
         ++loaded_bank_count;
     }
     
-    _022A4E58.dynamic_se_bank_count = loaded_bank_count;
+    AUDIO_STATE.dynamic_se_bank_count = loaded_bank_count;
     
     if (loaded_bank_count)
     {
         return TRUE;
     }
     
-    _022A4E58.dynamic_se_loaded_id = 0x3F00;
-    DseSe_Unload((u16)_022A4E58.dynamic_se_handle);
-    MemLocateUnset(_022A4E50[0].asset_arena, _022A4E58.dynamic_se_file.iov_base);
+    AUDIO_STATE.dynamic_se_loaded_id = 0x3F00;
+    DseSe_Unload((u16)AUDIO_STATE.dynamic_se_handle);
+    MemLocateUnset(AUDIO_MEMORY[0].asset_arena, AUDIO_STATE.dynamic_se_file.iov_base);
     
     return FALSE;
 }
 
 void UnloadDynamicSeBanks(void)
 {
-    s32 bank_count = _022A4E58.dynamic_se_bank_count;
+    s32 bank_count = AUDIO_STATE.dynamic_se_bank_count;
 
     if (bank_count <= 0)
     {
         return;
     }
 
-    _022A4E58.dynamic_se_bank_count = 0;
+    AUDIO_STATE.dynamic_se_bank_count = 0;
 
     for (s32 bank_idx = 0; bank_idx < bank_count; ++bank_idx)
     {
         DseSwd_Unload(
-            (u16)_022A4E58.dynamic_se_bank_handles[bank_idx]);
+            (u16)AUDIO_STATE.dynamic_se_bank_handles[bank_idx]);
 
         MemLocateUnset(
-            _022A4E50[0].asset_arena,
-            _022A4E58.dynamic_se_bank_files[bank_idx].iov_base);
+            AUDIO_MEMORY[0].asset_arena,
+            AUDIO_STATE.dynamic_se_bank_files[bank_idx].iov_base);
     }
 
-    DseSe_Unload((u16)_022A4E58.dynamic_se_handle);
+    DseSe_Unload((u16)AUDIO_STATE.dynamic_se_handle);
 
     MemLocateUnset(
-        _022A4E50[0].asset_arena,
-        _022A4E58.dynamic_se_file.iov_base);
+        AUDIO_MEMORY[0].asset_arena,
+        AUDIO_STATE.dynamic_se_file.iov_base);
 
-    _022A4E58.dynamic_se_loaded_id = 0x3F00;
+    AUDIO_STATE.dynamic_se_loaded_id = 0x3F00;
 }
 
 u16 GetBgmId(void)
 {
-    sub_02002CB4(&_020AFB28);
-    u16 music_id = _022A4E58.bgm_id;
-    sub_02002E98(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
+    u16 music_id = AUDIO_STATE.bgm_id;
+    sub_02002E98(&AUDIO_MUTEX);
     return music_id;
 }
 
@@ -1810,19 +1830,19 @@ bool8 IsSongOver(void)
     bool8 is_over;
 
     is_over = FALSE;
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     
-    if (_022A4E58.bgm_state == 2)
+    if (AUDIO_STATE.bgm_state == 2)
     {
-        DseSequence_GetParameter(_022A4E58.bgm_handle, 0xA, &loop_count);
-        if (loop_count > _022A4E58.previous_loop_count)
+        DseSequence_GetParameter(AUDIO_STATE.bgm_handle, 0xA, &loop_count);
+        if (loop_count > AUDIO_STATE.bgm_previous_loop_count)
         {
-            _022A4E58.previous_loop_count = loop_count;
+            AUDIO_STATE.bgm_previous_loop_count = loop_count;
             is_over = TRUE;
         }
     }
     
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
     return is_over;
 }
 
@@ -1834,56 +1854,56 @@ void PlayBgm(u16 bgm_id, u16 fade_frames, u16 volume)
     s32 wave_buffer_size;
     s32 sequence_id;
 
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _0209953C is "bgm play %3d %3d %3d"
     Debug_Print(7, _0209953C, bgm_id, volume, fade_frames);
     
-    if (bgm_id == _022A4E58.bgm2_id)
+    if (bgm_id == AUDIO_STATE.bgm2_id)
     {
-        sub_02002E98(&_020AFB28);
+        sub_02002E98(&AUDIO_MUTEX);
         StopBgm2(0);
-        sub_02002CB4(&_020AFB28);
+        sub_02002CB4(&AUDIO_MUTEX);
     }
     
-    if (_022A4E58.bgm_id != 999)
+    if (AUDIO_STATE.bgm_id != 999)
     {
-        sub_02002E98(&_020AFB28);
+        sub_02002E98(&AUDIO_MUTEX);
         StopBgm(0);
-        sub_02002CB4(&_020AFB28);
+        sub_02002CB4(&AUDIO_MUTEX);
     }
     
     if ((bgm_id < 1) || (bgm_id > 0xC9))
     {
-        _022A4E58.bgm_state = 0;
-        _022A4E58.bgm_id = 999;
-        sub_02002E98(&_020AFB28);
+        AUDIO_STATE.bgm_state = 0;
+        AUDIO_STATE.bgm_id = 999;
+        sub_02002E98(&AUDIO_MUTEX);
         return;
     }
     
-    _022A4E58.bgm_state = 1;
-    _022A4E58.bgm_id = (u16) bgm_id;
-    _022A4E58.bgm_volume = volume;
+    AUDIO_STATE.bgm_state = 1;
+    AUDIO_STATE.bgm_id = (u16) bgm_id;
+    AUDIO_STATE.bgm_volume = volume;
 
-    _022A4E58.pending_bgm_signals = 0;
-    _022A4E58.previous_loop_count = 0;
+    AUDIO_STATE.pending_bgm_signals = 0;
+    AUDIO_STATE.bgm_previous_loop_count = 0;
     
-    if (_022A4E58.me_mode == 0)
+    if (AUDIO_STATE.me_mode == 0)
     {
-        sub_02002E98(&_020AFB28);
-        sprintf(path, _02099554, bgm_id);
-        LoadAudioFile(&_022A4E8C, path);
-        sprintf(path, _0209956C, bgm_id);
-        LoadAudioFile(&_022A4E7C, path);
-        sub_02002CB4(&_020AFB28);
-        bank_id = DseSwd_LoadBank(_022A4E58.bgm_bank_file.iov_base, 0, 0);
-        _022A4E58.bgm_bank_handle = bank_id;
+        sub_02002E98(&AUDIO_MUTEX);
+        sprintf(path, BGM_SEQUENCE_PATH_FORMAT, bgm_id);
+        LoadAudioFile(&BGM_SEQUENCE_FILE, path);
+        sprintf(path, BGM_BANK_PATH_FORMAT, bgm_id);
+        LoadAudioFile(&BGM_BANK_FILE, path);
+        sub_02002CB4(&AUDIO_MUTEX);
+        bank_id = DseSwd_LoadBank(AUDIO_STATE.bgm_bank_file.iov_base, 0, 0);
+        AUDIO_STATE.bgm_bank_handle = bank_id;
         wave_buffer_size = DseSwd_LoadWaves((u16) bank_id, 0);
-        _022A4E58.bgm_wave_file.iov_len = wave_buffer_size;
-        _022A4E58.bgm_wave_file.iov_base = MemLocateSet(_022A4E50[0].asset_arena, wave_buffer_size, 2);
-        sub_02002E98(&_020AFB28);
+        AUDIO_STATE.bgm_wave_buffer.iov_len = wave_buffer_size;
+        AUDIO_STATE.bgm_wave_buffer.iov_base = MemLocateSet(AUDIO_MEMORY[0].asset_arena, wave_buffer_size, 2);
+        sub_02002E98(&AUDIO_MUTEX);
         FileRom_InitDataTransfer();
         sub_02003AB0();
-        DseSwd_LoadWaves((u16) _022A4E58.bgm_bank_handle, _022A4E58.bgm_wave_file.iov_base);
+        DseSwd_LoadWaves((u16) AUDIO_STATE.bgm_bank_handle, AUDIO_STATE.bgm_wave_buffer.iov_base);
         
         do
         {
@@ -1891,9 +1911,9 @@ void PlayBgm(u16 bgm_id, u16 fade_frames, u16 volume)
         } while (DseSwd_IsBankLoading());
         
         FileRom_StopDataTransfer();
-        sub_02002CB4(&_020AFB28);
-        sequence_id = DseBgm_Load(_022A4E58.bgm_sequence_file.iov_base);
-        _022A4E58.bgm_handle = sequence_id;
+        sub_02002CB4(&AUDIO_MUTEX);
+        sequence_id = DseBgm_Load(AUDIO_STATE.bgm_sequence_file.iov_base);
+        AUDIO_STATE.bgm_handle = sequence_id;
         DseBgm_SetSignalCallback(sequence_id, BgmSignalCallback, 0);
         
         dse_params.control = DSE_PARAM_VOLUME;
@@ -1904,66 +1924,66 @@ void PlayBgm(u16 bgm_id, u16 fade_frames, u16 volume)
         dse_params.volume = scaled_volume + (duration << 16);
         dse_params.control = DSE_PARAM_VOLUME;
         
-        ResumeBgm(_022A4E58.bgm_handle, &dse_params, 1);
+        ResumeBgm(AUDIO_STATE.bgm_handle, &dse_params, 1);
     }
     
-    _022A4E58.bgm_state = 2;
-    sub_02002E98(&_020AFB28);
+    AUDIO_STATE.bgm_state = 2;
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void StopBgm(u16 fade_frames)
 {
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _020995E8 is "bgm stop %3d"
     Debug_Print(7, _02099584, fade_frames);
-    if (_022A4E58.bgm_state != 0)
+    if (AUDIO_STATE.bgm_state != 0)
     {
-        while (_022A4E58.bgm_state == 1)
+        while (AUDIO_STATE.bgm_state == 1)
         {
-            sub_02002E98(&_020AFB28);
+            sub_02002E98(&AUDIO_MUTEX);
             sub_02003AB0();
-            sub_02002CB4(&_020AFB28);
+            sub_02002CB4(&AUDIO_MUTEX);
         }
 
 
-        if (_022A4E58.bgm_state == 2)
+        if (AUDIO_STATE.bgm_state == 2)
         {
             u16 fade_ms = fade_frames * 1000 / 60;
         
-            DseBgm_Stop(_022A4E58.bgm_handle, fade_ms);
+            DseBgm_Stop(AUDIO_STATE.bgm_handle, fade_ms);
             // _02099594 is "BgmStop  mode %d %d  num %d  time %d\n"
-            Debug_Print0(_02099594, _022A4E58.me_mode, _022A4E58.bgm_state, _022A4E58.bgm_id, fade_frames);
+            Debug_Print0(_02099594, AUDIO_STATE.me_mode, AUDIO_STATE.bgm_state, AUDIO_STATE.bgm_id, fade_frames);
         
-            if (fade_frames == 0 || _022A4E58.me_mode != 0)
+            if (fade_frames == 0 || AUDIO_STATE.me_mode != 0)
             {
-                while (DseBgm_IsPlaying(_022A4E58.bgm_handle))
+                while (DseBgm_IsPlaying(AUDIO_STATE.bgm_handle))
                 {
-                    sub_02002E98(&_020AFB28);
+                    sub_02002E98(&AUDIO_MUTEX);
                     sub_02003AB0();
-                    sub_02002CB4(&_020AFB28);
+                    sub_02002CB4(&AUDIO_MUTEX);
                 }
                 
                 UnloadBgmResources();
-                _022A4E58.bgm_state = 0;
-                _022A4E58.bgm_id = 999;
+                AUDIO_STATE.bgm_state = 0;
+                AUDIO_STATE.bgm_id = 999;
             }
         }
     }
     
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void ChangeBgm(u16 fade_frames, u16 volume)
 {
     struct dse_sequence_params dse_params;
 
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _020995BC is "bgm change %3d %3d"
     Debug_Print(7, _020995BC, volume, fade_frames);
     
-    if (_022A4E58.bgm_state != 0)
+    if (AUDIO_STATE.bgm_state != 0)
     {
-        if (_022A4E58.me_mode == 0)
+        if (AUDIO_STATE.me_mode == 0)
         {
             dse_params.control = DSE_PARAM_VOLUME;
             
@@ -1972,26 +1992,26 @@ void ChangeBgm(u16 fade_frames, u16 volume)
             
             dse_params.volume = scaled_volume + (duration << 16);
             dse_params.control = DSE_PARAM_VOLUME;
-            DseBgm_SetFades(_022A4E58.bgm_handle, &dse_params);
+            DseBgm_SetFades(AUDIO_STATE.bgm_handle, &dse_params);
         }
-        _022A4E58.bgm_volume = volume;
+        AUDIO_STATE.bgm_volume = volume;
     }
     
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 bool8 PollBgmSignal(void)
 {
     bool8 signal_ready;
 
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
 
-    if (_022A4E58.bgm_state != 0)
+    if (AUDIO_STATE.bgm_state != 0)
     {
-        if ((s32) _022A4E58.pending_bgm_signals > 0)
+        if ((s32) AUDIO_STATE.pending_bgm_signals > 0)
         {
             signal_ready = TRUE;
-            _022A4E58.pending_bgm_signals--;
+            AUDIO_STATE.pending_bgm_signals--;
         }
         else
         {
@@ -2003,7 +2023,7 @@ bool8 PollBgmSignal(void)
         signal_ready = TRUE;
     }
     
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
     return signal_ready;
 }
 
@@ -2011,9 +2031,9 @@ u16 GetCurrentBgm2Id(void)
 {
     u16 bgm2_id;
 
-    sub_02002CB4(&_020AFB28);
-    bgm2_id = _022A4E58.bgm2_id;
-    sub_02002E98(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
+    bgm2_id = AUDIO_STATE.bgm2_id;
+    sub_02002E98(&AUDIO_MUTEX);
     return bgm2_id;
 }
 
@@ -2025,53 +2045,53 @@ void PlayBgm2(u16 bgm_id, u16 fade_frames, u16 volume)
     s32 wave_buffer_size;
     s32 sequence_id;
 
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _020995D0 is "bgm2 play %3d %3d %3d"
     Debug_Print(7, _020995D0, bgm_id, volume, fade_frames);
     
-    if (bgm_id == _022A4E58.bgm_id)
+    if (bgm_id == AUDIO_STATE.bgm_id)
     {
-        sub_02002E98(&_020AFB28);
+        sub_02002E98(&AUDIO_MUTEX);
         StopBgm(0);
-        sub_02002CB4(&_020AFB28);
+        sub_02002CB4(&AUDIO_MUTEX);
     }
     
-    if (_022A4E58.bgm2_id != 999)
+    if (AUDIO_STATE.bgm2_id != 999)
     {
-        sub_02002E98(&_020AFB28);
+        sub_02002E98(&AUDIO_MUTEX);
         StopBgm2(0);
-        sub_02002CB4(&_020AFB28);
+        sub_02002CB4(&AUDIO_MUTEX);
     }
     
     if ((bgm_id < 1) || (bgm_id > 0xC9))
     {
-        _022A4E58.bgm2_state = 0;
-        _022A4E58.bgm2_id = 999;
-        sub_02002E98(&_020AFB28);
+        AUDIO_STATE.bgm2_state = 0;
+        AUDIO_STATE.bgm2_id = 999;
+        sub_02002E98(&AUDIO_MUTEX);
         return;
     }
     
-    _022A4E58.bgm2_state = 1;
-    _022A4E58.bgm2_id = bgm_id;
-    _022A4E58.bgm2_volume = volume;
+    AUDIO_STATE.bgm2_state = 1;
+    AUDIO_STATE.bgm2_id = bgm_id;
+    AUDIO_STATE.bgm2_volume = volume;
     
-    if (_022A4E58.me_mode == 0)
+    if (AUDIO_STATE.me_mode == 0)
     {
-        sub_02002E98(&_020AFB28);
-        sprintf(path, _02099554, bgm_id);
-        LoadAudioFileAsObject(&_022A4EB4, path);
-        sprintf(path, _0209956C, bgm_id);
-        LoadAudioFileAsObject(&_022A4EA4, path);
-        sub_02002CB4(&_020AFB28);
-        bank_id = DseSwd_LoadBank(_022A4E58.bgm2_bank_file.iov_base, 0, 0);
-        _022A4E58.bgm2_bank_handle = bank_id;
+        sub_02002E98(&AUDIO_MUTEX);
+        sprintf(path, BGM_SEQUENCE_PATH_FORMAT, bgm_id);
+        LoadAudioFileAsObject(&BGM2_SEQUENCE_FILE, path);
+        sprintf(path, BGM_BANK_PATH_FORMAT, bgm_id);
+        LoadAudioFileAsObject(&BGM2_BANK_FILE, path);
+        sub_02002CB4(&AUDIO_MUTEX);
+        bank_id = DseSwd_LoadBank(AUDIO_STATE.bgm2_bank_file.iov_base, 0, 0);
+        AUDIO_STATE.bgm2_bank_handle = bank_id;
         wave_buffer_size = DseSwd_LoadWaves((u16) bank_id, 0);
-        _022A4E58.bgm2_wave_file.iov_len = wave_buffer_size;
-        _022A4E58.bgm2_wave_file.iov_base = MemLocateSet(_022A4E50->asset_arena, wave_buffer_size, 2);
-        sub_02002E98(&_020AFB28);
+        AUDIO_STATE.bgm2_wave_buffer.iov_len = wave_buffer_size;
+        AUDIO_STATE.bgm2_wave_buffer.iov_base = MemLocateSet(AUDIO_MEMORY[0].asset_arena, wave_buffer_size, 2);
+        sub_02002E98(&AUDIO_MUTEX);
         FileRom_InitDataTransfer();
         sub_02003AB0();
-        DseSwd_LoadWaves((u16) _022A4E58.bgm2_bank_handle, _022A4E58.bgm2_wave_file.iov_base);
+        DseSwd_LoadWaves((u16) AUDIO_STATE.bgm2_bank_handle, AUDIO_STATE.bgm2_wave_buffer.iov_base);
         
         do
         {
@@ -2079,9 +2099,9 @@ void PlayBgm2(u16 bgm_id, u16 fade_frames, u16 volume)
         } while (DseSwd_IsBankLoading());
         
         FileRom_StopDataTransfer();
-        sub_02002CB4(&_020AFB28);
-        sequence_id = DseBgm_Load(_022A4E58.bgm2_sequence_file.iov_base);
-        _022A4E58.bgm2_handle = sequence_id;
+        sub_02002CB4(&AUDIO_MUTEX);
+        sequence_id = DseBgm_Load(AUDIO_STATE.bgm2_sequence_file.iov_base);
+        AUDIO_STATE.bgm2_handle = sequence_id;
         DseBgm_SetSignalCallback(sequence_id, &BgmSignalCallback, 0);
         
         dse_params.control = DSE_PARAM_VOLUME;
@@ -2092,64 +2112,64 @@ void PlayBgm2(u16 bgm_id, u16 fade_frames, u16 volume)
         dse_params.volume = scaled_volume + (duration << 16);
         dse_params.control = DSE_PARAM_VOLUME;
         
-        ResumeBgm(_022A4E58.bgm2_handle, &dse_params, 1);
+        ResumeBgm(AUDIO_STATE.bgm2_handle, &dse_params, 1);
     }
     
-    _022A4E58.bgm2_state = 2;
-    sub_02002E98(&_020AFB28);
+    AUDIO_STATE.bgm2_state = 2;
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void StopBgm2(u16 fade_frames)
 {
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _020995E8 is "bgm2 stop %3d"
     Debug_Print(7, _020995E8, fade_frames);
     
-    if (_022A4E58.bgm2_state != 0)
+    if (AUDIO_STATE.bgm2_state != 0)
     {
-        while (_022A4E58.bgm2_state == 1)
+        while (AUDIO_STATE.bgm2_state == 1)
         {
-            sub_02002E98(&_020AFB28);
+            sub_02002E98(&AUDIO_MUTEX);
             sub_02003AB0();
-            sub_02002CB4(&_020AFB28);
+            sub_02002CB4(&AUDIO_MUTEX);
         }
 
-        if (_022A4E58.bgm2_state == 2)
+        if (AUDIO_STATE.bgm2_state == 2)
         {
             u16 fade_ms = fade_frames * 1000 / 60;
         
-            DseBgm_Stop(_022A4E58.bgm2_handle, fade_ms);
+            DseBgm_Stop(AUDIO_STATE.bgm2_handle, fade_ms);
         
-            if (fade_frames == 0 || _022A4E58.me_mode != 0)
+            if (fade_frames == 0 || AUDIO_STATE.me_mode != 0)
             {
-                while (DseBgm_IsPlaying(_022A4E58.bgm2_handle))
+                while (DseBgm_IsPlaying(AUDIO_STATE.bgm2_handle))
                 {
-                    sub_02002E98(&_020AFB28);
+                    sub_02002E98(&AUDIO_MUTEX);
                     sub_02003AB0();
-                    sub_02002CB4(&_020AFB28);
+                    sub_02002CB4(&AUDIO_MUTEX);
                 }
                 
                 UnloadBgm2Resources();
-                _022A4E58.bgm2_state = 0;
-                _022A4E58.bgm2_id = 999;
+                AUDIO_STATE.bgm2_state = 0;
+                AUDIO_STATE.bgm2_id = 999;
             }
         }
     }
     
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void ChangeBgm2(u16 fade_frames, u16 volume)
 {
     struct dse_sequence_params dse_params;
 
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _020995F8 is "bgm2 change %3d %3d"
     Debug_Print(7, _020995F8, volume, fade_frames);
     
-    if (_022A4E58.bgm2_state != 0)
+    if (AUDIO_STATE.bgm2_state != 0)
     {
-        if (_022A4E58.me_mode == 0)
+        if (AUDIO_STATE.me_mode == 0)
         {
             dse_params.control = DSE_PARAM_VOLUME;
             
@@ -2160,22 +2180,22 @@ void ChangeBgm2(u16 fade_frames, u16 volume)
             
             dse_params.control = DSE_PARAM_VOLUME;
             
-            DseBgm_SetFades(_022A4E58.bgm2_handle, &dse_params);
+            DseBgm_SetFades(AUDIO_STATE.bgm2_handle, &dse_params);
         }
         
-        _022A4E58.bgm2_volume = volume;
+        AUDIO_STATE.bgm2_volume = volume;
     }
     
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 u16 GetCurrentMeId(void)
 {
     u16 me_id;
 
-    sub_02002CB4(&_020AFB28);
-    me_id = _022A4E58.me_id;
-    sub_02002E98(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
+    me_id = AUDIO_STATE.me_id;
+    sub_02002E98(&AUDIO_MUTEX);
     return me_id;
 }
 
@@ -2184,7 +2204,7 @@ void PlayME(u16 me_id, u16 fade_frames, u16 volume)
     struct dse_sequence_params dse_params;
     u8 path[0x80];
 
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _0209960C is "me play %3d %3d %3d"
     Debug_Print(7, _0209960C, me_id, volume, fade_frames);
     
@@ -2193,100 +2213,100 @@ void PlayME(u16 me_id, u16 fade_frames, u16 volume)
         me_id = 0;
     }
     
-    if (_022A4E58.me_mode == 0)
+    if (AUDIO_STATE.me_mode == 0)
     {
-        _022A4E58.me_mode = 1;
-        _022A4E58.me_state = 1;
-        _022A4E58.me_id = (s16) me_id;
+        AUDIO_STATE.me_mode = 1;
+        AUDIO_STATE.me_state = 1;
+        AUDIO_STATE.me_id = (s16) me_id;
 
         while (TRUE)
         {
-            s32 bgm_state = _022A4E58.bgm_state;
+            s32 bgm_state = AUDIO_STATE.bgm_state;
         
             if (bgm_state == 0)
                 break;
         
             if (bgm_state == 2)
             {
-                DseBgm_Stop(_022A4E58.bgm_handle, 0);
+                DseBgm_Stop(AUDIO_STATE.bgm_handle, 0);
                 break;
             }
         
-            sub_02002E98(&_020AFB28);
+            sub_02002E98(&AUDIO_MUTEX);
             sub_02003AB0();
-            sub_02002CB4(&_020AFB28);
+            sub_02002CB4(&AUDIO_MUTEX);
         }
 
         while (TRUE)
         {
-            s32 bgm2_state = _022A4E58.bgm2_state;
+            s32 bgm2_state = AUDIO_STATE.bgm2_state;
             
             if (bgm2_state == 0)
                 break;
 
-            if (_022A4E58.bgm2_state == 2)
+            if (AUDIO_STATE.bgm2_state == 2)
             {
-                DseBgm_Stop(_022A4E58.bgm2_handle, 0);
+                DseBgm_Stop(AUDIO_STATE.bgm2_handle, 0);
                 break;
             }
             
-            sub_02002E98(&_020AFB28);
+            sub_02002E98(&AUDIO_MUTEX);
             sub_02003AB0();
-            sub_02002CB4(&_020AFB28);
+            sub_02002CB4(&AUDIO_MUTEX);
 
         } 
     }    
-    else if (_022A4E58.me_state == 2)
+    else if (AUDIO_STATE.me_state == 2)
     {
-        sub_02002E98(&_020AFB28);
+        sub_02002E98(&AUDIO_MUTEX);
         StopME(0);
-        sub_02002CB4(&_020AFB28);
+        sub_02002CB4(&AUDIO_MUTEX);
 
 
-        while (DseBgm_IsPlaying(_022A4E58.me_handle) != 0)
+        while (DseBgm_IsPlaying(AUDIO_STATE.me_handle) != 0)
         {
-            sub_02002E98(&_020AFB28);
+            sub_02002E98(&AUDIO_MUTEX);
             sub_02003AB0();
-            sub_02002CB4(&_020AFB28);
+            sub_02002CB4(&AUDIO_MUTEX);
         }
     
         UnloadMeResources();
     }
     
-    _022A4E58.me_mode = 1;
-    _022A4E58.me_state = 1;
-    _022A4E58.me_id = (s16) me_id;
-    sub_02002E98(&_020AFB28);
-    sprintf(path, _02099620, me_id);
-    LoadAudioFile(&_022A4ECC, path);
-    sprintf(path, _02099634);
-    LoadAudioFile(&_022A4EC4, path);
-    sub_02002CB4(&_020AFB28);
-    _022A4E58.me_bank_handle = DseSwd_LoadBank(_022A4E58.me_bank_file.iov_base, 0, 0);
-    _022A4E58.me_handle = DseBgm_Load(_022A4E58.me_sequence_file.iov_base);
+    AUDIO_STATE.me_mode = 1;
+    AUDIO_STATE.me_state = 1;
+    AUDIO_STATE.me_id = (s16) me_id;
+    sub_02002E98(&AUDIO_MUTEX);
+    sprintf(path, ME_SEQUENCE_PATH_FORMAT, me_id);
+    LoadAudioFile(&ME_SEQUENCE_FILE, path);
+    sprintf(path, ME_BANK_PATH);
+    LoadAudioFile(&ME_BANK_FILE, path);
+    sub_02002CB4(&AUDIO_MUTEX);
+    AUDIO_STATE.me_bank_handle = DseSwd_LoadBank(AUDIO_STATE.me_bank_file.iov_base, 0, 0);
+    AUDIO_STATE.me_handle = DseBgm_Load(AUDIO_STATE.me_sequence_file.iov_base);
 
     dse_params.control = DSE_PARAM_VOLUME;
     u16 duration = fade_frames * 1000 / 60;
     dse_params.volume = duration << 16;
     dse_params.volume += (volume * 127) >> 8;
     dse_params.control = DSE_PARAM_VOLUME;
-    ResumeBgm(_022A4E58.me_handle, &dse_params, 1);
-    _022A4E58.me_state = 2;
-    sub_02002E98(&_020AFB28);
+    ResumeBgm(AUDIO_STATE.me_handle, &dse_params, 1);
+    AUDIO_STATE.me_state = 2;
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void StopME(u16 fade_frames)
 {
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _02099644 is "me stop %3d"
     Debug_Print(7, _02099644, fade_frames);
     
-    if ((_022A4E58.me_mode == 1) && (_022A4E58.me_state == 2))
+    if ((AUDIO_STATE.me_mode == 1) && (AUDIO_STATE.me_state == 2))
     {
         u16 fade_duration = fade_frames * 1000 / 60;
-        DseBgm_Stop(_022A4E58.me_handle, fade_duration);
+        DseBgm_Stop(AUDIO_STATE.me_handle, fade_duration);
     }
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 bool8 IsSeActive(u16 se_id)
@@ -2297,24 +2317,24 @@ bool8 IsSeActive(u16 se_id)
     u32 se_index = se_id & 0xFF;
     
     bool8 is_active = FALSE;
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     
     if ((se_index != 0) && (se_category != 0x3F))
     {
         if (se_category == 1)
         {
-            if (DseSe_HasPlayingInstances(_022A4E58.motion_se_handle, (u16) se_index) > 0)
+            if (DseSe_HasPlayingInstances(AUDIO_STATE.motion_se_handle, (u16) se_index) > 0)
             {
                 is_active = TRUE;
             }
         }
-        else if (_022A4E58.dynamic_se_id == se_id)
+        else if (AUDIO_STATE.dynamic_se_id == se_id)
         {
             is_active = TRUE;
         }
     }
     
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
     return is_active;
 }
 
@@ -2327,7 +2347,7 @@ void PlaySe(u16 se_id, u16 volume)
     s32 dse_se_id;
     struct dse_sequence_params dse_params;
 
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _02099650 is "se play %3d %3d"
     Debug_Print(8, _02099650, se_id, volume);
     
@@ -2339,52 +2359,52 @@ void PlaySe(u16 se_id, u16 volume)
     {
         if (se_category == 0x3F)
         {
-            dse_se_id = _022A4E58.system_se_handle + (se_index << 16);
-            _022A4E58.system_se_last_id = dse_se_id;
+            dse_se_id = AUDIO_STATE.system_se_handle + (se_index << 16);
+            AUDIO_STATE.system_se_last_dse_id = dse_se_id;
             DseSe_Play(dse_se_id, 0, &dse_params);
         }
         else if (se_category == 1)
         {
-            dse_se_id = _022A4E58.motion_se_handle + (se_index << 16);
-            _022A4E58.motion_se_last_id = dse_se_id;
+            dse_se_id = AUDIO_STATE.motion_se_handle + (se_index << 16);
+            AUDIO_STATE.motion_se_last_dse_id = dse_se_id;
             DseSe_Play(dse_se_id, 0, &dse_params);
         }
         else
         {
-            u32 prev_dynamic_se_state = _022A4E58.dynamic_se_state;
-            u32 prev_dynamic_se_id = _022A4E58.dynamic_se_id;
+            u32 prev_dynamic_se_state = AUDIO_STATE.dynamic_se_state;
+            u32 prev_dynamic_se_id = AUDIO_STATE.dynamic_se_id;
 
-            _022A4E58.dynamic_se_state = 1;
-            _022A4E58.dynamic_se_id = (u16) se_id;
+            AUDIO_STATE.dynamic_se_state = 1;
+            AUDIO_STATE.dynamic_se_id = (u16) se_id;
 
             if ((prev_dynamic_se_state != 0) && (prev_dynamic_se_id != 0x3F00))
             {
-                DseSe_Stop(_022A4E58.dynamic_se_dse_id, 0, 0);
+                DseSe_Stop(AUDIO_STATE.dynamic_se_dse_id, 0, 0);
 
-                while (DseSe_HasPlayingInstances(_022A4E58.dynamic_se_dse_id, 0) > 0)
+                while (DseSe_HasPlayingInstances(AUDIO_STATE.dynamic_se_dse_id, 0) > 0)
                 {
-                    sub_02002E98(&_020AFB28);
+                    sub_02002E98(&AUDIO_MUTEX);
                     sub_02003AB0();
-                    sub_02002CB4(&_020AFB28);
+                    sub_02002CB4(&AUDIO_MUTEX);
                 }
             }
 
             if (PlaySeLoad(se_id) == 0)
             {
-                _022A4E58.dynamic_se_state = 0;
-                _022A4E58.dynamic_se_id = 0x3F00U;
+                AUDIO_STATE.dynamic_se_state = 0;
+                AUDIO_STATE.dynamic_se_id = 0x3F00U;
             }
             else
             {
-                _022A4E58.dynamic_se_state = 2;
-                dse_se_id = _022A4E58.dynamic_se_handle + (se_index << 16);
-                _022A4E58.dynamic_se_dse_id = dse_se_id;
+                AUDIO_STATE.dynamic_se_state = 2;
+                dse_se_id = AUDIO_STATE.dynamic_se_handle + (se_index << 16);
+                AUDIO_STATE.dynamic_se_dse_id = dse_se_id;
                 DseSe_Play(dse_se_id, 0, &dse_params);
             }
         }
     }
 
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void PlaySeFullSpec(u16 se_id, u16 fade_frames, u16 volume, s16 pan)
@@ -2396,7 +2416,7 @@ void PlaySeFullSpec(u16 se_id, u16 fade_frames, u16 volume, s16 pan)
     s32 dse_se_id;
     struct dse_sequence_params dse_params;
 
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _02099660 is "se play full spec %3d %3d %3d %3d"
     Debug_Print(8, _02099660, se_id, fade_frames, volume, pan);
     
@@ -2411,52 +2431,52 @@ void PlaySeFullSpec(u16 se_id, u16 fade_frames, u16 volume, s16 pan)
     {
         if (se_category == 0x3F)
         {
-            dse_se_id = _022A4E58.system_se_handle + (se_index << 16);
-            _022A4E58.system_se_last_id = dse_se_id;
+            dse_se_id = AUDIO_STATE.system_se_handle + (se_index << 16);
+            AUDIO_STATE.system_se_last_dse_id = dse_se_id;
             DseSe_Play(dse_se_id, 0, &dse_params);
         }
         else if (se_category == 1)
         {
-            dse_se_id = _022A4E58.motion_se_handle + (se_index << 16);
-            _022A4E58.motion_se_last_id = dse_se_id;
+            dse_se_id = AUDIO_STATE.motion_se_handle + (se_index << 16);
+            AUDIO_STATE.motion_se_last_dse_id = dse_se_id;
             DseSe_Play(dse_se_id, 0, &dse_params);
         }
         else
         {
-            u32 prev_dynamic_se_state = _022A4E58.dynamic_se_state;
-            u32 prev_dynamic_se_id = _022A4E58.dynamic_se_id;
+            u32 prev_dynamic_se_state = AUDIO_STATE.dynamic_se_state;
+            u32 prev_dynamic_se_id = AUDIO_STATE.dynamic_se_id;
 
-            _022A4E58.dynamic_se_state = 1;
-            _022A4E58.dynamic_se_id = (u16) se_id;
+            AUDIO_STATE.dynamic_se_state = 1;
+            AUDIO_STATE.dynamic_se_id = (u16) se_id;
 
             if ((prev_dynamic_se_state != 0) && (prev_dynamic_se_id != 0x3F00))
             {
-                DseSe_Stop(_022A4E58.dynamic_se_dse_id, 0, 0);
+                DseSe_Stop(AUDIO_STATE.dynamic_se_dse_id, 0, 0);
 
-                while (DseSe_HasPlayingInstances(_022A4E58.dynamic_se_dse_id, 0) > 0)
+                while (DseSe_HasPlayingInstances(AUDIO_STATE.dynamic_se_dse_id, 0) > 0)
                 {
-                    sub_02002E98(&_020AFB28);
+                    sub_02002E98(&AUDIO_MUTEX);
                     sub_02003AB0();
-                    sub_02002CB4(&_020AFB28);
+                    sub_02002CB4(&AUDIO_MUTEX);
                 }
             }
 
             if (PlaySeLoad(se_id) == 0)
             {
-                _022A4E58.dynamic_se_state = 0;
-                _022A4E58.dynamic_se_id = 0x3F00;
+                AUDIO_STATE.dynamic_se_state = 0;
+                AUDIO_STATE.dynamic_se_id = 0x3F00;
             }
             else
             {
-                _022A4E58.dynamic_se_state = 2;
-                dse_se_id = _022A4E58.dynamic_se_handle + (se_index << 16);
-                _022A4E58.dynamic_se_dse_id = dse_se_id;
+                AUDIO_STATE.dynamic_se_state = 2;
+                dse_se_id = AUDIO_STATE.dynamic_se_handle + (se_index << 16);
+                AUDIO_STATE.dynamic_se_dse_id = dse_se_id;
                 DseSe_Play(dse_se_id, 0, &dse_params);
             }
         }
     }
 
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void SeChangeVolume(u16 se_id, u16 fade_frames, u16 volume)
@@ -2468,7 +2488,7 @@ void SeChangeVolume(u16 se_id, u16 fade_frames, u16 volume)
     s32 dse_se_id;
     struct dse_sequence_params dse_params;
     
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _02099684 is "se change volume %3d %3d %3d"
     Debug_Print(8, _02099684, se_id, fade_frames, volume);
 
@@ -2492,19 +2512,19 @@ void SeChangeVolume(u16 se_id, u16 fade_frames, u16 volume)
     {
         if (se_category == 0x3F)
         {
-            dse_se_id = _022A4E58.system_se_handle + (se_index << 16);
+            dse_se_id = AUDIO_STATE.system_se_handle + (se_index << 16);
         }
         else if (se_category == 1)
         {
-            dse_se_id = _022A4E58.motion_se_handle + (se_index << 16);
+            dse_se_id = AUDIO_STATE.motion_se_handle + (se_index << 16);
         }
         else
         {
-            dse_se_id = _022A4E58.dynamic_se_handle + (se_index << 16);
+            dse_se_id = AUDIO_STATE.dynamic_se_handle + (se_index << 16);
         }
         sub_0206F5C8(dse_se_id, 0, &dse_params);
     }
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void SeChangePan(u16 se_id, u16 fade_frames, s16 pan)
@@ -2516,7 +2536,7 @@ void SeChangePan(u16 se_id, u16 fade_frames, s16 pan)
     s32 dse_se_id;
     struct dse_sequence_params dse_params;
     
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _020996A4 is "se change pan %3d %3d %3d"
     Debug_Print(8, _020996A4, se_id, fade_frames, pan);
 
@@ -2544,19 +2564,19 @@ void SeChangePan(u16 se_id, u16 fade_frames, s16 pan)
     {
         if (se_category == 0x3F)
         {
-            dse_se_id = _022A4E58.system_se_handle + (se_index << 16);
+            dse_se_id = AUDIO_STATE.system_se_handle + (se_index << 16);
         }
         else if (se_category == 1)
         {
-            dse_se_id = _022A4E58.motion_se_handle + (se_index << 16);
+            dse_se_id = AUDIO_STATE.motion_se_handle + (se_index << 16);
         }
         else
         {
-            dse_se_id = _022A4E58.dynamic_se_handle + (se_index << 16);
+            dse_se_id = AUDIO_STATE.dynamic_se_handle + (se_index << 16);
         }
         sub_0206F5C8(dse_se_id, 0, &dse_params);
     }
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 void StopSe(u16 se_id, u16 fade_frames)
@@ -2567,7 +2587,7 @@ void StopSe(u16 se_id, u16 fade_frames)
     u8 se_index = se_id & 0xFF;
     s32 dse_se_id;
     
-    sub_02002CB4(&_020AFB28);
+    sub_02002CB4(&AUDIO_MUTEX);
     // _020996C0 is the string "se stop %3d %3d"
     Debug_Print(8, _020996C0, se_id, fade_frames);
     
@@ -2579,19 +2599,19 @@ void StopSe(u16 se_id, u16 fade_frames)
     {
         if (se_category == 0x3F)
         {
-            dse_se_id = _022A4E58.system_se_handle + (se_index << 16);
+            dse_se_id = AUDIO_STATE.system_se_handle + (se_index << 16);
         }
         else if (se_category == 1)
         {
-            dse_se_id = _022A4E58.motion_se_handle + (se_index << 16);
+            dse_se_id = AUDIO_STATE.motion_se_handle + (se_index << 16);
         }
         else
         {
-            dse_se_id = _022A4E58.dynamic_se_handle + (se_index << 16);
+            dse_se_id = AUDIO_STATE.dynamic_se_handle + (se_index << 16);
         }
         DseSe_Stop(dse_se_id, 0, (u16) ((s32) (fade_frames * 0x3E8) / 60));
     }
-    sub_02002E98(&_020AFB28);
+    sub_02002E98(&AUDIO_MUTEX);
 }
 
 s32 IsNonDynamicSeCategory(u16 se_id)
@@ -2603,6 +2623,6 @@ s32 IsNonDynamicSeCategory(u16 se_id)
 
 s32 BgmSignalCallback(void)
 {
-    _022A4E58.pending_bgm_signals++;
+    AUDIO_STATE.pending_bgm_signals++;
     return 0;
 }
