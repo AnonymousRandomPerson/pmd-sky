@@ -166,7 +166,7 @@ _022ECA18:
 	bl ov29_022E5DBC
 	b _022ECAD0
 _022ECA28:
-	bl ov29_022EAEF0
+	bl GetMusicPlaying
 	mov r4, r0
 	cmp r5, #0
 	bne _022ECA48

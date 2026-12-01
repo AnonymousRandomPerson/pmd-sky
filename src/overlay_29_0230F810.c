@@ -15,7 +15,7 @@
 #include "main_0200EDC0.h"
 #include "overlay_29_0230F8AC.h"
 #include "overlay_29_022E1610.h"
-#include "overlay_29_022EAC7C.h"
+#include "dungeon_audio.h"
 #include "overlay_29_022EC7E8.h"
 #include "overlay_29_022F52BC.h"
 #include "overlay_29_02344AF8.h"

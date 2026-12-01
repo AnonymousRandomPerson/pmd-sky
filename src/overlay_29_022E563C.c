@@ -9,8 +9,7 @@
 #include "dungeon_recruitment_2.h"
 #include "overlay_29_022E272C.h"
 #include "overlay_29_022E9FC0.h"
-#include "overlay_29_022EAC7C.h"
-#include "overlay_29_022EAE14.h"
+#include "dungeon_audio.h"
 #include "overlay_29_0234B104.h"
 #include "overlay_29_0234B4BC.h"
 

@@ -22,7 +22,7 @@
 #include "main_0204FDFC.h"
 #include "main_02058E68.h"
 #include "overlay_29_022E68BC.h"
-#include "overlay_29_022EAC7C.h"
+#include "dungeon_audio.h"
 #include "overlay_29_0234B024.h"
 #include "overlay_29_0234BA54.h"
 #include "position_util.h"

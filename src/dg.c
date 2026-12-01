@@ -35,7 +35,6 @@
 #include "dg_object.h"
 #include "overlay_29_0234B024.h"
 #include "overlay_29_0233A218.h"
-#include "overlay_29_022EAEFC.h"
 #include "overlay_29_022EFA6C.h"
 #include "overlay_29_02338560.h"
 #include "overlay_29_022E9FC0.h"
@@ -57,6 +56,7 @@
 #include "overlay_29_0234AFFC.h"
 #include "overlay_29_0234B104.h"
 #include "main_0205B77C.h"
+#include "dungeon_audio.h"
 
 extern void SpawnTraps(void);
 extern void LoadMonsterSprites(void);
@@ -142,8 +142,6 @@ extern void ov29_022E8708(void);
 extern void ov29_022E8BFC(bool8 value);
 extern void ov29_022E9F18(void);
 extern void ov29_022EAD68(void);
-extern void ov29_022EAEAC(s32 param_1);
-extern void ov29_022EAF48(u16 param_1, bool8 param_2);
 extern bool8 ov29_022ECF78(void);
 extern void ov29_022ECFB8(struct unk_dungeon_init *summary);
 extern void ov29_022ED030(void);
@@ -334,7 +332,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
     LoadWeather3DFiles();
     ov29_02338F10();
     u16 music_id = GetPlayingBgmIdVeneer();
-    ov29_022EAF48(music_id, init_field_0x4);
+    ov29_022EAF48((enum music_id) music_id, init_field_0x4);
     AllocTopScreenStatus();
     ov29_022E6F94();
     ov29_022E1640();  // some entity initialization
@@ -1113,7 +1111,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
             DUNGEON_PTR[0]->thief_alert_event = FALSE;
             SetUnkMusicFlag(0);
             DUNGEON_PTR[0]->monster_house_triggered_event = FALSE;
-            DUNGEON_PTR[0]->field_0x796 = 0x3e7;
+            DUNGEON_PTR[0]->music_override_id = MUSIC_NONE_0x3E7;
             DUNGEON_PTR[0]->standing_in_kecleon_shop = FALSE;
         }
 
@@ -1201,7 +1199,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
     // The common exit point for the floor loop.
 
     SetBothScreensWindowColorToDefault();
-    ov29_022EAEAC(0x14);
+    FadeOutDungeonAudio(0x14);
     ov29_022DDE00(0x14);
     ov29_022E15C8();
     ov29_022E1604();

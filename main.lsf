@@ -822,12 +822,8 @@ Overlay OVY_29
 	Object src/overlay_29_022EA9CC.o
 	Object src/dg_random.o
 	Object src/overlay_29_022EAC34.o
-	Object src/overlay_29_022EAC7C.o
-	Object asm/overlay_29_022EAD68.o
-	Object src/overlay_29_022EAE14.o
-	Object asm/overlay_29_022EAE40.o
-	Object src/overlay_29_022EAEFC.o
-	Object asm/overlay_29_022EAF48.o
+	Object src/dungeon_audio.o
+	Object asm/overlay_29_022EB178.o
 	Object src/dungeon_action.o
 	Object asm/overlay_29_022EB44C.o
 	Object src/overlay_29_022EBC50.o

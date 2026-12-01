@@ -8,7 +8,7 @@
 #include "main_0200EDC0.h"
 #include "move_orb_effects.h"
 #include "moves_1.h"
-#include "overlay_29_022EAC7C.h"
+#include "dungeon_audio.h"
 #include "overlay_29_02344AF8.h"
 #include "overlay_29_0234BA54.h"
 #include "dungeon_util_2.h"

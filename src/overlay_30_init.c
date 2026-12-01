@@ -759,9 +759,9 @@ void ov30_0238409C(void *buffer)
 
 void ov30_02384208(void *buffer)
 {
-    ov30_02385D34(buffer, DUNGEON_PTR->field_0x2cb02);
-    ov30_02385D34(buffer, DUNGEON_PTR->field_0x2cb04);
-    ov30_02385D34(buffer, DUNGEON_PTR->dungeon_music_playing_id);
+    ov30_02385D34(buffer, DUNGEON_PTR->music_state.pending_music_id);
+    ov30_02385D34(buffer, DUNGEON_PTR->music_state.active_music_id);
+    ov30_02385D34(buffer, DUNGEON_PTR->music_state.default_dungeon_music_id);
 }
 
 void ov30_02384268(void *buffer, struct item *item)
@@ -959,10 +959,10 @@ void ov30_023848A0(void *buffer)
 
 void ov30_02384A20(void *buffer)
 {
-    DUNGEON_PTR->field_0x2cb02 = ov30_02385EDC(buffer);
-    DUNGEON_PTR->field_0x2cb04 = ov30_02385EDC(buffer);
-    DUNGEON_PTR->dungeon_music_playing_id = (enum music_id) ov30_02385EDC(buffer);
-    DUNGEON_PTR->field_0x2cb04 = 0x3E7;
+    DUNGEON_PTR->music_state.pending_music_id = (enum music_id) ov30_02385EDC(buffer);
+    DUNGEON_PTR->music_state.active_music_id = (enum music_id) ov30_02385EDC(buffer);
+    DUNGEON_PTR->music_state.default_dungeon_music_id = (enum music_id) ov30_02385EDC(buffer);
+    DUNGEON_PTR->music_state.active_music_id = MUSIC_NONE_0x3E7;
 }
 
 void ov30_02384A94(void *buffer)

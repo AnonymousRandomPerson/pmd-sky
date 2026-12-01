@@ -5,10 +5,8 @@
 
 // Entry in the fixed room properties table
 struct fixed_room_properties_entry {
-    // 0x0: If MUSIC_NONE_0x0, the music will be taken from the mappa file for the floor
-    u16 music;
-    u8 field_0x2;
-    u8 field_0x3;
+    // 0x0: Music table index. If zero, use the index from the mappa file for the floor.
+    u32 music;
     bool8 illuminated;           // 0x4: Floor will be fully illuminated (darkness level 0)
     bool8 enable_lategame_traps; // 0x5: Allows Summon, Pitfall, and Pokémon traps to work
     // 0x6: Monsters can use moves on this floor. Does not affect the regular attack.
