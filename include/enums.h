@@ -2721,6 +2721,7 @@ enum music_id {
 enum sound_effect_id {
     SE_NONE = 0x3F00, // No selected SE in playback state
     SE_TEXT_REVEAL = 0x3F05, // Rate-limited dialogue text sound
+    SE_UNKNOWN_0x1410 = 0x1410, // Related to boss fight, maybe boss-wipe sound?
 };
 
 // Music effect IDs select SOUND/ME/me%04d.smd.

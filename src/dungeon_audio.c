@@ -15,37 +15,37 @@ extern struct fixed_room_properties_entry FIXED_ROOM_PROPERTIES_TABLE[];
 // 0, 124, 125, 168, 169 -> some music overrides for special music events
 // The corresponding music ids are 999, 13, 11, 70, 19
 // which are MUSIC_NONE_0x3E7, MUSIC_OUTLAW, MUSIC_MONSTER_HOUSE, MUSIC_GOODNIGHT, MUSIC_MISSION_FAILURE
-extern u32 ov29_023516E8[5];
+extern u32 DUNGEON_MUSIC_OVERRIDE_TABLE_INDICES[5];
 
 
 void PlayLevelUpSound(void)
 {
-    PlayMeByIdVeneer(1);
+    PlayMeByIdVeneer(ME_LEVEL_UP);
 }
 
 void PlayDungeonTipSound__022EB63C(void)
 {
-    PlayMeByIdVeneer(7);
+    PlayMeByIdVeneer(ME_DUNGEON_TIP);
 }
 
 void ov29_022EAC9C(void)
 {
-    PlayMeByIdVeneer(0);
+    PlayMeByIdVeneer(ME_UNKNOWN_0);
 }
 
 void ov29_022EACAC(void)
 {
-    PlayMeByIdVeneer(5);
+    PlayMeByIdVeneer(ME_UNKNOWN_5);
 }
 
 void PlayDungeonTipSound__022EB66C(void)
 {
-    PlayMeByIdVeneer(7);
+    PlayMeByIdVeneer(ME_DUNGEON_TIP);
 }
 
 void PlaySeByIdIfNotSilence(u16 id)
 {
-    if (id == 0x3F00) {
+    if (id == SE_NONE) {
         return;
     }
 
@@ -54,7 +54,7 @@ void PlaySeByIdIfNotSilence(u16 id)
 
 void PlayMeByIdIfNot998(u16 id)
 {
-    if (id == 998) {
+    if (id == ME_NONE) {
         return;
     }
 
@@ -72,13 +72,13 @@ enum music_id MusicTableIdxToMusicId(s32 music_table_idx)
     return (enum music_id)(music & 0x7FFF);
 }
 
-void ov29_022EAD68(void)
+void InitFloorMusic(void)
 {
     if (IsCurrentFixedRoomBossFight())
     {
         for (s32 loop_idx = 0; loop_idx < 500; ++loop_idx)
         {
-            if (!IsSeActiveWrapper(0x1410))
+            if (!IsSeActiveWrapper(SE_UNKNOWN_0x1410))
                 break;
 
             AdvanceFrame(0x66);
@@ -107,7 +107,7 @@ void ov29_022EAD68(void)
     }
     else
     {
-        ov29_022EAE40(music_id);
+        SetDungeonMusicAlreadyPlaying(music_id);
         return;
     }
 }
@@ -118,7 +118,7 @@ void ChangeDungeonMusic(enum music_id music)
     DUNGEON_PTR[0]->music_state.fade_in_frames = 0;
 }
 
-void ov29_022EAE40(enum music_id music_id)
+void SetDungeonMusicAlreadyPlaying(enum music_id music_id)
 {
     DUNGEON_PTR[0]->music_state.pending_music_id = MUSIC_NONE_0x3E7;
     DUNGEON_PTR[0]->music_state.default_dungeon_music_id = music_id;
@@ -141,22 +141,22 @@ enum music_id GetMusicPlaying(void)
     return (enum music_id) GetPlayingBgmId();
 }
 
-bool8 ov29_022EAEFC(void)
+bool8 IsDungeonMusicOverrideEventInactive(void)
 {
     return DUNGEON_PTR[0]->music_override_event == 0;
 }
 
-u8 ov29_022EAF20(void)
+u8 GetDungeonMusicOverrideEvent(void)
 {
     return DUNGEON_PTR[0]->music_override_event;
 }
 
-void SetUnkMusicFlag(u8 value)
+void SetDungeonMusicOverrideEvent(u8 value)
 {
     DUNGEON_PTR[0]->music_override_event = value;
 }
 
-void ov29_022EAF48(enum music_id music_id, bool8 param_2)
+void InitDungeonMusicState(enum music_id music_id, bool8 param_2)
 {
     struct dungeon_music_state *music_state;
     struct dungeon *dungeon = DUNGEON_PTR[0];
@@ -175,12 +175,11 @@ void ov29_022EAF48(enum music_id music_id, bool8 param_2)
     }
     else
     {
-        ov29_022EAE40(music_id);
+        SetDungeonMusicAlreadyPlaying(music_id);
     }
 }
 
-// TODO: Name UpdateDungeonMusic
-void ov29_022EAFB0(void)
+void UpdateDungeonMusic(void)
 {
     struct dungeon* dungeon = DUNGEON_PTR[0];
     
@@ -199,7 +198,7 @@ void ov29_022EAFB0(void)
         if (dungeon->music_override_event != 0)
         {
             next_music_id = MusicTableIdxToMusicId(
-                (s16) ov29_023516E8[dungeon->music_override_event]
+                (s16) DUNGEON_MUSIC_OVERRIDE_TABLE_INDICES[dungeon->music_override_event]
             );
         }
         else if (dungeon->thief_alert_event)

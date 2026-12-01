@@ -36,7 +36,7 @@
 .public ov29_022E0F14
 .public ov29_022E9F9C
 .public ov29_022EA008
-.public ov29_022EAFB0
+.public UpdateDungeonMusic
 .public ov29_0233992C
 .public ov29_0234BBDC
 .public ov29_0234BBE8

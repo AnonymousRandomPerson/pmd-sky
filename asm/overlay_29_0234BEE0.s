@@ -269,7 +269,7 @@ _0234C258:
 	bl sub_0201DDFC
 _0234C274:
 	bl sub_02008F84
-	bl ov29_022EAFB0
+	bl UpdateDungeonMusic
 	bl UpdateAudioCooldowns
 	mov r0, #1
 	bl sub_02028A64

@@ -1008,10 +1008,10 @@ ApplyGonePebbleEffect: ; 0x0231D838
 	beq _0231D978
 	mov r0, #1
 	bl ov29_022EFB20
-	bl ov29_022EAF20
+	bl GetDungeonMusicOverrideEvent
 	mov r4, r0
 	mov r0, #3
-	bl SetUnkMusicFlag
+	bl SetDungeonMusicOverrideEvent
 	ldr r1, _0231D9B0 ; =0x000003FF
 	mov r0, #4
 	add r2, sp, #4
@@ -1059,7 +1059,7 @@ ApplyGonePebbleEffect: ; 0x0231D838
 	bl MusicTableIdxToMusicId
 	bl ChangeDungeonMusic
 	mov r0, r4
-	bl SetUnkMusicFlag
+	bl SetDungeonMusicOverrideEvent
 #ifndef JAPAN
 	bl UpdateMinimap
 	mov r0, #1

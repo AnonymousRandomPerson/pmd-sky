@@ -141,7 +141,7 @@ extern void ov29_022E6F94(void);
 extern void ov29_022E8708(void);
 extern void ov29_022E8BFC(bool8 value);
 extern void ov29_022E9F18(void);
-extern void ov29_022EAD68(void);
+extern void InitFloorMusic(void);
 extern bool8 ov29_022ECF78(void);
 extern void ov29_022ECFB8(struct unk_dungeon_init *summary);
 extern void ov29_022ED030(void);
@@ -332,7 +332,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
     LoadWeather3DFiles();
     ov29_02338F10();
     u16 music_id = GetPlayingBgmIdVeneer();
-    ov29_022EAF48((enum music_id) music_id, init_field_0x4);
+    InitDungeonMusicState((enum music_id) music_id, init_field_0x4);
     AllocTopScreenStatus();
     ov29_022E6F94();
     ov29_022E1640();  // some entity initialization
@@ -594,7 +594,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
 
         if (init_field_0x4 == 0)
         {
-            ov29_022EAD68();
+            InitFloorMusic();
             ov29_022EF738();
         }
 
@@ -1109,7 +1109,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
         {
             ov29_022ECFB8(&dungeon_init_data->field_0xC0);
             DUNGEON_PTR[0]->thief_alert_event = FALSE;
-            SetUnkMusicFlag(0);
+            SetDungeonMusicOverrideEvent(0);
             DUNGEON_PTR[0]->monster_house_triggered_event = FALSE;
             DUNGEON_PTR[0]->music_override_id = MUSIC_NONE_0x3E7;
             DUNGEON_PTR[0]->standing_in_kecleon_shop = FALSE;

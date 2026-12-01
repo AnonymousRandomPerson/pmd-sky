@@ -116,7 +116,7 @@ ov29_022DEBBC: ; 0x022DEBBC
 	strb r0, [r1, #0x790]
 	ldr r1, [r2]
 	strb r0, [r1, #0x791]
-	bl SetUnkMusicFlag
+	bl SetDungeonMusicOverrideEvent
 	ldr r0, _022DEF2C ; =DUNGEON_PTR
 	mov r1, #0
 	ldr r2, [r0]

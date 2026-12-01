@@ -39,23 +39,23 @@ void PlayMeByIdIfNot998(u16 id);
 
 enum music_id MusicTableIdxToMusicId(s32 music_table_idx);
 
-void ov29_022EAD68(void);
+void InitFloorMusic(void);
 
 void ChangeDungeonMusic(enum music_id music);
 
-void ov29_022EAE40(enum music_id music_id);
+void SetDungeonMusicAlreadyPlaying(enum music_id music_id);
 
 void FadeOutDungeonAudio(u16 fade_out_frames);
 
 enum music_id GetMusicPlaying(void);
 
-bool8 ov29_022EAEFC(void);
+bool8 IsDungeonMusicOverrideEventInactive(void);
 
-u8 ov29_022EAF20(void);
+u8 GetDungeonMusicOverrideEvent(void);
 
-void SetUnkMusicFlag(u8 value);
+void SetDungeonMusicOverrideEvent(u8 value);
 
-void ov29_022EAF48(enum music_id music_id, bool8 param_2);
+void InitDungeonMusicState(enum music_id music_id, bool8 param_2);
 
 // Handles the dungeon music state machine.
 // Updates the music based on a state machine, depending on the override events set.
@@ -66,6 +66,6 @@ void ov29_022EAF48(enum music_id music_id, bool8 param_2);
 // Initial playback: 0 -> 1 -> 4
 // Change track (due to override or changed default dungeon music): 4 -> 2 -> 3 -> 1 -> 4
 // Stop playback (next music = 999): 4 -> 2 -> 3 -> 0
-void ov29_022EAFB0(void);
+void UpdateDungeonMusic(void);
 
 #endif // PMDSKY_DUNGEON_AUDIO_H
