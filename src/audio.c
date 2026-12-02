@@ -807,7 +807,7 @@ void PlayMeById(u16 me_id)
 {
     s16 audio_volume;
 
-    if (me_id == ME_NONE || me_id > ME_UNKNOWN_13)
+    if (me_id == ME_NONE || me_id > ME_UNKNOWN_WATER)
         return;
 
     WaitAndLockAudioCommandMutex();
@@ -1111,7 +1111,7 @@ void AudioCommandDispatcherLoop(void)
                     }
                     break;
                 
-                case 15:
+                case AUDIO_COMMAND_STOP_SE:
                     if ((command->music.id != SE_NONE) && (IsNonDynamicSeCategory(command->music.id)))
                     {
                         StopSe(command->music.id, command->se.fade_frames);
@@ -2183,7 +2183,7 @@ void PlayME(u16 me_id, u16 fade_frames, u16 volume)
     // _0209960C is "me play %3d %3d %3d"
     Debug_Print(7, _0209960C, me_id, volume, fade_frames);
     
-    if (me_id > ME_UNKNOWN_13)
+    if (me_id > ME_UNKNOWN_WATER)
     {
         me_id = 0;
     }

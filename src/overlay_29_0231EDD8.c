@@ -176,7 +176,7 @@ void TryHurl(struct entity *user, struct entity *target)
     SubstitutePlaceholderStringTags(0, target, 0);
     LogMessageByIdWithPopupCheckUserTarget(user, target, MESSAGE_E47);
     if (ShouldDisplayEntityWrapper(target))
-        PlaySeByIdIfNotSilence(0x212);
+        PlaySeByIdIfNotSilence(SE_BLOW_AWAY);
 
     anim_dir = GetEntInfo(target)->action.direction;
     angle = 0;

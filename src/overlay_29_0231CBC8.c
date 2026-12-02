@@ -150,7 +150,7 @@ void ApplyItemEffect(char param_1, u8 param_2, u8 param_3,
                         SpawnDroppedItemWrapper(attacker, &defender->pos, item, 0);
                         return;
                     }
-                    PlaySeByIdIfNotSilence(0x1317);
+                    PlaySeByIdIfNotSilence(SE_ITEM_TRANSFER);
                     PrepareItemForPrinting__02345728(0, item);
                     SubstitutePlaceholderStringTags(0, defender, 0);
                     LogMessageByIdWithPopupCheckUserTarget(attacker, defender, MESSAGE_BE6);

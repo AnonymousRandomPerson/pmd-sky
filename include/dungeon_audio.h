@@ -27,15 +27,15 @@ void PlayLevelUpSound(void);
 
 void PlayDungeonTipSound__022EB63C(void);
 
-void ov29_022EAC9C(void);
+void PlayDungeonOpenSound(void);
 
-void ov29_022EACAC(void);
+void PlayPartySound(void);
 
 void PlayDungeonTipSound__022EB66C(void);
 
 void PlaySeByIdIfNotSilence(u16 id);
 
-void PlayMeByIdIfNot998(u16 id);
+void PlayMeByIdIfNotNone(u16 id);
 
 enum music_id MusicTableIdxToMusicId(s32 music_table_idx);
 

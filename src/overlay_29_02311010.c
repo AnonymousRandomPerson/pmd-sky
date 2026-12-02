@@ -249,7 +249,7 @@ void ActivateEndOfTurnEffects(struct entity *entity)
                 EntityIsValid__02311010(entity))
 #endif
             {
-                PlaySeByIdIfNotSilence(0x1303);
+                PlaySeByIdIfNotSilence(SE_HUNGER_WARNING);
             }
             LogMessageByIdWithPopupCheckUser(entity, v2);
             ov29_022EA370(0x1E, 0x32);

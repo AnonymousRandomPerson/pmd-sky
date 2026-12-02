@@ -7,6 +7,6 @@
 .public LogMessageWithPopupCheckUserTarget
 .public ov10_022C4754
 .public ov10_022C475C
-.public ov29_022E41B0
+.public PlayJumpSeIfEnabled
 .public SubstitutePlaceholderStringTags
 .public UpdateStatusIconFlags

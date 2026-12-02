@@ -7,9 +7,9 @@ extern s32 GetEffectAnimationWanOffset(s32 id);
 
 extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id);
 
-void PlayInvisifySeIfShouldDisplayEntity(struct entity *entity)
+void PlayInvisifySe(struct entity *entity)
 {
-    PlaySeByIdIfShouldDisplayEntity(entity, 0x21C);
+    PlaySeByIdIfShouldDisplayEntity(entity, SE_INVISIFY);
 }
 
 void ov29_022E4714(void)

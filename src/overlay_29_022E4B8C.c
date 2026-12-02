@@ -4,14 +4,14 @@
 
 extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id);
 
-void ov29_022E4B8C(struct entity *entity)
+void PlayNightmareSe(struct entity *entity)
 {
-    PlaySeByIdIfShouldDisplayEntity(entity, 0x30E);
+    PlaySeByIdIfShouldDisplayEntity(entity, SE_HEALING_SLEEP);
 }
 
-void ov29_022E4BA0(struct entity *entity)
+void PlayNappingSe(struct entity *entity)
 {
-    PlaySeByIdIfShouldDisplayEntity(entity, 0x30E);
+    PlaySeByIdIfShouldDisplayEntity(entity, SE_HEALING_SLEEP);
 }
 
 extern s32 GetEffectAnimationWanOffset(s32 id);

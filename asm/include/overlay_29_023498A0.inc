@@ -59,7 +59,7 @@
 .public ov29_0234D8A0
 .public ov29_023537C8
 .public PlayDungeonTipSound__022EB63C
-.public PlayMeByIdIfNot998
+.public PlayMeByIdIfNotNone
 .public PositionIsOnStairs
 .public PrepareItemForPrinting__02345728
 .public PrintMissionCompleteString

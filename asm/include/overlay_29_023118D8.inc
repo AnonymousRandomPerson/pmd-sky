@@ -8,7 +8,7 @@
 .public IsProtectedFromNegativeStatus
 .public ItemIsActive__02311BF8
 .public LogMessageByIdWithPopupCheckUserTarget
-.public ov29_022E3E74
+.public PlaySleepEffect
 .public SafeguardIsActive
 .public SubstitutePlaceholderStringTags
 .public TryActivateQuickFeet

@@ -7,8 +7,8 @@
 #include "move_orb_effects.h"
 #include "overlay_29_02308FBC.h"
 
-void ov29_022E4B8C(struct entity *entity);
-void ov29_022E4BA0(struct entity *entity);
+void PlayNightmareSe(struct entity *entity);
+void PlayNappingSe(struct entity *entity);
 void ov29_022E4BB4(struct entity *entity);
 void PlayAttractHitEffect(struct entity *entity);
 void ov29_022E4C4C(struct entity *entity);

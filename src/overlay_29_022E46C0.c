@@ -8,9 +8,9 @@ extern void DisplayAnimatedNumbers(s32 amount, struct entity *entity, bool8 disp
 
 extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id);
 
-void ov29_022E46C0(struct entity *entity)
+void PlayCurseSe(struct entity *entity)
 {
-    PlaySeByIdIfShouldDisplayEntity(entity, 0x30C);
+    PlaySeByIdIfShouldDisplayEntity(entity, SE_CURSE);
 }
 
 void ov29_022E46D0(struct entity *entity)

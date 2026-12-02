@@ -5,7 +5,7 @@
 #include "item.h"
 #include "move.h"
 
-void PlayInvisifySeIfShouldDisplayEntity(struct entity *entity);
+void PlayInvisifySe(struct entity *entity);
 void ov29_022E4714(void);
 void ov29_022E4718(void);
 void ov29_022E471C(struct entity *entity);

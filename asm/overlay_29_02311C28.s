@@ -35,7 +35,7 @@ TryInflictNightmareStatus: ; 0x02311C4C
 	cmp r0, #2
 	beq _02311D34
 	mov r0, r6
-	bl ov29_022E4B8C
+	bl PlayNightmareSe
 	ldrb r0, [r5, #0xbd]
 	cmp r0, #3
 	beq _02311CE0
@@ -124,7 +124,7 @@ TryInflictNappingStatus: ; 0x02311D60
 	cmp r0, #2
 	beq _02311E44
 	mov r0, r7
-	bl ov29_022E4BA0
+	bl PlayNappingSe
 	ldrb r0, [r5, #0xbd]
 	cmp r0, #0
 	cmpne r0, #4

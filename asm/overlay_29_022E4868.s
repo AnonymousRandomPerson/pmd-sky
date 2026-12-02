@@ -31,8 +31,8 @@ ov29_022E486C: ; 0x022E486C
 	ldmia sp!, {r4, pc}
 	arm_func_end ov29_022E486C
 
-	arm_func_start ov29_022E48B8
-ov29_022E48B8: ; 0x022E48B8
+	arm_func_start PlayCrossEyedEffect
+PlayCrossEyedEffect: ; 0x022E48B8
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #0x10
 	mov r4, r0
@@ -57,7 +57,7 @@ ov29_022E48B8: ; 0x022E48B8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022E4910: .word 0x0000011E
-	arm_func_end ov29_022E48B8
+	arm_func_end PlayCrossEyedEffect
 
 	arm_func_start ov29_022E4914
 ov29_022E4914: ; 0x022E4914

@@ -350,7 +350,7 @@ bool8 TryRecruit(struct entity *user, struct entity *recruit, void *recruit_info
         StrncpySimpleNoPad((unsigned char *)keyboard_buf,
                            (const unsigned char *)member.name, 10);
 #endif
-        ov29_022EACAC();
+        PlayPartySound();
         if (ov29_0234D7C0(0xC7B + TRY_RECRUIT_MESSAGE_OFFSET,
                           GetMessageLogPreprocessorArgs(), 0, 0, 1) == 1) {
             ov29_0234D838();

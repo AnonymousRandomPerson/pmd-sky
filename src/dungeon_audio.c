@@ -28,14 +28,14 @@ void PlayDungeonTipSound__022EB63C(void)
     PlayMeByIdVeneer(ME_DUNGEON_TIP);
 }
 
-void ov29_022EAC9C(void)
+void PlayDungeonOpenSound(void)
 {
-    PlayMeByIdVeneer(ME_UNKNOWN_0);
+    PlayMeByIdVeneer(ME_DUNGEON_OPEN);
 }
 
-void ov29_022EACAC(void)
+void PlayPartySound(void)
 {
-    PlayMeByIdVeneer(ME_UNKNOWN_5);
+    PlayMeByIdVeneer(ME_PARTY);
 }
 
 void PlayDungeonTipSound__022EB66C(void)
@@ -52,7 +52,7 @@ void PlaySeByIdIfNotSilence(u16 id)
     PlaySeByIdVolumeVeneer(id, 0x100);
 }
 
-void PlayMeByIdIfNot998(u16 id)
+void PlayMeByIdIfNotNone(u16 id)
 {
     if (id == ME_NONE) {
         return;
@@ -78,7 +78,7 @@ void InitFloorMusic(void)
     {
         for (s32 loop_idx = 0; loop_idx < 500; ++loop_idx)
         {
-            if (!IsSeActiveWrapper(SE_UNKNOWN_0x1410))
+            if (!IsSeActiveWrapper(SE_BOSS_WIPE))
                 break;
 
             AdvanceFrame(0x66);

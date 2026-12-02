@@ -10,7 +10,7 @@
 .public IsFloorOver
 .public LogMessageByIdWithPopupCheckUser
 .public ov10_022C6320
-.public ov29_022E5DBC
+.public PlayFloorTimeoutEffects
 .public GetMusicPlaying
 .public ov29_022F2FE4
 .public ov29_02352380

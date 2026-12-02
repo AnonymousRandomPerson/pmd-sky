@@ -34,8 +34,8 @@
 .public ov29_022E4388
 .public ov29_022E43D8
 .public ov29_022E4428
-.public ov29_022E4B8C
-.public ov29_022E4BA0
+.public PlayNightmareSe
+.public PlayNappingSe
 .public ov29_022E4BB4
 .public ov29_022E4C4C
 .public ov29_022E4D24

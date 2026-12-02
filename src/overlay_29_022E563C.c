@@ -47,9 +47,13 @@ extern bool8 ov29_022E6C08(void);
 extern void ov29_022E6CE0(void);
 extern void ov29_02339148(void);
 
+// Timeout wind sound effects ME_UNKNOWN_BUBBLE, ME_UNKNOWN_WATER,
+// ME_UNKNOWN_WATER, SE_FLOOR_EJECTION_WAVE
 extern const u16 ov29_02351194[4];
+// Timeout wind sound effects ME_HOWLING_WIND, ME_WIND_LOUD,
+// ME_WIND_LOUD, SE_FLOOR_EJECTION_WIND
 extern const u16 ov29_0235119C[4];
-extern const u16 ov29_023511DC[8];
+extern const u16 WEATHER_SOUND_EFFECT_IDS[8];
 extern const s32 ov29_0235122C[8];
 extern const s32 ov29_0235124C[8];
 
@@ -74,17 +78,17 @@ void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id)
     PlaySeByIdIfNotSilence(se_id);
 }
 
-void ov29_022E56D4(struct position *pos, u16 se_id)
+void PlayPositionSe(struct position *pos, u16 se_id)
 {
     if (!IsPositionVisibleAndOnScreen(pos))
         return;
     PlaySeByIdIfNotSilence(se_id);
 }
 
-void ov29_022E56F4(struct entity *entity, u16 id)
+void PlayMeOrEntitySe(struct entity *entity, u16 id)
 {
     if (entity == NULL) {
-        PlayMeByIdIfNot998(id);
+        PlayMeByIdIfNotNone(id);
         return;
     }
     if (!ShouldDisplayEntityAdvanced(entity))
@@ -95,30 +99,30 @@ void ov29_022E56F4(struct entity *entity, u16 id)
 void PlayItemThrowSfx(struct entity *entity, enum item_category category)
 {
     if (category == CATEGORY_THROWN_LINE) {
-        PlaySeByIdIfNotSilence(0x130E);
+        PlaySeByIdIfNotSilence(SE_ITEM_THROW_LINE);
         return;
     }
     if (category == CATEGORY_THROWN_ARC) {
-        PlaySeByIdIfNotSilence(0x130D);
+        PlaySeByIdIfNotSilence(SE_ITEM_THROW_ARC);
         return;
     }
-    PlaySeByIdIfNotSilence(0x130C);
+    PlaySeByIdIfNotSilence(SE_ITEM_THROW);
 }
 
 void PlayMissSfx__022E611C(struct entity *attacker, struct entity *defender)
 {
     if (GetEntInfo(defender)->is_not_team_member)
-        PlaySeByIdIfNotSilence(0x1306);
+        PlaySeByIdIfNotSilence(SE_MISS_NON_TEAM_MEMBER);
     else
-        PlaySeByIdIfNotSilence(0x1307);
+        PlaySeByIdIfNotSilence(SE_MISS_TEAM_MEMBER);
 }
 
 void PlayMissSfx__022E6150(struct entity *entity)
 {
     if (GetEntInfo(entity)->is_not_team_member)
-        PlaySeByIdIfNotSilence(0x1306);
+        PlaySeByIdIfNotSilence(SE_MISS_NON_TEAM_MEMBER);
     else
-        PlaySeByIdIfNotSilence(0x1307);
+        PlaySeByIdIfNotSilence(SE_MISS_TEAM_MEMBER);
 }
 
 void ov29_022E57D4(struct entity *entity)
@@ -132,7 +136,7 @@ void ov29_022E5864(struct entity *entity)
     PlayEffectAnimationEntity(entity, 0x16, 1, GetEffectAnimationWanOffset(0x16), 2, 0, -1, 0);
 }
 
-void ov29_022E58B0(struct entity *entity, struct position *pos, s32 trap_id)
+void PlayTrapActivationEffect(struct entity *entity, struct position *pos, s32 trap_id)
 {
     struct position p;
     struct monster *info;
@@ -150,7 +154,7 @@ void ov29_022E58B0(struct entity *entity, struct position *pos, s32 trap_id)
     handle = ov10_022BEC08(trap_id, &p);
 
     if (trap_id == 4 || trap_id == 0x18) {
-        PlaySeByIdIfShouldDisplayEntity(NULL, 0x308);
+        PlaySeByIdIfShouldDisplayEntity(NULL, SE_SMOKE_PUFF);
         ov29_022EA370(0x28, 0x33);
     } else if (trap_id == 8) {
         info = GetEntInfo(entity);
@@ -294,15 +298,15 @@ void PlayStairsSfx(void)
     case 0:
     default:
         if (DungeonGoesUp(DUNGEON_PTR[0]->id))
-            se_id = 0x130A;
+            se_id = SE_STAIRS_UP;
         else
-            se_id = 0x1309;
+            se_id = SE_STAIRS_DOWN;
         break;
     }
     PlaySeByIdIfNotSilence(se_id);
 }
 
-void ov29_022E5DBC(s32 param_1, s32 param_2)
+void PlayFloorTimeoutEffects(s32 param_1, s32 param_2)
 {
     if (param_2 == 3)
         ChangeDungeonMusic(MUSIC_NONE_0x0);
@@ -311,12 +315,12 @@ void ov29_022E5DBC(s32 param_1, s32 param_2)
         if (param_2 == 3)
             PlaySeByIdIfNotSilence(ov29_0235119C[param_2]);
         else
-            PlayMeByIdIfNot998(ov29_0235119C[param_2]);
+            PlayMeByIdIfNotNone(ov29_0235119C[param_2]);
     } else {
         if (param_2 == 3)
             PlaySeByIdIfNotSilence(ov29_02351194[param_2]);
         else
-            PlayMeByIdIfNot998(ov29_0235119C[param_2]);
+            PlayMeByIdIfNotNone(ov29_0235119C[param_2]);
     }
 
     ov29_022E6A00(param_1, param_2, 0x80);
@@ -369,7 +373,7 @@ void ov29_022E5F20(void)
     }
 }
 
-void ov29_022E5FE8(enum weather_id weather, bool8 param_2)
+void PlayWeatherEffects(enum weather_id weather, bool8 param_2)
 {
     struct entity *entity;
     u16 se_id;
@@ -380,8 +384,8 @@ void ov29_022E5FE8(enum weather_id weather, bool8 param_2)
     if (entity == NULL)
         entity = GetLeader();
 
-    se_id = ov29_023511DC[weather];
-    if (se_id != 0x3F00)
+    se_id = WEATHER_SOUND_EFFECT_IDS[weather];
+    if (se_id != SE_NONE)
         PlaySeByIdIfShouldDisplayEntity(entity, se_id);
 
     effect_id = ov29_0235122C[weather];
@@ -499,5 +503,5 @@ void PlayKeyDoorUnlockEffect(struct position *pos, bool8 param_2)
     PlayEffectAnimationPos(pos, 0x19E, 1);
     if (!param_2)
         return;
-    ov29_022E56F4(NULL, 9);
+    PlayMeOrEntitySe(NULL, ME_GREAT_ITEM_REWARD);
 }

@@ -20,7 +20,7 @@
 .public LogMessageByIdWithPopupCheckUser
 .public LogMessageByIdWithPopupCheckUserTarget
 .public LogMessageByIdWithPopupCheckUserUnknown
-.public ov29_022E58B0
+.public PlayTrapActivationEffect
 .public PlaySeByIdIfShouldDisplayEntity
 .public SpawnTrap
 .public SubstitutePlaceholderStringTags

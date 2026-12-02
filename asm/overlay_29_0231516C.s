@@ -865,7 +865,7 @@ TryInflictWhifferStatus: ; 0x02315C00
 	strb r1, [r6, #0xec]
 	add r1, r7, #1
 	strb r1, [r6, #0xed]
-	bl ov29_022E45B8
+	bl PlayWhifferSe
 	mov r0, r5
 	mov r1, r4
 #ifdef JAPAN
@@ -1249,7 +1249,7 @@ TryInflictCurseStatus: ; 0x023160DC
 	mov r2, #1
 	bl EndCurseClassStatus
 	mov r0, r7
-	bl ov29_022E46C0
+	bl PlayCurseSe
 	ldrsh r0, [r4, #0x10]
 	add r0, r0, r0, lsr #31
 	mov r0, r0, asr #1
@@ -1599,7 +1599,7 @@ TryInflictInvisibleStatus: ; 0x0231657C
 	add r1, r0, #1
 	mov r0, r5
 	strb r1, [r4, #0xf0]
-	bl PlayInvisifySeIfShouldDisplayEntity
+	bl PlayInvisifySe
 	ldr r2, _02316624 ; =0x00000D4D
 	mov r0, r6
 	mov r1, r5

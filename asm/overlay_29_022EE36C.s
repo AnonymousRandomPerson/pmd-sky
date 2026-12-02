@@ -604,7 +604,7 @@ _022EE9D8:
 	mov r4, r0
 	ldr r1, _022EEA28 ; =0x0000030F
 	mov r0, r5
-	bl ov29_022E56D4
+	bl PlayPositionSe
 	cmp r4, #0
 	bne _022EEA10
 	ldr r1, _022EEA24 ; =0x00000E68
@@ -1075,7 +1075,7 @@ ApplyRandomTrapEffect: ; 0x022EEF40
 	mov r0, sl
 	mov r1, r8
 	mov r2, r4
-	bl ov29_022E58B0
+	bl PlayTrapActivationEffect
 	str r8, [sp]
 #ifndef JAPAN
 	str r4, [sp, #4]
@@ -1128,7 +1128,7 @@ _022EF020:
 	mov r2, r4
 	mov r0, r6
 	add r1, r6, #4
-	bl ov29_022E58B0
+	bl PlayTrapActivationEffect
 	str r8, [sp]
 	ldr r0, [sp, #0xc + APPLY_RANDOM_TRAP_EFFECT_OFFSET]
 	ldr r3, [sp, #0x10 + APPLY_RANDOM_TRAP_EFFECT_OFFSET]
@@ -1184,7 +1184,7 @@ ApplyGrudgeTrapEffect: ; 0x022EF074
 	ble _022EF0B0
 	ldr r1, _022EF148 ; =0x0000030F
 	mov r0, r4
-	bl ov29_022E56D4
+	bl PlayPositionSe
 _022EF0B0:
 #ifdef JAPAN
 	mov r4, #0

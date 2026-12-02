@@ -1588,7 +1588,7 @@ TreasureMemoComplete: ; 0x0234AC8C
 	mov r3, r2
 	bl PrintMissionCompleteString
 	mov r0, #9
-	bl PlayMeByIdIfNot998
+	bl PlayMeByIdIfNotNone
 	mov r5, #0x62
 	mov r4, #9
 	b _0234ACE0

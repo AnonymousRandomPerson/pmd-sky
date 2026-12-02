@@ -40,7 +40,7 @@ TryInflictCrossEyedStatus: ; 0x02317844
 	cmp r0, #2
 	beq _02317930
 	mov r0, r5
-	bl ov29_022E48B8
+	bl PlayCrossEyedEffect
 	ldr r2, _02317950 ; =0x00000D36
 	mov r0, r6
 	mov r1, r5

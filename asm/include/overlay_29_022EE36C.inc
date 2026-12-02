@@ -48,8 +48,8 @@
 .public ov10_022C4770
 .public ov10_022C4B18
 .public ov10_022C6C7A
-.public ov29_022E56D4
-.public ov29_022E58B0
+.public PlayPositionSe
+.public PlayTrapActivationEffect
 .public ov29_022E8104
 .public ov29_022E81F8
 .public ov29_022EA370
