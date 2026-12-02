@@ -6,8 +6,7 @@
 #include "main_0200EDC0.h"
 #include "main_0200F370.h"
 #include "main_0200F798.h"
-#include "main_02017B58.h"
-#include "main_02017C80.h"
+#include "audio.h"
 #include "main_0202593C.h"
 #include "main_02027AF0.h"
 #include "main_0202AAA8.h"
@@ -272,7 +271,7 @@ s32 ov11_02307334(void)
         v1 = PopInventoryMenuField0x1A3(ov11_02324D8C->field_0x4);
         if ((buttons & 4) || (buttons & 0x800) || v1) {
             if (!v1) {
-                PlaySeVolumeWrapper(5);
+                PlayUiSound(5);
             }
             SortItemsInBag();
             ov11_02324D8C->field_0x10 = 0;
@@ -359,7 +358,7 @@ s32 ov11_02307334(void)
 
                 GetPressedButtons(0, &pressed);
                 if (pressed & 8) {
-                    PlaySeVolumeWrapper(0);
+                    PlayUiSound(0);
                     ov10_022BCDF4(ov11_02324D8C->field_0x4);
                     ov11_02324D8C->field_0x10 = ov10_022BCDA8(ov11_02324D8C->field_0x4);
                     CloseTextBox2(ov11_02324D8C->field_0x5);
@@ -526,7 +525,7 @@ s32 ov11_02307334(void)
             if (v1 != v2) {
                 ov11_02324D8C->field_0xb4.flag_vals[0] = ov11_0230901C(&ov11_02324D8C->field_0x238);
                 ov11_02324D8C->field_0xb4.id_vals[0] = ov11_02324D8C->field_0x314;
-                sub_02017C50(4);
+                PlayMeByIdVeneer(4);
                 ov11_02308EDC();
                 ShowStringIdInDialogueBox(ov11_02324D8C->field_0x8, 0x18, 0x2bf + OV11_02307334_OFFSET, &ov11_02324D8C->field_0xb4);
                 EnableIqSkill(ov11_02324D8C->field_0x238.field_0xc, (u8)ov11_02324D8C->field_0x314);
@@ -774,7 +773,7 @@ s32 ov11_02307334(void)
     case 26: {
         {
             u16 v1 = GetItemMoveId16(ov11_02324D8C->field_0x24e);
-            sub_02017C74(0x131b, 0x100);
+            PlaySeByIdVolumeVeneer(0x131b, 0x100);
             sub_02041614(v1);
             {
                 struct unk_02308F4C *v2 = &ov11_02324D8C->field_0x238;

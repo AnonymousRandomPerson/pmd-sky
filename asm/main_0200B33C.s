@@ -426,7 +426,7 @@ sub_0200B76C: ; 0x0200B76C
 	ldr r1, _0200B880 ; =0x05000400
 	mov r2, #0x400
 	bl MTi_CpuClearFast
-	bl sub_02019304
+	bl GetAudioMemArena
 	mov r4, r0
 	ldr r1, _0200B884 ; =CART_REMOVED_IMG_DATA
 	mov r2, #0xc000

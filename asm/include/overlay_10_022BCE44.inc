@@ -70,7 +70,7 @@
 .public ov11_023061CC
 .public ov11_02306C64
 .public ov11_02306C9C
-.public PlaySeByIdVolumeWrapper
+.public PlaySeById
 .public SetAnimationControlPausedFlag
 .public SetAnimationForAnimationControl
 .public SetSpriteIdForAnimationControl

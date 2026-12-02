@@ -1436,11 +1436,11 @@ _02038500:
 	cmp ip, #0
 	bne _02038514
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _020388F8
 _02038514:
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02038900 ; =_020AFDF0
 	mov r2, #0
 	ldr r1, [r0]
@@ -1455,11 +1455,11 @@ _02038544:
 	cmp ip, #1
 	bne _02038558
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _020388F8
 _02038558:
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02038900 ; =_020AFDF0
 	mov r2, #1
 	ldr r1, [r0]
@@ -1475,11 +1475,11 @@ _02038830:
 	cmp ip, #2
 	bne _02038844
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _020388F8
 _02038844:
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02038900 ; =_020AFDF0
 	mov r2, #2
 	ldr r1, [r0]
@@ -1498,7 +1498,7 @@ _02038588:
 	movne r2, #0
 	mov r0, #4
 	strb r2, [r1, #0x15]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #0
 	bl sub_020383FC
 	ldr r0, _02038900 ; =_020AFDF0
@@ -1533,7 +1533,7 @@ _020385F0:
 	cmp r4, #0x12
 	bge _02038680
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 #ifdef JAPAN
 	mov r1, #2
 #else
@@ -1586,7 +1586,7 @@ _02038680:
 	cmp r1, r0
 	beq _020386E8
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #3
 	ldmia sp!, {r3, r4, r5, pc}
 _020386E8:
@@ -1606,7 +1606,7 @@ _020386FC:
 	beq _0203872C
 _0203871C:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #2
 	ldmia sp!, {r3, r4, r5, pc}
 _0203872C:
@@ -1621,11 +1621,11 @@ _0203872C:
 	cmp r0, #0x3c
 	ble _02038760
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _020388F8
 _02038760:
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	cmp r4, #0
 	beq _02038794
 	bl sub_02038A54
@@ -1657,7 +1657,7 @@ _020387B4:
 	cmp r0, #0xff
 	bne _02038810
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _020388F8
 _020387E4:
 #ifndef JAPAN
@@ -1671,7 +1671,7 @@ _020387E4:
 	bls _02038810
 _02038804:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _020388F8
 #endif
 _02038810:
@@ -1733,7 +1733,7 @@ _020388A4:
 	movge r0, #5
 	strgeb r0, [r2, #0x18]
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl sub_02038ADC
 	ldr r0, _02038900 ; =_020AFDF0
 	ldr r0, [r0]
@@ -1759,7 +1759,7 @@ sub_02038904: ; 0x02038904
 	cmp r2, #0
 	bne _0203893C
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #1
 	ldmia sp!, {r3, pc}
 _0203893C:
@@ -1771,7 +1771,7 @@ _0203893C:
 	ldr r2, [r0, #0xf8]
 	mov r0, #1
 	strb r3, [r2, r1]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02038A50 ; =_020AFDF0
 	ldr r0, [r0]
 	ldrsb r0, [r0]
@@ -1835,7 +1835,7 @@ _02038A10:
 	strb r2, [r1, r0]
 _02038A2C:
 	mov r0, #1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02038A50 ; =_020AFDF0
 	ldr r0, [r0]
 	ldrsb r0, [r0]
@@ -2325,7 +2325,7 @@ sub_0203935C: ; 0x0203935C
 	cmp r1, #0
 	beq _02039380
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldmia sp!, {r3, pc}
 _02039380:
 	ldrb r3, [r2, #0x1c]
@@ -2336,7 +2336,7 @@ _02039380:
 	cmp r3, #0
 	bne _020393A8
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldmia sp!, {r3, pc}
 _020393A8:
 	add r1, r2, r3
@@ -2352,11 +2352,11 @@ _020393A8:
 	beq _020393E4
 	strb r0, [r3, r2]
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldmia sp!, {r3, pc}
 _020393E4:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldmia sp!, {r3, pc}
 _020393F0:
 	bl sub_02039430
@@ -2369,11 +2369,11 @@ _020393F0:
 	beq _02039420
 	strb r0, [r3, r2]
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldmia sp!, {r3, pc}
 _02039420:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0203942C_JP: .word _020AFDF0
@@ -2826,7 +2826,7 @@ _0203954C: ; jump table
 	b _0203955C ; case 3
 _0203955C:
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldrsb r0, [r5, #0x14]
 	bl sub_0202836C
 	ldrsb r0, [r5, #0x14]
@@ -2843,7 +2843,7 @@ _02039584:
 	ldrsb r0, [r5, #0x14]
 	bl CloseAdvancedTextBox
 	mov r0, #1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mvn r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
 _020395AC:
@@ -2998,7 +2998,7 @@ _02039788:
 	beq _020397A0
 	mov r0, #3
 	strb r5, [r4, #0x28]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _020397A0:
 	ldrb r1, [r4, #0x28]
 	mov r0, #0xc
@@ -3033,7 +3033,7 @@ _0203980C:
 	cmp r3, r0
 	bne _0203982C
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #0
 	b _020398B0
 _0203982C:
@@ -3042,7 +3042,7 @@ _0203982C:
 	mov r0, #3
 	ldr r1, [r1, r2, lsl #2]
 	add r5, r3, r1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, [r4, #0xc]
 	cmp r5, r0
 	strgt r0, [r4]
@@ -3055,7 +3055,7 @@ _0203985C:
 	cmp r3, r0
 	bne _0203987C
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #0
 	b _020398B0
 _0203987C:
@@ -3064,7 +3064,7 @@ _0203987C:
 	mov r0, #3
 	ldr r1, [r1, r2, lsl #2]
 	sub r5, r3, r1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, [r4, #8]
 	cmp r5, r0
 	strlt r0, [r4]
@@ -3110,7 +3110,7 @@ _020398EC:
 	beq _0203993C
 	mov r0, #3
 	strb r2, [r4, #0x28]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _0203993C:
 	mov r0, #0
 _02039940:
@@ -6240,7 +6240,7 @@ _0203C22C:
 	ldmia sp!, {r3, pc}
 _0203C244:
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _0203C324 ; =_020AFE5C
 	ldr r0, [r0, #0x10]
 	add r0, r0, #0x500
@@ -6286,7 +6286,7 @@ _0203C2BC:
 	ldmia sp!, {r3, pc}
 _0203C2F4:
 	mov r0, #1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _0203C324 ; =_020AFE5C
 	ldr r0, [r0, #0x10]
 	add r0, r0, #0x500

@@ -13,7 +13,7 @@
 #include "moves_1.h"
 #include "overlay_29_022E272C.h"
 #include "overlay_29_022E9FC0.h"
-#include "overlay_29_022EAC7C.h"
+#include "dungeon_audio.h"
 #include "overlay_29_0231F570.h"
 #include "overlay_29_02321238.h"
 #include "overlay_29_0234B340.h"
@@ -176,7 +176,7 @@ void TryHurl(struct entity *user, struct entity *target)
     SubstitutePlaceholderStringTags(0, target, 0);
     LogMessageByIdWithPopupCheckUserTarget(user, target, MESSAGE_E47);
     if (ShouldDisplayEntityWrapper(target))
-        PlaySeByIdIfNotSilence(0x212);
+        PlaySeByIdIfNotSilence(SE_BLOW_AWAY);
 
     anim_dir = GetEntInfo(target)->action.direction;
     angle = 0;

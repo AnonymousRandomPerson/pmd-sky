@@ -29,8 +29,8 @@
 .public IsDialogueBoxActive
 .public MENU_BANK_MODE_CANCEL_STR
 .public ov15_0238B0CC
-.public PlaySeByIdVolumeWrapper
-.public PlaySeVolumeWrapper
+.public PlaySeById
+.public PlayUiSound
 .public SetAdvancedTextBoxField0x1C2
 .public SetAdvancedTextBoxField0x1C4
 .public SetAdvancedTextBoxState5

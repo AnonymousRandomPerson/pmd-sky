@@ -1368,7 +1368,7 @@ _022F3E28:
 _022F3E5C:
 	mov r0, #1
 	strb r5, [sb, #0x4c]
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _022F3E68:
 	ldr r1, _022F3E90 ; =ov29_0237C9A4
 	mov r0, #0

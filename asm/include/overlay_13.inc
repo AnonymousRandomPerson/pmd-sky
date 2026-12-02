@@ -71,9 +71,9 @@
 .public StrcpyName
 .public StrcpySimple
 .public StrncpySimpleNoPadSafe
-.public sub_02017B7C
-.public sub_02017C74
-.public sub_02017CB4
+.public FadeOutBgmVeneer
+.public PlaySeByIdVolumeVeneer
+.public StopSeCommandVeneer
 .public sub_02025304_JP
 .public sub_02027B1C
 .public sub_0202836C

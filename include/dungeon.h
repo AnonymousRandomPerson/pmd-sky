@@ -5,6 +5,7 @@
 #include "dungeon_location_seed.h"
 #include "enums.h"
 #include "item.h"
+#include "dungeon_audio.h"
 
 #define MAX_TEAM_MEMBERS 4
 #define DUNGEON_MAX_WILD_POKEMON 16
@@ -731,15 +732,16 @@ struct dungeon {
     bool8 thief_alert_event;
     // 0x792: Can only be 0,1,2,3,4. Controls when to play certain special music tracks 0x7C
     // (1), 0x7D (2), 0xA8 (3), 0xA9 (4). Used by the Gone Pebbble to play track 0xA8,
-    // challenge letter missions to play track 0x7C and dungeon failure to play 0xA9?
-    u8 unk_music_flag;
+    // challenge letter missions to play track 0x7C and dungeon failure to play 0xA9
+    u8 music_override_event;
     bool8 monster_house_triggered; // 0x793: You Entered a Monster House (actual dungeon state)
     // 0x794: You entered a Monster House (triggers music and other events?)
     bool8 monster_house_triggered_event;
     u8 field_0x795;
-    // 0x796: Seems to often be 0x3E7 (999)? Somehow related to controlling or managing the
-    // playing music?
-    u16 field_0x796;
+    // 0x796: Direct music id override, taking precedence over event overrides like theft,
+    // monster house, etc. and default dungeon music. Seems to only be 0x3E7 (999), which disables
+    // the override entirely, perhaps unused?
+    enum music_id music_override_id;
     enum dungeon_objective dungeon_objective; // 0x798: Objective of the current dungeon
     // 0x799: Determines which message to display when the leader's belly reaches 0. Goes up
     // to 0x9 (9), but only displays a unique message for 0x1, 0x2, and 0x3.
@@ -1614,21 +1616,8 @@ struct dungeon {
     u8 field_0x2caf5;
     u8 field_0x2caf6;
     u8 field_0x2caf7;
-    // 0x2CAF8: Related to playing dungeon music? Initialized to 0x4.
-    u32 field_0x2caf8;
-    // Related to playing dungeon music?
-    u8 field_0x2cafc;
-    u8 field_0x2cafd;
-    u8 field_0x2cafe;
-    u8 field_0x2caff;
-    // Related to playing dungeon music?
-    u16 field_0x2cb00;
-    // Related to playing dungeon music?
-    u16 field_0x2cb02;
-    // 0x2CB04: Related to playing dungeon music?
-    u16 field_0x2cb04;
-    // 0x2CB06: Current Dunegon Music ID
-    enum music_id dungeon_music_playing_id;
+    // 0x2CAF8: Controls music state in the dungeon with current music id and transition
+    struct dungeon_music_state music_state;
     u8 field_0x2cb08;
     u8 field_0x2cb09;
     u8 field_0x2cb0a;

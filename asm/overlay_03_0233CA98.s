@@ -10380,7 +10380,7 @@ _0234598C:
 	tst r0, #8
 	beq _02346640
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, r4
 	bl sub_02043254
 	ldr r1, _02345A5C ; =ov03_02346BDC
@@ -10898,7 +10898,7 @@ _02346098:
 	ldr r1, [r1]
 	str r0, [r1, #0x10]
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl sub_0203A51C
 	ldr r0, _02345A5C ; =ov03_02346BDC
 	mov r1, #0x3600

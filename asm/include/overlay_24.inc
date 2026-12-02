@@ -56,8 +56,8 @@
 .public StrcpySimple
 .public StrncpySimple
 .public StrncpySimpleNoPadSafe
-.public sub_02017C50
-.public sub_02017CB4
+.public PlayMeByIdVeneer
+.public StopSeCommandVeneer
 .public sub_02025304_JP
 .public sub_0202836C
 .public sub_0202F2C4

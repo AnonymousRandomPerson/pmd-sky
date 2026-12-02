@@ -37,7 +37,7 @@
 .public ov11_0230BCF8
 .public ov11_0230BD28
 .public ov11_0230C910
-.public PlaySeByIdVolumeWrapper
+.public PlaySeById
 .public PreprocessString
 .public RemoveItemByIdAndStackNoHole
 .public ReturnScriptMenuResult
@@ -47,7 +47,7 @@
 .public ShowDialogueBox
 .public ShowPortraitInPortraitBox
 .public ShowStringIdInDialogueBox
-.public sub_02017C74
+.public PlaySeByIdVolumeVeneer
 .public sub_02027B1C
 .public sub_0202836C
 .public sub_0202F2C4

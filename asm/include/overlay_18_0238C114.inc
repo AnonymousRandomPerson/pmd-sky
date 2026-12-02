@@ -5,10 +5,10 @@
 .public IsSimpleMenuActive
 .public LINK_SHOP_PTR
 .public ov18_0238BE28
-.public PlaySeByIdVolumeWrapper
-.public PlaySeVolumeWrapper
+.public PlaySeById
+.public PlayUiSound
 .public PrintIqSkillsMenu
-.public sub_02017C74
+.public PlaySeByIdVolumeVeneer
 .public sub_020307EC
 .public sub_0203A51C
 .public sub_0203A5A8

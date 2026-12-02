@@ -102,7 +102,7 @@
 .public ov03_0233CDC8
 .public ov03_0233CDD8
 .public ov03_0233CDE4
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public PreprocessStringFromId
 .public SetCollectionMenuField0x1B2
 .public SetQuestionMarks

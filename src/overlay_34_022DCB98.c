@@ -1,3 +1,4 @@
+#include "audio.h"
 #include "overlay_34_022DCB98.h"
 #include "debug.h"
 #include "main_02001188.h"
@@ -82,7 +83,6 @@ extern void Task_AbortSync(void);
 extern void sub_0201DD48(void);
 extern void sub_0201F464(void);
 extern void sub_02008F84(void);
-extern void sub_02017A80(void);
 extern u32 Sys_WaitForVBlank(void);
 extern void sub_0201DDFC(void);
 extern void GraphicsEngine_SetState(u32); 
@@ -113,7 +113,7 @@ u32 ov34_022DC5B0(void)
 
     sub_02008F84();
     sub_0201BE28(); 
-    sub_02017A80(); 
+    UpdateAudioCooldowns();
     
     u32 ret_val = Sys_WaitForVBlank();
 

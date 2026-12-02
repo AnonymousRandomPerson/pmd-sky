@@ -116,7 +116,7 @@ ov29_02334E70: ; 0x02334E70
 	mov r0, #0
 	bl GetApparentWeather
 	ldr r1, [sp]
-	bl ov29_022E5FE8
+	bl PlayWeatherEffects
 	mov r0, #0x25
 	bl AdvanceFrame
 	mov r0, #1

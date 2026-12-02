@@ -6,19 +6,19 @@ extern void sub_02002670(void);
 
 extern void sub_020026B8(void);
 
-extern struct unk_020027E8 *sub_02002580(void);
+extern struct game_thread *sub_02002580(void);
 
-void sub_020027E8(struct unk_020027E8 *p)
+void sub_020027E8(struct game_thread *p)
 {
-    OS_WakeupThreadDirect(p->field_0x0);
+    OS_WakeupThreadDirect(p->thread);
 }
 
-u32 sub_020027F8(struct unk_020027E8 *p, u32 prio)
+u32 sub_020027F8(struct game_thread *p, u32 prio)
 {
     u32 old;
 
-    old = OS_GetThreadPriority(p->field_0x0);
-    OS_SetThreadPriority(p->field_0x0, prio);
+    old = OS_GetThreadPriority(p->thread);
+    OS_SetThreadPriority(p->thread, prio);
     return old;
 }
 
@@ -33,15 +33,15 @@ u32 sub_02002824(u32 prio)
     return old;
 }
 
-void sub_02002858(struct unk_020027E8 *p, s32 v)
+void sub_02002858(struct game_thread *p, s32 v)
 {
-    p->field_0x14 = v;
+    p->descriptor.kind = v;
 }
 
-s32 sub_02002860(struct unk_020027E8 *p)
+s32 sub_02002860(struct game_thread *p)
 {
-    if (p != NULL && p->field_0x0 != NULL) {
-        return p->field_0x14;
+    if (p != NULL && p->thread != NULL) {
+        return p->descriptor.kind;
     }
 
     return 0;
@@ -49,12 +49,12 @@ s32 sub_02002860(struct unk_020027E8 *p)
 
 bool8 sub_02002878(s32 v)
 {
-    struct unk_020027E8 *p;
+    struct game_thread *p;
 
     p = sub_02002580();
 
     if (p != NULL) {
-        return p->field_0x14 == v;
+        return p->descriptor.kind == v;
     }
 
     return 0;

@@ -1,3 +1,4 @@
+#include "audio.h"
 #include "overlay_25.h"
 #include "main_0200C4FC.h"
 #include "item.h"
@@ -18,7 +19,6 @@ extern void GetPressedButtons(void *, u16*);
 extern void HidePortraitBox(s8);                              
 extern s32 IsDialogueBoxActive(s8);                        
 extern s32 IsScrollBoxActive(s8);                          
-extern void PlaySeByIdVolumeWrapper(s32);                     
 extern void ShowDialogueBox(s8);                              
 extern void ShowStringIdInDialogueBox(s8, s32, s32, void*);   
 extern s32 ov11_0230B724();                                
@@ -28,7 +28,6 @@ extern s32 ov11_0230BA64();
 extern void ov11_0230BCF8();                                  
 extern s32 ov11_0230BD28();                                
 extern void ov25_0238A694(s32);                               
-extern void sub_02017C74(s32, s32);                             
 extern void sub_0202836C(s8);                                 
 extern void sub_0202F2C4(s8);                                 
 
@@ -103,7 +102,7 @@ s32 ov25_0238A140(void)
                     if (ov11_0230BD28() != 0) {
                         GetPressedButtons(0, &sp0);
                         if (sp0 & 8) {
-                            sub_02017C74(0x3F02, 0x100);
+                            PlaySeByIdVolumeVeneer(0x3F02, 0x100);
                             ov11_0230B8C0(&OVERLAY25_UNKNOWN_POINTER__NA_238B5E0->unkC);
                             ov25_0238B380();
                             OVERLAY25_UNKNOWN_POINTER__NA_238B5E0->unk4 = 0xF;
@@ -149,7 +148,7 @@ s32 ov25_0238A140(void)
                         ov25_0238A694(9);
                     } else {
                         ov25_0238A694(0x11);
-                        PlaySeByIdVolumeWrapper(0x1308);
+                        PlaySeById(0x1308);
                     }
                     break;
                 case 1:                                     

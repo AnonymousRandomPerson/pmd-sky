@@ -22,8 +22,7 @@
 #include "options.h"
 #include "overlay_29_022E272C.h"
 #include "overlay_29_022E66C4.h"
-#include "overlay_29_022EAE14.h"
-#include "overlay_29_022EAEFC.h"
+#include "dungeon_audio.h"
 #include "overlay_29_022F0590.h"
 #include "overlay_29_022F7364.h"
 #include "overlay_29_0230A994.h"
@@ -54,7 +53,7 @@
 #include "overlay_29_022E9FC0.h"
 #include "overlay_29_0234B340.h"
 #include "overlay_29_0234B4BC.h"
-#include "overlay_29_022EAC7C.h"
+#include "dungeon_audio.h"
 #include "overlay_29_022ECDC0.h"
 #include "overlay_29_022E45B8.h"
 #include "overlay_29_0231E9F0.h"
@@ -1196,7 +1195,7 @@ negation_checked:
                 LogMessageByIdWithPopup(attacker, ov29_02353E44[v1]);
             }
 #endif
-            v5 = ov29_022EAF20();
+            v5 = GetDungeonMusicOverrideEvent();
             if (mon1->curse_class_status.curse == 2) {
                 EndCurseClassStatus(defender, defender,
                                     *(volatile u8 *)&mon1->curse_class_status.curse,
@@ -1219,7 +1218,7 @@ negation_checked:
             ov29_022F0780(MESSAGE_C6A);
             ov29_02304830(defender, 0xB);
             TalkToSecretBazaarNpcStandard(MESSAGE_C6B, defender, 0);
-            SetUnkMusicFlag(4);
+            SetDungeonMusicOverrideEvent(4);
             UnfreezeAnim(defender);
             ov29_02304830(defender, 6);
             ov29_022F0780(MESSAGE_C6C);
@@ -1232,7 +1231,7 @@ negation_checked:
             ov29_022F0534(0);
             ChangeDungeonMusic(MusicTableIdxToMusicId(
                 DUNGEON_PTR->gen_info.music_table_idx));
-            SetUnkMusicFlag(v5);
+            SetDungeonMusicOverrideEvent(v5);
             ov29_0230D628(defender);
         }
 #ifdef EUROPE
@@ -1266,7 +1265,7 @@ negation_checked:
 
     f5 = FALSE;
     if (mon1->boss_flag) {
-        DUNGEON_PTR->field_0x796 = 0x3E7;
+        DUNGEON_PTR->music_override_id = MUSIC_NONE_0x3E7;
     }
 
     if (attacker->type == 1) {

@@ -47,8 +47,8 @@
 .public MemFree
 .public ov11_022DC504
 .public ov11_0238A130
-.public PlaySeByIdVolumeWrapper
-.public PlaySeVolumeWrapper
+.public PlaySeById
+.public PlayUiSound
 .public PreprocessString
 .public RemoveEmptyItemsInBag
 .public RemoveInvalidKecleonShop1Items
@@ -70,7 +70,7 @@
 .public strcpy
 .public sub_020108B4
 .public sub_02010BC0
-.public sub_02017C74
+.public PlaySeByIdVolumeVeneer
 .public sub_0202836C
 .public sub_0202C620
 .public sub_0202C75C

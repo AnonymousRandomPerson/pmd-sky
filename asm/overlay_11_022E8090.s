@@ -649,7 +649,7 @@ _022E889C:
 	mov r1, #1
 	strb r1, [r0, #4]
 _022E88B0:
-	bl sub_02017A68
+	bl InitAudioCooldowns
 	bl ov11_022EB848
 	cmp r4, #0x11
 	moveq r0, #2
@@ -1083,7 +1083,7 @@ _022E8EBC:
 	mov r0, r8
 	bl ov11_022E9644
 	mov r0, sl
-	bl sub_02017ACC
+	bl FadeOutAllAudio
 	b _022E8F94
 _022E8F1C:
 	ldrb r0, [r5, #2]
@@ -1356,7 +1356,7 @@ _022E92A8:
 _022E92E0:
 	bl sub_02008F84
 	bl sub_0201BE28
-	bl sub_02017A80
+	bl UpdateAudioCooldowns
 	bl Sys_WaitForVBlank
 	ldr r1, _022E9358 ; =ov11_02324CB0
 	mov r4, r0

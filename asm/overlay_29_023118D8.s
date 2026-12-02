@@ -39,7 +39,7 @@ _02311930:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02311954:
 	mov r0, r6
-	bl ov29_022E3E74
+	bl PlaySleepEffect
 	mov r0, r6
 	mov r1, r5
 	bl InflictSleepStatusSingle

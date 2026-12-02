@@ -67,7 +67,7 @@ bool8 TryInflictConfusedStatus(struct entity *user, struct entity *target, bool8
     if (check_only)
         return TRUE;
 
-    ov29_022E41CC(target);
+    PlayConfusionSe(target);
     entityInfo = GetEntInfo(target);
     if (entityInfo->cringe_class_status.cringe != STATUS_CRINGE_CONFUSED) {
         entityInfo->cringe_class_status.cringe = STATUS_CRINGE_CONFUSED;

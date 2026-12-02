@@ -556,7 +556,7 @@ _0238A878:
 	cmp r4, #0
 	bne _0238A888
 	mov r0, #5
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _0238A888:
 	bl SortItemsInBag
 	mov r0, #0
@@ -609,7 +609,7 @@ _0238A934:
 	beq _0238C598
 	ldr r0, _0238B45C ; =0x00003F02
 	mov r1, #0x100
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 	ldrsb r0, [r8, #0x20]
 	bl ov10_022BCDA8
 	str r0, [r8, #0x58]
@@ -748,7 +748,7 @@ _0238AB00:
 	tst r0, #8
 	beq _0238C598
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl sub_0203AAB0
 	str r0, [r8, #0xd4]
 	bl sub_0203A5F0
@@ -3116,7 +3116,7 @@ BarPrintLevelMaxedOutString: ; 0x0238CB2C
 	bl GetTeamMember
 	mov r4, r0
 	mov r0, #1
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	add r0, sp, #4
 	bl InitPreprocessorArgs
 	ldr r0, _0238CBB8 ; =ov11_02324DB0

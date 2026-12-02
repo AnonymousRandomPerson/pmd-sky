@@ -59,8 +59,8 @@
 .public SetMoneyCarried
 .public sub_02001AB0
 .public sub_0200C4CC
-.public sub_02017A68
-.public sub_02017ACC
+.public InitAudioCooldowns
+.public FadeOutAllAudio
 .public sub_0201E774
 .public sub_0201F2A0
 .public sub_02048BFC

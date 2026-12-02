@@ -2938,7 +2938,7 @@ _0238C66C:
 	tst r0, #8
 	beq _0238CFD0
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl sub_02042ADC
 	ldr r1, _0238D090 ; =KANGASKHAN_STORAGE_MANAGER_PTR
 	ldr r2, [r1]
@@ -3197,7 +3197,7 @@ _0238CA2C:
 	tst r0, #8
 	beq _0238CFD0
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, r4
 	bl sub_0204323C
 	ldr r2, _0238D090 ; =KANGASKHAN_STORAGE_MANAGER_PTR

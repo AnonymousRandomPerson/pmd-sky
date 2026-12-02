@@ -9,24 +9,25 @@
 void ov29_022E563C(struct pixel_position *pixel_pos);
 
 void ov29_022E5650(struct entity *a, struct entity *b);
-void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, s32 se_id);
-void ov29_022E56D4(struct position *pos, s32 se_id);
-void ov29_022E56F4(struct entity *entity, s32 id);
+void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id);
+// Plays sound effect only after position visibility check
+void PlayPositionSe(struct position *pos, u16 se_id);
+void PlayMeOrEntitySe(struct entity *entity, u16 id);
 void PlayItemThrowSfx(struct entity *entity, enum item_category category);
 void PlayMissSfx__022E611C(struct entity *attacker, struct entity *defender);
 void PlayMissSfx__022E6150(struct entity *entity);
 void ov29_022E57D4(struct entity *entity);
 void ov29_022E5864(struct entity *entity);
-void ov29_022E58B0(struct entity *entity, struct position *pos, s32 trap_id);
+void PlayTrapActivationEffect(struct entity *entity, struct position *pos, s32 trap_id);
 void ov29_022E5A00(struct entity *entity, struct item *item);
 void ov29_022E5AE4(struct entity *entity, struct item *item);
 s32 ov29_022E5BD8(struct entity *entity);
 void PlayStairsSfx(void);
-void ov29_022E5DBC(s32 param_1, s32 param_2);
+void PlayFloorTimeoutEffects(s32 param_1, s32 param_2);
 void ov29_022E5E84(struct entity *a, struct entity *b);
 bool8 ShouldDisplayEntityAdvanced(struct entity *entity);
 void ov29_022E5F20(void);
-void ov29_022E5FE8(enum weather_id weather, bool8 param_2);
+void PlayWeatherEffects(enum weather_id weather, bool8 param_2);
 void ov29_022E60E4(struct entity *entity);
 void PlayEffectAnimation0x1A9__022E6130(struct entity *entity);
 void PlayEffectAnimation0x1A9__022E617C(struct entity *entity);

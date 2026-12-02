@@ -317,7 +317,7 @@ _0204303C:
 	cmp r4, #0
 	beq _020430A0
 	mov r0, #6
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _020430F0 ; =UNK_STORAGE_STRUCT_0X14
 	mvn r1, #1
 	ldr r3, [r0, #8]
@@ -342,7 +342,7 @@ _0204307C:
 	b _020430A8
 _020430A0:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _020430A8:
 	bl CountSelectedStorageItems
 	cmp r0, #0

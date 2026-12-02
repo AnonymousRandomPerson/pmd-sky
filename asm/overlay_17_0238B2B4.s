@@ -19,7 +19,7 @@ ov17_0238B2B4: ; 0x0238B2B4
 	tst r0, #8
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl sub_0203AAB0
 	ldr r1, _0238B368 ; =OVERLAY17_UNKNOWN_POINTER__NA_238BE00
 	ldr r1, [r1]
@@ -191,7 +191,7 @@ _0238B50C: .word OVERLAY17_UNKNOWN_POINTER__NA_238BE00
 ov17_0238B510: ; 0x0238B510
 	stmdb sp!, {r3, lr}
 	mov r0, #5
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	ldr r0, _0238B530 ; =OVERLAY17_UNKNOWN_POINTER__NA_238BE00
 	mov r1, #0x12
 	ldr r0, [r0]
@@ -311,7 +311,7 @@ _0238B684: .word OVERLAY17_UNKNOWN_POINTER__NA_238BE00
 ov17_0238B688: ; 0x0238B688
 	stmdb sp!, {r3, lr}
 	mov r0, #7
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	ldr r0, _0238B6A8 ; =OVERLAY17_UNKNOWN_POINTER__NA_238BE00
 	mov r1, #0x17
 	ldr r0, [r0]
@@ -426,7 +426,7 @@ ov17_0238B7CC: ; 0x0238B7CC
 	mov r0, #3
 	ldr r1, [r1]
 	strh r0, [r1, #0x7e]
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	ldr r0, _0238B850 ; =OVERLAY17_UNKNOWN_POINTER__NA_238BE00
 	ldr r0, [r0]
 	add r0, r0, #0x200

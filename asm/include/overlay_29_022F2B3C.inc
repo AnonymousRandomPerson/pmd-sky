@@ -84,7 +84,7 @@
 .public PlayExclamationPointEffect__022E47D4
 .public PlayQuestionMarkEffect
 .public PlaySeByIdIfNotSilence
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public PointCameraToMonster
 .public PrepareItemForPrinting__02345728
 .public RemoveEmptyItemsInBagWrapper

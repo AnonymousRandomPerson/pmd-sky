@@ -112,7 +112,7 @@
 .public MemFree
 .public MemZero
 .public ov11_0230D71C
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public PreprocessStringFromId
 .public ReturnScriptMenuResultZero
 .public SaveScriptVariableValueBytes

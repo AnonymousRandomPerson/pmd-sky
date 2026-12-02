@@ -261,7 +261,7 @@
 .public ov01_0233CA70
 .public ov01_0233CA78
 .public ov09_0233D964
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public PreprocessString
 .public PreprocessStringFromId
 .public PrintClearMark

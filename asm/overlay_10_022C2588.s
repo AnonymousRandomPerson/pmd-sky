@@ -252,9 +252,9 @@ MainGame: ; 0x022C288C
 	bl LoadScriptVariableValue
 	mov sb, r0
 	mov r6, #0
-	bl sub_02017A68
+	bl InitAudioCooldowns
 	mov r0, #0x10
-	bl sub_02017ACC
+	bl FadeOutAllAudio
 	bl sub_0204E1E4
 	cmp r4, #0
 	bne _022C28D0
@@ -536,7 +536,7 @@ _022C2CB8:
 	cmp r5, #0xa
 	bne _022C2CD0
 	mov r0, #0x10
-	bl sub_02017ACC
+	bl FadeOutAllAudio
 	mov r6, #1
 	b _022C310C
 _022C2CD0:
@@ -545,7 +545,7 @@ _022C2CD0:
 	mov r0, #1
 	bl sub_02048C0C
 	mov r0, #0x10
-	bl sub_02017ACC
+	bl FadeOutAllAudio
 	b _022C310C
 _022C2CEC:
 	cmp r5, #4

@@ -15,7 +15,7 @@
 #include "main_0200EDC0.h"
 #include "overlay_29_0230F8AC.h"
 #include "overlay_29_022E1610.h"
-#include "overlay_29_022EAC7C.h"
+#include "dungeon_audio.h"
 #include "overlay_29_022EC7E8.h"
 #include "overlay_29_022F52BC.h"
 #include "overlay_29_02344AF8.h"
@@ -127,9 +127,9 @@ void TryNonLeaderItemPickUp(struct entity *entity)
     if (!monster->is_not_team_member
         && GetItemCategoryVeneer(item->id) == CATEGORY_POKE) {
         if (monster->is_not_team_member)
-            PlaySeByIdIfNotSilence(0x1305);
+            PlaySeByIdIfNotSilence(SE_NON_TEAM_MEMBER_ITEM_PICKUP);
         else
-            PlaySeByIdIfNotSilence(0x1308);
+            PlaySeByIdIfNotSilence(SE_MONEY);
         if (IqSkillIsEnabled(entity, IQ_COIN_WATCHER))
             item->flags |= ITEM_FLAG_UNK_MONEY_QUANTITY;
         AddMoneyCarried(GetMoneyQuantity(item));
@@ -185,7 +185,7 @@ void TryNonLeaderItemPickUp(struct entity *entity)
             ov29_02347040();
             PrepareItemForPrinting__02345728(0, item);
             RemoveGroundItem(&entity->pos, TRUE);
-            PlaySeByIdIfNotSilence(0x1304);
+            PlaySeByIdIfNotSilence(SE_ITEM_PICKUP);
             if (slot_ids[best] < 0)
                 LogMessageByIdWithPopup(entity, MESSAGE_C60);
             else
@@ -212,9 +212,9 @@ void TryNonLeaderItemPickUp(struct entity *entity)
     }
 
     if (monster->is_not_team_member)
-        PlaySeByIdIfNotSilence(0x1305);
+        PlaySeByIdIfNotSilence(SE_NON_TEAM_MEMBER_ITEM_PICKUP);
     else
-        PlaySeByIdIfNotSilence(0x1304);
+        PlaySeByIdIfNotSilence(SE_ITEM_PICKUP);
 
     if (slot_ids[i] < 0) {
         monster->held_item = *item;

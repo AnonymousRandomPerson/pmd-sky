@@ -591,7 +591,7 @@ _0238ADF8:
 	ldrsb r0, [r0, #2]
 	bl sub_0202F2C4
 	mov r0, #0xb4
-	bl sub_02017B7C
+	bl FadeOutBgmVeneer
 	ldr r0, _0238B4F8 ; =PERSONALITY_TEST_PTR
 	ldr r1, [r0]
 	ldr r0, [r1, #0x20]
@@ -681,7 +681,7 @@ _0238AF38:
 	b _0238BD74
 _0238AF44:
 	ldr r0, _0238B534 ; =0x00002208
-	bl sub_02017CB4
+	bl StopSeCommandVeneer
 	ldr r0, _0238B4F8 ; =PERSONALITY_TEST_PTR
 	mov r2, #3
 	ldr r1, [r0]
@@ -714,7 +714,7 @@ _0238AFA0:
 	b _0238BD74
 _0238AFBC:
 	ldr r0, _0238B534 ; =0x00002208
-	bl sub_02017CB4
+	bl StopSeCommandVeneer
 	ldr r0, _0238B4F8 ; =PERSONALITY_TEST_PTR
 	mov r2, #2
 	ldr r1, [r0]
@@ -1174,7 +1174,7 @@ _0238B5A4:
 	ldr r2, [r3, #0x20]
 	add r2, r2, #1
 	str r2, [r3, #0x20]
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 	b _0238BD74
 _0238B608:
 	ldr r1, [r0, #0x28]

@@ -163,10 +163,10 @@ _022ECA08:
 _022ECA18:
 	mov r0, r4
 	mov r1, #0
-	bl ov29_022E5DBC
+	bl PlayFloorTimeoutEffects
 	b _022ECAD0
 _022ECA28:
-	bl ov29_022EAEF0
+	bl GetMusicPlaying
 	mov r4, r0
 	cmp r5, #0
 	bne _022ECA48

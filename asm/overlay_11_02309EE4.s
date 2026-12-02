@@ -404,7 +404,7 @@ _0230A3EC:
 	cmp r0, #0
 	ble _0230A410
 	mov r0, #1
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 _0230A410:
 	mov r0, #1
 	str r0, [sb]
@@ -555,7 +555,7 @@ _0230A594:
 	add r2, sb, r2, lsl #1
 	ldrh r2, [r2, #0x54]
 	str r2, [sp, #0x124]
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 	ldr r1, _0230AD18 ; =0x000004A8
 	add r2, sp, #0x114
 	mov r0, #0x1c
@@ -891,7 +891,7 @@ _0230AA54:
 	add r2, sb, r2, lsl #1
 	ldrh r2, [r2, #0x54]
 	str r2, [sp, #0x84]
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 	ldr r1, _0230AD18 ; =0x000004A8
 	mov r0, #0x1c
 	add r2, sp, #0x74
@@ -1860,7 +1860,7 @@ ov11_0230B78C: ; 0x0230B78C
 	cmp r0, #0
 	beq _0230B7E8
 	mov r0, r1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r1, #0
 	strb r1, [r5, #4]
 	add r0, r4, #0x1400
@@ -1874,7 +1874,7 @@ _0230B7E8:
 	cmp r0, r1
 	bge _0230B834
 	mov r0, #6
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #1
 	strb r0, [r5, #4]
 	bl ov11_0230B874
@@ -1889,7 +1889,7 @@ _0230B7E8:
 	b _0230B83C
 _0230B834:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _0230B83C:
 	ldr r0, _0230B870 ; =SWAP_SHOP_INVENTORY_PTRS
 	ldr r1, [r0, #4]

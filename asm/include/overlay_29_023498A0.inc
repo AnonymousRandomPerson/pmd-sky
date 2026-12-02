@@ -46,7 +46,7 @@
 .public MusicTableIdxToMusicId
 .public ov29_022E550C
 .public ov29_022E8244
-.public ov29_022EAEFC
+.public IsDungeonMusicOverrideEventInactive
 .public ov29_022FA3D4
 .public ov29_02344B9C
 .public ov29_02348888
@@ -59,7 +59,7 @@
 .public ov29_0234D8A0
 .public ov29_023537C8
 .public PlayDungeonTipSound__022EB63C
-.public PlayMeByIdIfNot998
+.public PlayMeByIdIfNotNone
 .public PositionIsOnStairs
 .public PrepareItemForPrinting__02345728
 .public PrintMissionCompleteString
@@ -69,7 +69,7 @@
 .public SetMessageLogPreprocessorArgsStringToName
 .public SetPortraitLayout
 .public SetPreprocessorArgsIdVal
-.public SetUnkMusicFlag
+.public SetDungeonMusicOverrideEvent
 .public SubstitutePlaceholderStringTags
 .public TeleportFleeingOutlaw
 .public UnkMapRelatedFunc

@@ -193,7 +193,7 @@ _02318CD0:
 _02318CF0:
 	mov r0, r8
 	mov r1, r4
-	bl ov29_022E41B0
+	bl PlayJumpSeIfEnabled
 	ldr r2, [sp, #0x20]
 	mov r0, sb
 	mov r1, r8

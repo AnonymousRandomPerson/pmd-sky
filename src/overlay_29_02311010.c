@@ -15,7 +15,7 @@
 #include "move_orb_effects.h"
 #include "moves_1.h"
 #include "number_util.h"
-#include "overlay_29_022EAC7C.h"
+#include "dungeon_audio.h"
 #include "overlay_29_02318A4C.h"
 #include "overlay_29_0233836C.h"
 #include "overlay_29_0234B024.h"
@@ -249,7 +249,7 @@ void ActivateEndOfTurnEffects(struct entity *entity)
                 EntityIsValid__02311010(entity))
 #endif
             {
-                PlaySeByIdIfNotSilence(0x1303);
+                PlaySeByIdIfNotSilence(SE_HUNGER_WARNING);
             }
             LogMessageByIdWithPopupCheckUser(entity, v2);
             ov29_022EA370(0x1E, 0x32);

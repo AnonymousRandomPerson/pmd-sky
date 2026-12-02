@@ -5,7 +5,7 @@
 
 extern u8 _02092540[];
 extern u8 _020AF050[];
-extern struct unk_020027E8 _020AF078;
+extern struct game_thread _020AF078;
 
 extern u8 _0209251C[];
 extern u8 _02092508[];
@@ -42,12 +42,12 @@ void CardBackupError(void)
 
 
 void OS_WaitIrq(BOOL clear, s32 irq);
-struct unk_020027E8 *sub_02002580(void);
+struct game_thread *sub_02002580(void);
 void sub_020029B8(void *a);
 void sub_020081C8(void);
 bool8 sub_020081F0(void);
 void sub_0200B76C(s32 a);
-void sub_020184A8(void);
+void ShutdownSoundDriverVeneer(void);
 void Card_TerminateForPulledOut(void);
 
 void HaltProcessDisp(s32 a)
@@ -69,7 +69,7 @@ void HaltProcessDisp(s32 a)
     }
 
     sub_02002824(1);
-    sub_020184A8();
+    ShutdownSoundDriverVeneer();
     Debug_Print0(_02092540, a);
 
     if (a == 2) {

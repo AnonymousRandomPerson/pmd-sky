@@ -1425,7 +1425,7 @@ EvolveMonster: ; 0x02303C7C
 	bl LogMessageByIdWithPopupCheckUserTarget
 	mov r0, r7
 	bl ov29_022E6724
-	bl ov29_022EAC9C
+	bl PlayDungeonOpenSound
 	ldr r0, _02303E00 ; =0x0000013F
 	cmp r5, r0
 	addne r0, r0, #0x258

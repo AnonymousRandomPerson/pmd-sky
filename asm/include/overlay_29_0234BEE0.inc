@@ -36,7 +36,7 @@
 .public ov29_022E0F14
 .public ov29_022E9F9C
 .public ov29_022EA008
-.public ov29_022EAFB0
+.public UpdateDungeonMusic
 .public ov29_0233992C
 .public ov29_0234BBDC
 .public ov29_0234BBE8
@@ -58,10 +58,10 @@
 .public sub_02009514
 .public sub_0200B330
 .public sub_0200B3D4
-.public sub_02017A68
-.public sub_02017A80
-.public sub_02017B70
-.public sub_02017BEC
+.public InitAudioCooldowns
+.public UpdateAudioCooldowns
+.public StopBgmCommandVeneer
+.public StopBgm2CommandVeneer
 .public sub_0201BE28
 .public sub_0201BE84
 .public sub_0201BF4C

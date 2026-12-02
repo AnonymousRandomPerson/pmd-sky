@@ -32,9 +32,9 @@
 .public sub_0200BB60
 .public sub_0200BB74
 .public sub_0200BD14
-.public sub_02017A68
-.public sub_02017A80
-.public sub_02017B70
+.public InitAudioCooldowns
+.public UpdateAudioCooldowns
+.public StopBgmCommandVeneer
 .public sub_0201BE28
 .public sub_0201BE84
 .public sub_0201BF4C

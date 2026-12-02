@@ -65,7 +65,7 @@
 .public ov29_022E5AE4
 .public ov29_022E5BD8
 .public ov29_022EA370
-.public ov29_022EAF20
+.public GetDungeonMusicOverrideEvent
 .public ov29_022EFB20
 .public ov29_022EFB84
 .public ov29_022F05E4
@@ -91,7 +91,7 @@
 .public SetMessageLogPreprocessorArgsNumberVal
 .public SetMonsterActionFields
 .public SetPreprocessorArgsIdVal
-.public SetUnkMusicFlag
+.public SetDungeonMusicOverrideEvent
 .public ShouldDisplayEntityWrapper
 .public SPATK_STAT_IDX
 .public sub_02050FF8

@@ -2,11 +2,11 @@
 #include "dg_effect.h"
 
 extern s32 GetEffectAnimationWanOffset(s32 id);
-extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, s32 se_id);
+extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id);
 
-void ov29_022E45B8(struct entity *entity)
+void PlayWhifferSe(struct entity *entity)
 {
-    PlaySeByIdIfShouldDisplayEntity(entity, 0x227);
+    PlaySeByIdIfShouldDisplayEntity(entity, SE_WHIFFER);
 }
 
 void ov29_022E45CC(struct entity *entity)

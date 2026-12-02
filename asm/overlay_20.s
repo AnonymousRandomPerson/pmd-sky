@@ -838,7 +838,7 @@ _0238AC34:
 	mov r0, #0x25
 	str r0, [sb, #0xc]
 	mov r0, #4
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	b _0238B05C
 _0238AC84:
 	bl sub_02046C78
@@ -926,7 +926,7 @@ _0238AD78:
 	mov r0, #0x2c
 	str r0, [sb, #0xc]
 	mov r0, #4
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	b _0238B05C
 _0238ADC8:
 	bl sub_02046C78
@@ -2271,7 +2271,7 @@ _0238BF68:
 	tst r0, #0x100
 	beq _0238C1C0
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _0238C1D0 ; =RECYCLE_SHOP_UNK_STRUCT_SIZE_340H_PTR
 	ldr r0, [r0]
 	bl ov20_0238C288
@@ -3364,17 +3364,17 @@ _0238CD98:
 	ldrsb r0, [r0, #7]
 	bl IsTextboxState3
 	mov r0, #6
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _0238CDFC
 _0238CDD0:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	b _0238CDFC
 _0238CDDC:
 	tst r0, #0x100
 	beq _0238CDFC
 	mov r0, r4
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _0238CE38 ; =RECYCLE_SHOP_UNK_STRUCT_SIZE_1CCH_PTR
 	mov r1, #1
 	ldr r0, [r0]

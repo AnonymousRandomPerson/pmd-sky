@@ -86,7 +86,7 @@
 .public NULL_OVERLAY_LOAD_ENTRY
 .public OverlayIsLoaded
 .public OverlayLoadEntriesEqual
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public SetFrameTypeOption
 .public SetNotifyNote
 .public SetOptions

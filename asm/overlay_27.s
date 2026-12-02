@@ -2167,7 +2167,7 @@ _0238BD84:
 	tst r0, #8
 	beq _0238C860
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl sub_02042ADC
 	ldr r1, _0238C8F8 ; =OVERLAY27_UNKNOWN_POINTER__NA_238CE84
 	ldr r2, [r1]
@@ -2491,7 +2491,7 @@ _0238C234:
 	tst r0, #8
 	beq _0238C860
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, r4
 	bl sub_0204323C
 	ldr r2, _0238C8F8 ; =OVERLAY27_UNKNOWN_POINTER__NA_238CE84

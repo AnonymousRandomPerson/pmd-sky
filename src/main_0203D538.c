@@ -5,7 +5,7 @@
 #include "main_0200C4FC.h"
 #include "item_util.h"
 #include "item_util_4.h"
-#include "main_02017B58.h"
+#include "audio.h"
 #include "main_0201077C.h"
 #include "main_020107DC.h"
 #include "item_util_1.h"
@@ -199,7 +199,7 @@ s32 sub_0203D538(void)
             break;
         case 4: {
             u16 msg;
-            sub_02017C50(4);
+            PlayMeByIdVeneer(ME_ITEM_REWARD);
             AddMoneyCarried(MISSION_REWARD_STRUCT_MAIN_PTR->field_0x1c);
             if (MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8 == 2) {
                 msg = (0x26f + SUB_0203D538_OFFSET);
@@ -435,7 +435,7 @@ s32 sub_0203D538(void)
                 } else {
                     v10 = (0x281 + SUB_0203D538_OFFSET);
                 }
-                sub_02017C50(5);
+                PlayMeByIdVeneer(ME_PARTY);
                 sub_02046BE8(0x101C, v10, &MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8c);
                 MISSION_REWARD_STRUCT_MAIN_PTR->field_0x0 = 0x21;
             }
@@ -499,7 +499,7 @@ s32 sub_0203D538(void)
             }
             break;
         case 38:
-            sub_02017C50(4);
+            PlayMeByIdVeneer(ME_ITEM_REWARD);
             AddMoneyCarried(1000);
             MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8c.number_vals[0] = 1000;
             sub_02046BE8(0x101C, (0x285 + SUB_0203D538_OFFSET), &MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8c);
@@ -577,7 +577,7 @@ s32 sub_0203D538(void)
         case 44:
             if (AddItemToStorage(&MISSION_REWARD_STRUCT_MAIN_PTR->field_0x24[MISSION_REWARD_STRUCT_MAIN_PTR->field_0x10])) {
                 if ((MISSION_REWARD_STRUCT_MAIN_PTR->field_0xe4 & 2) == 0) {
-                    sub_02017C50(4);
+                    PlayMeByIdVeneer(ME_ITEM_REWARD);
                 }
                 if ((MISSION_REWARD_STRUCT_MAIN_PTR->field_0xe4 & 4) == 0) {
                     sub_02046BE8(0x1c, (0x273 + SUB_0203D538_OFFSET), &MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8c);
@@ -625,7 +625,7 @@ s32 sub_0203D538(void)
         case 55:
             if (AddItemToStorage(&MISSION_REWARD_STRUCT_MAIN_PTR->field_0x24[MISSION_REWARD_STRUCT_MAIN_PTR->field_0x10])) {
                 if ((MISSION_REWARD_STRUCT_MAIN_PTR->field_0xe4 & 2) == 0) {
-                    sub_02017C50(4);
+                    PlayMeByIdVeneer(ME_ITEM_REWARD);
                 }
                 MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8c.id_vals[0] = MISSION_REWARD_STRUCT_MAIN_PTR->field_0x24[MISSION_REWARD_STRUCT_MAIN_PTR->field_0x10].id;
                 MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8c.number_vals[0] = 0;
@@ -652,7 +652,7 @@ s32 sub_0203D538(void)
         case 57:
             if (AddItemToStorage(&MISSION_REWARD_STRUCT_MAIN_PTR->field_0x24[MISSION_REWARD_STRUCT_MAIN_PTR->field_0x10])) {
                 if ((MISSION_REWARD_STRUCT_MAIN_PTR->field_0xe4 & 2) == 0) {
-                    sub_02017C50(4);
+                    PlayMeByIdVeneer(ME_ITEM_REWARD);
                 }
                 MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8c.id_vals[0] = MISSION_REWARD_STRUCT_MAIN_PTR->field_0x24[MISSION_REWARD_STRUCT_MAIN_PTR->field_0x10].id;
                 MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8c.number_vals[0] = 0;
@@ -751,7 +751,7 @@ s32 sub_0203D538(void)
             }
             break;
         case 61:
-            sub_02017C50(5);
+            PlayMeByIdVeneer(ME_PARTY);
             SetEggSpecies(MISSION_REWARD_STRUCT_MAIN_PTR->field_0x38);
             SetEggHatchTimer((u16)(RandIntSafe(4) + 6));
             sub_02046BE8(0x101c, (0x272 + SUB_0203D538_OFFSET), &MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8c);
@@ -777,7 +777,7 @@ s32 sub_0203D538(void)
             InitPreprocessorArgs(&v7);
             MISSION_REWARD_STRUCT_MAIN_PTR->field_0xc = GetRank();
             sub_02050C10(MISSION_REWARD_STRUCT_MAIN_PTR->field_0x3c);
-            sub_02017C50(4);
+            PlayMeByIdVeneer(ME_ITEM_REWARD);
             v7.number_vals[0] = MISSION_REWARD_STRUCT_MAIN_PTR->field_0x3c;
             sub_02046BE8(0x101c, (0x2a1 + SUB_0203D538_OFFSET), &v7);
             MISSION_REWARD_STRUCT_MAIN_PTR->field_0x0 = 0x41;
@@ -792,7 +792,7 @@ s32 sub_0203D538(void)
             }
             break;
         case 66:
-            sub_02017C50(2);
+            PlayMeByIdVeneer(ME_RANKUP);
             InitPreprocessorArgs(&v8);
             v8.id_vals[2] = MISSION_REWARD_STRUCT_MAIN_PTR->field_0xc;
             v8.id_vals[3] = GetRank();
@@ -834,7 +834,7 @@ s32 sub_0203D538(void)
                 p->field_0x84.flags = ITEM_FLAG_EXISTS;
                 MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8c.id_vals[0] = p->field_0x84.id;
                 MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8c.number_vals[0] = 0;
-                sub_02017C50(4);
+                PlayMeByIdVeneer(ME_ITEM_REWARD);
                 sub_02046BE8(0x101c, (0x2a4 + SUB_0203D538_OFFSET), &MISSION_REWARD_STRUCT_MAIN_PTR->field_0x8c);
                 MISSION_REWARD_STRUCT_MAIN_PTR->field_0x0 = 0x47;
             } else {

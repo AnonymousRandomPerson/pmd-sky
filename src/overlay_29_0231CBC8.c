@@ -8,7 +8,7 @@
 #include "main_0200EDC0.h"
 #include "move_orb_effects.h"
 #include "moves_1.h"
-#include "overlay_29_022EAC7C.h"
+#include "dungeon_audio.h"
 #include "overlay_29_02344AF8.h"
 #include "overlay_29_0234BA54.h"
 #include "dungeon_util_2.h"
@@ -150,7 +150,7 @@ void ApplyItemEffect(char param_1, u8 param_2, u8 param_3,
                         SpawnDroppedItemWrapper(attacker, &defender->pos, item, 0);
                         return;
                     }
-                    PlaySeByIdIfNotSilence(0x1317);
+                    PlaySeByIdIfNotSilence(SE_ITEM_TRANSFER);
                     PrepareItemForPrinting__02345728(0, item);
                     SubstitutePlaceholderStringTags(0, defender, 0);
                     LogMessageByIdWithPopupCheckUserTarget(attacker, defender, MESSAGE_BE6);

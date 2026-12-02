@@ -416,7 +416,7 @@ _022EE1D8:
 	ldrb r2, [r6]
 	mov r0, sl
 	mov r1, sb
-	bl ov29_022E58B0
+	bl PlayTrapActivationEffect
 	mov r0, r4
 	bl GetTrapInfo
 	mov r6, r0

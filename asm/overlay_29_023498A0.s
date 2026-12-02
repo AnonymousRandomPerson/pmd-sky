@@ -487,7 +487,7 @@ _02349F1C:
 	add r0, r0, #4
 	bl ov29_022FA3D4
 	mov r0, #1
-	bl SetUnkMusicFlag
+	bl SetDungeonMusicOverrideEvent
 	bl GetMissionTargetEnemy
 	mov r1, r0
 	mov r0, #1
@@ -657,7 +657,7 @@ _0234A148:
 	mov r2, #1
 	bl DisplayMessage
 	mov r0, #2
-	bl SetUnkMusicFlag
+	bl SetDungeonMusicOverrideEvent
 	b _0234A1D4
 _0234A198:
 	mov r0, #0
@@ -1524,7 +1524,7 @@ ov29_0234ABB0: ; 0x0234ABB0
 	ldrb r0, [r0, #0x790]
 	cmp r0, #0
 	bne _0234AC38
-	bl ov29_022EAEFC
+	bl IsDungeonMusicOverrideEventInactive
 	cmp r0, #0
 	beq _0234AC38
 	ldr r0, _0234AC84 ; =DUNGEON_PTR
@@ -1539,7 +1539,7 @@ ov29_0234ABB0: ; 0x0234ABB0
 	bl ChangeDungeonMusic
 _0234AC38:
 	mov r0, #0
-	bl SetUnkMusicFlag
+	bl SetDungeonMusicOverrideEvent
 _0234AC40:
 	mov r0, r4
 	mov r1, #0
@@ -1588,7 +1588,7 @@ TreasureMemoComplete: ; 0x0234AC8C
 	mov r3, r2
 	bl PrintMissionCompleteString
 	mov r0, #9
-	bl PlayMeByIdIfNot998
+	bl PlayMeByIdIfNotNone
 	mov r5, #0x62
 	mov r4, #9
 	b _0234ACE0
@@ -1699,7 +1699,7 @@ _0234AE0C:
 	bl ov29_022FA3D4
 _0234AE1C:
 	mov r0, #1
-	bl SetUnkMusicFlag
+	bl SetDungeonMusicOverrideEvent
 	ldr r1, _0234AE3C ; =0x00000E05
 	mov r0, #0
 	mov r2, #1

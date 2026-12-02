@@ -74,7 +74,7 @@
 .public ov04_0233F640
 .public ov04_0233F644
 .public ov04_0233F670
-.public PlaySeVolumeWrapper
+.public PlayUiSound
 .public RandInt
 .public RemoveItemAtIdxInStorage
 .public StrncpySimpleNoPadSafe

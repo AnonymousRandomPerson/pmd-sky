@@ -6757,7 +6757,7 @@ _022E2020:
 	bl SaveScriptVariableValueAtIndex
 	b _022E2464
 _022E207C:
-	bl sub_02017AB0
+	bl StopAllAudio
 	b _022E2464
 _022E2084:
 	ldrh r0, [r5, #2]
@@ -6766,7 +6766,7 @@ _022E2084:
 	movlt r0, #0x1e
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl sub_02017ACC
+	bl FadeOutAllAudio
 	b _022E2464
 _022E20A4:
 	ldrh r0, [r5, #2]
@@ -6779,7 +6779,7 @@ _022E20A4:
 	bl PlayBgmByIdVeneer
 	b _022E2464
 _022E20C8:
-	bl sub_02017B70
+	bl StopBgmCommandVeneer
 	b _022E2464
 _022E20D0:
 	ldrh r0, [r5, #2]
@@ -6803,10 +6803,10 @@ _022E20D0:
 	bl PlayBgmByIdVolumeVeneer
 	b _022E2464
 _022E2120:
-	bl sub_02017B70
+	bl StopBgmCommandVeneer
 	b _022E2464
 _022E2128:
-	bl sub_02017B70
+	bl StopBgmCommandVeneer
 	b _022E2464
 _022E2130:
 	ldrh r0, [r5, #2]
@@ -6815,7 +6815,7 @@ _022E2130:
 	movlt r0, #0x1e
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl sub_02017B7C
+	bl FadeOutBgmVeneer
 	b _022E2464
 _022E2150:
 	ldrh r0, [r5, #2]
@@ -6827,7 +6827,7 @@ _022E2150:
 	mov r2, r0, lsl #0x10
 	mov r0, r1, lsr #0x10
 	mov r1, r2, lsr #0x10
-	bl sub_02017B88
+	bl ChangeBgmVolumeVeneer
 	b _022E2464
 _022E217C:
 	ldrh r0, [r5, #2]
@@ -6837,10 +6837,10 @@ _022E217C:
 	mov r0, r0, lsr #0x10
 	cmp r0, r1
 	beq _022E21A0
-	bl sub_02017BD4
+	bl PlayBgm2ByIdVeneer
 	b _022E2464
 _022E21A0:
-	bl sub_02017BEC
+	bl StopBgm2CommandVeneer
 	b _022E2464
 _022E21A8:
 	ldrh r0, [r5, #2]
@@ -6861,13 +6861,13 @@ _022E21A8:
 	mov r2, r3, lsl #0x10
 	mov r1, r1, lsr #0x10
 	mov r2, r2, lsr #0x10
-	bl sub_02017BE0
+	bl PlayBgm2ByIdVolumeVeneer
 	b _022E2464
 _022E21F8:
-	bl sub_02017BEC
+	bl StopBgm2CommandVeneer
 	b _022E2464
 _022E2200:
-	bl sub_02017BEC
+	bl StopBgm2CommandVeneer
 	b _022E2464
 _022E2208:
 	ldrh r0, [r5, #2]
@@ -6876,7 +6876,7 @@ _022E2208:
 	movlt r0, #0x1e
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl sub_02017BF8
+	bl FadeOutBgm2Veneer
 	b _022E2464
 _022E2228:
 	ldrh r0, [r5, #2]
@@ -6888,17 +6888,17 @@ _022E2228:
 	mov r2, r0, lsl #0x10
 	mov r0, r1, lsr #0x10
 	mov r1, r2, lsr #0x10
-	bl sub_02017C04
+	bl ChangeBgm2VolumeVeneer
 	b _022E2464
 _022E2254:
 	ldrh r0, [r5, #2]
 	bl ScriptParamToInt
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	b _022E2464
 _022E226C:
-	bl sub_02017C5C
+	bl StopMeCommandVeneer
 	b _022E2464
 	.align 2, 0
 #ifndef JAPAN
@@ -6919,7 +6919,7 @@ _022E22A0:
 	bl ScriptParamToInt
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	b _022E2464
 _022E22B8:
 	ldrh r0, [r5, #2]
@@ -6931,7 +6931,7 @@ _022E22B8:
 	mov r2, r0, lsl #0x10
 	mov r0, r1, lsr #0x10
 	mov r1, r2, lsr #0x10
-	bl sub_02017C74
+	bl PlaySeByIdVolumeVeneer
 	b _022E2464
 _022E22E4:
 	ldrh r0, [r5, #2]
@@ -6945,7 +6945,7 @@ _022E22E4:
 	mov r3, r2, asr #0x10
 	mov r1, #0
 	mov r2, #0x100
-	bl sub_02017C90
+	bl PlaySeByIdFullSpecVeneer
 	b _022E2464
 #ifdef JAPAN
 _022E2274: .word ov11_02316A60
@@ -6977,7 +6977,7 @@ _022E2318:
 	mov r1, r3, lsl #0x10
 	mov r3, r1, asr #0x10
 	mov r1, #0
-	bl sub_02017C90
+	bl PlaySeByIdFullSpecVeneer
 	b _022E2464
 _022E2360:
 	ldrh r0, [r5, #2]
@@ -6994,7 +6994,7 @@ _022E2360:
 	mov r0, r1, lsr #0x10
 	mov r1, r2, lsr #0x10
 	mov r2, r3, lsr #0x10
-	bl sub_02017C9C
+	bl ChangeSeVolumeVeneer
 	b _022E2464
 _022E23A0:
 	ldrh r0, [r5, #2]
@@ -7011,14 +7011,14 @@ _022E23A0:
 	mov r0, r1, lsr #0x10
 	mov r1, r2, lsr #0x10
 	mov r2, r3, asr #0x10
-	bl sub_02017CA8
+	bl ChangeSePanVeneer
 	b _022E2464
 _022E23E0:
 	ldrh r0, [r5, #2]
 	bl ScriptParamToInt
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl sub_02017CB4
+	bl StopSeCommandVeneer
 	b _022E2464
 _022E23F8:
 	ldrh r0, [r5, #2]
@@ -7032,7 +7032,7 @@ _022E23F8:
 	mov r2, r0, lsl #0x10
 	mov r0, r1, lsr #0x10
 	mov r1, r2, lsr #0x10
-	bl sub_02017CC0
+	bl FadeOutSeVeneer
 	b _022E2464
 _022E242C:
 	mov r0, #0
@@ -7543,7 +7543,7 @@ _022E2B60:
 	bl ScriptParamToInt
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl sub_02017B18
+	bl IsBgmPlaying
 	cmp r0, #0
 	moveq r0, #2
 	movne r5, #0
@@ -7554,14 +7554,14 @@ _022E2B88:
 	bl ScriptParamToInt
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl sub_02017B94
+	bl IsBgm2Playing
 	cmp r0, #0
 	moveq r0, #2
 	movne r5, #0
 	streqh r0, [sb, #0xe]
 	b _022E3C5C
 _022E2BB0:
-	bl sub_02017FB0
+	bl PollBgmSignalVeneer
 	cmp r0, #0
 	movne r0, #2
 	moveq r5, #0
@@ -7583,7 +7583,7 @@ _022E2BF0:
 	bl ScriptParamToInt
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl sub_02017C68
+	bl IsSeActiveWrapper
 	cmp r0, #0
 	moveq r0, #2
 	movne r5, #0

@@ -25,7 +25,7 @@
 .public MAGNET_RISE_TURN_RANGE
 .public MIRACLE_EYE_TURN_RANGE
 .public ov10_022C4768
-.public ov29_022E48B8
+.public PlayCrossEyedEffect
 .public ov29_022E4914
 .public ov29_022E49B4
 .public ov29_022E4A04

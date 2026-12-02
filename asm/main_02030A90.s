@@ -1193,7 +1193,7 @@ sub_02031A3C: ; 0x02031A3C
 	moveq r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, r1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #1
 	ldmia sp!, {r3, pc}
 	arm_func_end sub_02031A3C

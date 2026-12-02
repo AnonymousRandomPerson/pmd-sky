@@ -766,7 +766,7 @@ _02066EF4:
 	bne _02066F44
 	bl sub_02046BB4
 	mov r0, #6
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, [r6, #8]
 	add r0, r6, r0, lsl #1
 	ldrsh r0, [r0, #0xc]
@@ -806,7 +806,7 @@ _02066F84:
 	cmp r0, #0xe
 	bne _02066FB4
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _020674A0 ; =_020B0B2C
 	mov r1, #4
 	ldr r0, [r0, #0x14]
@@ -1033,7 +1033,7 @@ _020672B8:
 	cmp r4, #7
 	bne _020672D4
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _020672D4:
 	ldr r0, _020674A0 ; =_020B0B2C
 	mov r1, #0
@@ -1795,7 +1795,7 @@ sub_02067C8C: ; 0x02067C8C
 	ldr r6, [r0, #0x14]
 	bl sub_02046BB4
 	mov r0, #6
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, [r6, #8]
 	add r0, r6, r0, lsl #1
 	ldrsh r0, [r0, #0xc]
@@ -3692,7 +3692,7 @@ sub_02069598: ; 0x02069598
 	cmp r0, #0
 	beq _02069600
 	mov r0, #6
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #0
 	strb r0, [r4, r6]
 	bl sub_020674E8
@@ -3712,7 +3712,7 @@ _02069600:
 	bhs _0206963C
 _0206961C:
 	mov r0, #6
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldrsb r0, [r5, #0x7d]
 	mov r1, #1
 	bl sub_0202D07C
@@ -3721,13 +3721,13 @@ _0206961C:
 	b _02069644
 _0206963C:
 	mov r0, #2
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _02069644:
 	mov r0, #1
 	ldmia sp!, {r4, r5, r6, pc}
 _0206964C:
 	mov r0, #3
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _02069654:
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, pc}

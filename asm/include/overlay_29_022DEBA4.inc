@@ -15,4 +15,4 @@
 .public SetForcedLossReason
 .public SetHiddenFloorField
 .public SetHiddenStairsField
-.public SetUnkMusicFlag
+.public SetDungeonMusicOverrideEvent

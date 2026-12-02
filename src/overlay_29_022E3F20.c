@@ -5,7 +5,7 @@
 
 extern struct dungeon *DUNGEON_PTR[];
 
-extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, s32 se_id);
+extern void PlaySeByIdIfShouldDisplayEntity(struct entity *entity, u16 se_id);
 
 extern s32 GetEffectAnimationWanOffset(s32 id);
 
@@ -102,11 +102,11 @@ void PlayExclamationPointEffect__022E47D4(struct entity *entity)
                               2, 0, -1, 0);
 }
 
-void ov29_022E3E74(struct entity *entity)
+void PlaySleepEffect(struct entity *entity)
 {
     PlayEffectAnimationEntity(entity, 0x25, 1, GetEffectAnimationWanOffset(0x25),
                               2, 0, -1, 0);
-    PlaySeByIdIfShouldDisplayEntity(entity, 0x30E);
+    PlaySeByIdIfShouldDisplayEntity(entity, SE_HEALING_SLEEP);
 }
 
 void PlayExclamationPointEffect__022E4880(struct entity *entity)

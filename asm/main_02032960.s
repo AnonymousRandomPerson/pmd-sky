@@ -11,7 +11,7 @@ PlayWindowInputSound: ; 0x02032960
 	moveq r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, r1
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	mov r0, #1
 	ldmia sp!, {r3, pc}
 	arm_func_end PlayWindowInputSound

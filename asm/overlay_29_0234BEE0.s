@@ -36,7 +36,7 @@ RunDungeonMode: ; 0x0234BF28
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r5, r0
 	mov r4, r1
-	bl sub_02017BEC
+	bl StopBgm2CommandVeneer
 	bl sub_02028E2C
 	mov r0, #0
 	mov r1, r0
@@ -91,7 +91,7 @@ _0234BFE8:
 	bl ov29_0234C9FC
 	ldr r0, _0234C1CC ; =ov29_0234BBDC
 	bl sub_02006EC4
-	bl sub_02017A68
+	bl InitAudioCooldowns
 	bl ov29_022E0CFC
 	bl ov29_0234C4F8
 	cmp r5, #0
@@ -184,8 +184,8 @@ _0234C154:
 	bl sub_0201D804
 	bl sub_0202715C
 	bl ov29_022DDCA0
-	bl sub_02017B70
-	bl sub_02017BEC
+	bl StopBgmCommandVeneer
+	bl StopBgm2CommandVeneer
 	mov r0, #0
 	sub r1, r0, #0x100
 	bl sub_02008F3C
@@ -269,8 +269,8 @@ _0234C258:
 	bl sub_0201DDFC
 _0234C274:
 	bl sub_02008F84
-	bl ov29_022EAFB0
-	bl sub_02017A80
+	bl UpdateDungeonMusic
+	bl UpdateAudioCooldowns
 	mov r0, #1
 	bl sub_02028A64
 	bl sub_0201BE28

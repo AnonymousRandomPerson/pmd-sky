@@ -52,7 +52,7 @@
 .public ov29_022E3570
 .public ov29_022E6724
 .public ov29_022EA370
-.public ov29_022EAC9C
+.public PlayDungeonOpenSound
 .public ov29_022EBCE8
 .public ov29_022ECB38
 .public ov29_02304830
