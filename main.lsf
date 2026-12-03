@@ -765,7 +765,6 @@ Overlay OVY_29
 	Object asm/overlay_29_data_023534E0.o
 	Object asm/overlay_29_bss_02353860.o
 	Object src/overlay_29_0237C694.o
-	Object asm/overlay_29_bss_0237C6A4.o
 	Object src/poly_text.o
 	Object src/overlay_29_022DC61C.o
 	Object src/overlay_29_022DC684.o
@@ -778,6 +777,7 @@ Overlay OVY_29
 	Object asm/overlay_29_022E08F4.o
 	Object src/overlay_29_022E0A04.o
 	Object src/overlay_29_022E0A18.o
+	Object asm/overlay_29_bss_0237C6A4.o
 	Object asm/overlay_29_022E0B60.o
 	Object src/overlay_29_022E1610.o
 	Object src/dungeon_util_1.o
